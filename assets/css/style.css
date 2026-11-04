@@ -1273,22 +1273,25 @@ a { color: inherit; text-decoration: none; }
   max-width: var(--page-max); margin: 0 auto;
   padding: clamp(60px, 8vw, 110px) var(--page-pad);
   border-top: 1px solid var(--line);
+  padding-bottom: 0;
 }
 .exp-kicker {
   font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.3em;
   color: var(--ink-faint); text-transform: uppercase; margin-bottom: 26px;
+  text-align: center;
 }
 .exp-big {
   position: relative;
   font-family: var(--sans); font-weight: 400;
   font-size: clamp(26px, 3.9vw, 52px); line-height: 1.28; letter-spacing: 0.005em;
+  text-align: center;
 }
 .exp-big em {
   font-family: var(--serif); font-style: italic; font-weight: 400;
   font-size: clamp(24px, 3.6vw, 48px); letter-spacing: 0.01em;
 }
 .exp-label {
-  position: absolute; right: 2.5%; bottom: -30px; z-index: 2;
+  position: absolute; right: 2.5%; bottom: 0; z-index: 2;
   background: #f3d3de; color: #43212e;
   font-family: var(--mono); font-size: clamp(8.5px, 0.85vw, 10.5px);
   letter-spacing: 0.12em; text-transform: uppercase;
@@ -1296,71 +1299,13 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
-/* ---------- 项目横滑 ---------- */
-.section-proj {
-  max-width: var(--page-max); margin: 0 auto;
-  padding: clamp(50px, 6vw, 90px) var(--page-pad);
-}
-.proj-head {
-  display: flex; justify-content: space-between; align-items: flex-end;
-  gap: 24px; margin-bottom: 34px;
-}
+/* ---------- 小标题 / 说明（信封与文章区共用） ---------- */
 .proj-kicker {
   font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.3em;
   color: var(--ink-faint); text-transform: uppercase; margin-bottom: 12px;
 }
 .proj-desc { font-size: 12.5px; color: var(--ink-dim); max-width: 24em; }
-.proj-nav { display: flex; gap: 18px; flex-shrink: 0; }
-.proj-btn {
-  background: none; border: none; cursor: pointer;
-  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.18em;
-  color: var(--ink); text-decoration: underline; text-underline-offset: 5px;
-}
-.proj-btn:hover { color: var(--accent); }
-.proj-track {
-  display: flex; gap: clamp(20px, 2.6vw, 36px);
-  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-  padding-bottom: 6px;
-}
-.proj-track::-webkit-scrollbar { display: none; }
-.proj-card {
-  flex: 0 0 auto; width: clamp(210px, 21vw, 280px);
-  scroll-snap-align: start; text-decoration: none; color: inherit;
-}
-.proj-cover {
-  position: relative; display: block; aspect-ratio: 9 / 13.5; overflow: hidden;
-  background: var(--bg-soft); border-radius: 4px;
-}
-.proj-cover img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform 0.5s ease, filter 0.5s ease;
-  filter: saturate(0.95);
-}
-.proj-card:hover .proj-cover img { transform: scale(1.045); filter: saturate(1.05); }
-.proj-badge {
-  position: absolute; left: 12px; bottom: 12px; z-index: 2;
-  width: 30px; height: 30px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: rgba(15, 14, 12, 0.55); color: var(--ink);
-  font-size: 14px; backdrop-filter: blur(3px);
-}
-.proj-card-soon { pointer-events: none; }
-.proj-soon-inner {
-  position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
-  border: 1px dashed rgba(242, 236, 223, 0.35); border-radius: 4px;
-  color: var(--ink-faint); font-size: 15px; line-height: 1.7;
-}
-.proj-name {
-  display: block; margin-top: 16px;
-  font-family: var(--serif); font-weight: 400; font-size: 19px; letter-spacing: 0.02em;
-}
-.proj-sub { display: block; font-size: 12px; color: var(--ink-dim); margin-top: 3px; }
-.proj-role {
-  display: block; margin-top: 12px; padding-top: 12px;
-  border-top: 1px solid var(--line);
-  font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em;
-  color: var(--ink-faint); text-transform: uppercase;
-}
+
 
 /* ---------- 文章拍立得 ---------- */
 .section-wordsp {
@@ -1425,35 +1370,83 @@ a { color: inherit; text-decoration: none; }
 /* ---------- 信封作品集 ---------- */
 .section-envelope {
   max-width: var(--page-max); margin: 0 auto;
-  padding: clamp(60px, 8vw, 110px) var(--page-pad);
+  padding: clamp(60px, 8vw, 110px) var(--page-pad) clamp(30px, 4vw, 60px);
 }
-.envelope { display: block; position: relative; max-width: 74%; margin: 0 auto; text-decoration: none; color: inherit; }
+.env-head { text-align: center; margin-bottom: clamp(26px, 3.6vw, 48px); }
+.env-head .proj-kicker { margin-bottom: 12px; }
+.env-head .proj-desc { max-width: 30em; margin: 0 auto; line-height: 1.85; }
+
+.envelope { display: block; position: relative; max-width: 74%; margin: 0 auto; color: inherit; }
 .env-back {
-  position: absolute; left: 0; bottom: 0; width: 100%; height: 110%; z-index: 0;
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; z-index: 0;
   filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.4));
   pointer-events: none;
 }
-.env-photos {
-  position: absolute; z-index: 0;
-  width: 88%; left: 6%; bottom: 54%;
-  height: 260px; pointer-events: none;
+
+/* 从信封口探出的项目卡容器 */
+.env-projects {
+  position: absolute; left: 0; right: 0; bottom: 40%; z-index: 1;
+  display: flex; justify-content: center; align-items: flex-end;
+  flex-wrap: wrap;                 /* 项目多于 4 个时向上换行叠放 */
+  gap: clamp(12px, 2.4vw, 38px); row-gap: 10px;
+  pointer-events: none;            /* 容器不挡鼠标，卡片各自接管 */
 }
-.env-photos img {
-  position: absolute; bottom: 0; left: var(--x); width: var(--w);
-  aspect-ratio: 1 / 1.15; object-fit: cover;
-  transform: rotate(var(--r));
-  border: 5px solid #f7f3ea; border-bottom-width: 26px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+
+/* 单张项目卡：只锁高度，宽度由图片原始比例决定 */
+.env-card {
+  position: relative; display: block;
+  height: clamp(154px, 20vw, 300px);
+  pointer-events: auto;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--r, 0deg)) translateY(0) scale(1);
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.3, 1), filter 0.45s ease;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.5));
+  will-change: transform;
 }
+.env-card:nth-of-type(2n) { height: clamp(134px, 17vw, 252px); }
+.env-card img {
+  display: block; height: 100%; width: auto; max-width: none;
+  border: 6px solid #fbf7ee;
+  background: #fbf7ee;
+}
+/* 卡片顶部的标签页 */
+.env-card-tab {
+  position: absolute; left: 50%; top: 0;
+  transform: translate(-50%, -50%) rotate(-1.5deg);
+  display: flex; align-items: center; gap: 7px;
+  padding: 5px 10px 5px 12px; white-space: nowrap;
+  background: #f1e7d3; color: #2f2a24;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42);
+  border-radius: 2px;
+  transition: background 0.35s ease;
+}
+.env-card-name { font-family: var(--hand); font-size: clamp(12px, 1.15vw, 15px); }
+.env-card-tag {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em;
+  color: #7d6c52; padding-left: 7px; border-left: 1px solid rgba(125, 108, 82, 0.35);
+}
+.env-card-open { font-size: 12px; color: #9a4a2c; line-height: 1; }
+.env-card:hover .env-card-tab,
+.env-card:focus-visible .env-card-tab { background: #f7decf; }
+
+/* 悬停：把卡片从信封里抽出来 + 放大 */
+.env-card:hover,
+.env-card:focus-visible {
+  transform: rotate(calc(var(--r, 0deg) * 0.3)) translateY(-40px) scale(1.07);
+  filter: drop-shadow(0 28px 44px rgba(0, 0, 0, 0.6));
+  z-index: 3;
+}
+.env-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+
 .env-tag {
-  position: absolute; left: 1%; bottom: 38%; z-index: 3;
+  position: absolute; left: 1%; bottom: 38%; z-index: 3; pointer-events: none;
   background: #a9c29a; color: #2e3a26;
   font-size: clamp(13px, 1.5vw, 18px);
   padding: 10px 18px; transform: rotate(-6deg);
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
 }
 .env-tape {
-  position: absolute; right: 2%; bottom: 34%; z-index: 3;
+  position: absolute; right: 2%; bottom: 34%; z-index: 3; pointer-events: none;
   writing-mode: vertical-rl; text-orientation: mixed;
   background: #aebfe2; color: #26314b;
   font-family: var(--mono); font-size: 10px; letter-spacing: 0.28em;
@@ -1461,7 +1454,7 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
 }
 .env-body {
-  position: relative; display: block; z-index: 2;
+  position: relative; display: block; z-index: 2; pointer-events: none;
   background: #f2f0ea;
   aspect-ratio: 860 / 500;
   clip-path: polygon(0 26%, 50% 62%, 100% 26%, 100% 100%, 0 100%);
@@ -1471,7 +1464,7 @@ a { color: inherit; text-decoration: none; }
 }
 /* 信封下盖片：尖角朝上，与开口的 V 交错出折边 */
 .env-flap {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 56%; z-index: 2;
+  position: absolute; left: 0; right: 0; bottom: 0; height: 56%; z-index: 2; pointer-events: none;
   background: linear-gradient(188deg, #eeebe2 0%, #ebe8dc 50%, #e2dfd1 100%);
   clip-path: polygon(0 26%, 50% 0, 100% 26%, 100% 100%, 0 100%);
   filter: drop-shadow(0 -7px 12px rgba(24, 19, 10, 0.16));
@@ -1486,7 +1479,7 @@ a { color: inherit; text-decoration: none; }
 }
 /* 火漆印 */
 .env-seal {
-  position: absolute; left: 50%; top: 52%; z-index: 3;
+  position: absolute; left: 50%; top: 52%; z-index: 3; pointer-events: none;
   width: clamp(44px, 7vw, 66px); aspect-ratio: 1;
   transform: translate(-50%, -50%) rotate(-7deg);
   display: flex; align-items: center; justify-content: center;
@@ -1501,7 +1494,7 @@ a { color: inherit; text-decoration: none; }
 }
 /* 邮票 */
 .env-stamp {
-  position: absolute; right: 6.5%; top: 40%; z-index: 3;
+  position: absolute; right: 6.5%; top: 40%; z-index: 3; pointer-events: none;
   width: clamp(40px, 6vw, 58px); aspect-ratio: 3 / 3.5;
   background: #fbf9f2; padding: 4px; transform: rotate(4deg);
   box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
@@ -1516,11 +1509,12 @@ a { color: inherit; text-decoration: none; }
   display: flex; align-items: center; justify-content: center;
   color: #6b4a2f; font-size: clamp(15px, 2vw, 21px);
 }
-/* 口中探出的横线信纸 */
+/* 口中探出的横线信纸（垫在卡片后面） */
 .env-letter {
-  position: absolute; bottom: -8px; left: 36%;
-  width: clamp(96px, 16vw, 158px); height: 80%;
-  background: #fdfcf6; transform: rotate(2.5deg);
+  position: absolute; bottom: -8%; left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: clamp(96px, 13vw, 168px); height: 94%;
+  background: #fdfcf6;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
 }
 .env-letter::before {
@@ -1533,13 +1527,13 @@ a { color: inherit; text-decoration: none; }
 }
 /* 手写封语 */
 .env-addr {
-  position: absolute; left: 0; right: 0; bottom: 3%; z-index: 4;
+  position: absolute; left: 0; right: 0; bottom: 3%; z-index: 4; pointer-events: none;
   text-align: center;
   font-size: clamp(13px, 1.5vw, 16px); color: #8a7c62; letter-spacing: 0.04em;
 }
 .env-clip { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); width: 54px; z-index: 5; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); }
 .env-front {
-  position: absolute; inset: 0; z-index: 4;
+  position: absolute; inset: 0; z-index: 4; pointer-events: none;
   display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
   padding-bottom: 9%;
   background: linear-gradient(185deg, transparent 40%, rgba(0, 0, 0, 0.05) 70%);
@@ -1655,8 +1649,12 @@ a { color: inherit; text-decoration: none; }
   .exp-label { position: static; display: inline-block; margin-top: 16px; }
   .cce-cols { grid-template-columns: 1fr; }
   .cce-squiggle { display: none; }
-  .env-photos img { --w: 90px !important; }
-  .env-letter { width: 70px; height: 62%; }
+  .envelope { max-width: 100%; }
+  .env-card { height: clamp(120px, 24vw, 220px); }
+  .env-card:nth-of-type(2n) { height: clamp(104px, 20vw, 180px); }
+  .env-card-tab { gap: 5px; padding: 4px 8px 4px 9px; }
+  .env-card-tag { font-size: 8px; letter-spacing: 0.08em; }
+  .env-letter { width: 64px; height: 84%; }
   .env-seal { width: 34px; top: 40%; font-size: 14px; }
   .env-seal::before { inset: 3px; }
   .env-stamp { width: 34px; right: 4%; }
@@ -1678,5 +1676,15 @@ a { color: inherit; text-decoration: none; }
   .env-front { padding-bottom: 15%; }
   .env-script { font-size: 20px; }
   .env-title { font-size: 18px; letter-spacing: 0.04em; }
+  /* 信封项目卡：小屏收紧标签、压低卡片，防止标签溢出信封边缘 */
+  .env-projects { gap: 8px; bottom: 22%; }
+  .env-card { height: clamp(112px, 30vw, 150px); }
+  .env-card:nth-of-type(2n) { height: clamp(96px, 25vw, 126px); }
+  .env-card img { border-width: 4px; }
+  .env-card-tab { gap: 4px; padding: 3px 7px 3px 8px; }
+  .env-card-tag { display: none; }
+  .env-card-name { font-size: 11px; }
+  .env-card-open { font-size: 10px; }
+  .env-letter { width: 56px; height: 74%; }
   .talk-pin { width: 100px; }
 }

@@ -458,59 +458,47 @@
   <section class="section-exp">
     <p class="exp-kicker reveal">DEV &amp; CREATION EXPERIENCE</p>
     <p class="exp-big reveal">
-      我做过从 0 到 1 的独立项目、管理后台、小程序和活动页，也服务过平台、内容与工具类产品。
-      <em>我把每一次踩坑与复盘写成文字，从简短笔记到长篇文章</em>
+      我做过从 0 到 1 的独立项目、管理后台、小程序和活动页，
+      <br/> 
+      也服务过平台、内容与工具类产品。
       <span class="exp-label">FRONT-END: VUE / REACT &middot; 小程序 &middot; CONTENT STRATEGY</span>
     </p>
   </section>
 
-  <!-- 项目横滑 -->
-  <section class="section-proj">
-    <div class="proj-head reveal">
-      <div class="proj-head-text">
-        <p class="proj-kicker">SHIPPED WORKS</p>
-        <p class="proj-desc">从想法到上线，每个项目都真的在跑。点开卡片看 live demo，后面还会陆续「发车」新的。</p>
-      </div>
-      <div class="proj-nav">
-        <button class="proj-btn" id="projPrev" type="button">PREVIOUS</button>
-        <button class="proj-btn" id="projNext" type="button">NEXT</button>
-      </div>
-    </div>
-    <div class="proj-track" id="projTrack"></div>
-    <noscript><p class="noscript-note">作品列表需要启用 JavaScript 查看，或直接访问 departure.echocanoe.com / echocanoe.com/sbti-test</p></noscript>
-  </section>
-
   <!-- 信封作品集 -->
-  <section class="section-envelope">
-    <a class="envelope reveal" href="#words" aria-label="查看写作作品集">
+  <section class="section-envelope" id="works">
+    <div class="env-head reveal">
+      <p class="proj-kicker">SHIPPED WORKS</p>
+      <p class="proj-desc">从想法到上线，每个项目都真的在跑。把鼠标放在照片上，可以把它从信封里抽出来看看。</p>
+    </div>
+    <div class="envelope reveal">
       <svg class="env-back" viewBox="0 3.82 1204 838.18" fill="none" aria-hidden="true" preserveAspectRatio="none">
         <path d="M2.46217 248.367L0 842H1204L1202.11 248.367V222.504L1201.53 217.325C1200.73 210.254 1197.91 203.563 1193.41 198.055C1190.64 194.676 1187.3 191.812 1183.54 189.598L1175.45 184.836C1170.69 182.038 1165.69 179.685 1160.5 177.807L1110.44 159.692L628.919 8.08762C612.142 2.80565 594.207 2.41894 577.219 6.97289L109.566 157.229L37.877 184.395C31.5601 186.789 25.7572 190.364 20.7786 194.93C15.9946 199.317 12.0542 204.543 9.15227 210.349L8.95889 210.736C5.48709 217.683 3.51113 225.28 3.15865 233.038L2.46217 248.367Z" fill="#F2F0EA"/>
       </svg>
-      <span class="env-photos" aria-hidden="true">
-        <span class="env-letter"></span>
-        <img src="assets/img/me-3.jpg" alt="" style="--r:-8deg;--x:6%;--w:120px" />
-        <img src="assets/img/sea-sunset.jpg" alt="" style="--r:4deg;--x:26%;--w:150px" />
-        <img src="assets/img/color-village.jpg" alt="" style="--r:-3deg;--x:48%;--w:135px" />
-        <img src="assets/img/mudflat-bird.jpg" alt="" style="--r:9deg;--x:68%;--w:118px" />
-        <img src="assets/img/me-1.jpg" alt="" style="--r:13deg;--x:85%;--w:96px" />
+
+      <!-- 从信封口探出的项目卡（由 data.js 渲染） -->
+      <span class="env-projects" id="envProjects">
+        <span class="env-letter" aria-hidden="true"></span>
       </span>
-      <span class="env-tag hand" aria-hidden="true">recently written &#10047;</span>
-      <span class="env-tape" aria-hidden="true">WRITING WORK EXPLORED</span>
-      <span class="env-body">
-        <span class="env-stamp" aria-hidden="true"></span>
+
+      <span class="env-tag hand" aria-hidden="true">shipped lately &#10047;</span>
+      <span class="env-tape" aria-hidden="true">REAL PROJECTS INSIDE</span>
+      <span class="env-body" aria-hidden="true">
+        <span class="env-stamp"></span>
       </span>
       <span class="env-flap" aria-hidden="true"></span>
       <span class="env-seal" aria-hidden="true">&#10047;</span>
       <span class="env-front">
-        <em class="env-script">On Paper:</em>
-        <strong class="env-title">WRITING PORTFOLIO</strong>
+        <em class="env-script">In Code:</em>
+        <strong class="env-title">PROJECT PORTFOLIO</strong>
       </span>
-      <span class="env-addr hand" aria-hidden="true">sealed with &#10047; &mdash; open me to read</span>
-    </a>
+      <span class="env-addr hand" aria-hidden="true">sealed with &#10047; &mdash; hover to pull one out</span>
+    </div>
+    <noscript><p class="noscript-note">作品列表需要启用 JavaScript 查看，或直接访问 departure.echocanoe.com / echocanoe.com/sbti-test</p></noscript>
   </section>
 
   <!-- 文章拍立得 -->
-  <section class="section-wordsp" id="words">
+  <!-- <section class="section-wordsp" id="words">
     <div class="wordsp-grid">
       <div class="wordsp-text reveal">
         <p class="proj-kicker">WORDS &middot; 写点东西</p>
@@ -524,20 +512,7 @@
       </div>
     </div>
     <noscript><p class="noscript-note">文章列表需要启用 JavaScript 查看。</p></noscript>
-  </section>
-
-  <!-- 居中陈述 -->
-  <section class="section-cce">
-    <p class="exp-kicker reveal">CONTENT CREATION EXPERIENCE</p>
-    <p class="cce-big reveal">从产品官网、活动页到独立小项目，<br />我都在认真做创作的东西</p>
-    <div class="cce-cols reveal">
-      <svg viewBox="0 0 100 130" class="cce-squiggle" aria-hidden="true">
-        <path d="M14,8 C-4,44 10,70 30,74 C50,78 44,104 26,122" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 5"/>
-      </svg>
-      <p><strong>和写代码并行的，是写作。</strong>我相信好的作品会自己说话，而好的文字能让它走得更远。</p>
-      <p>写过的东西散落在公众号、小红书和这个网站的角落。比起追逐热点，我更想留下一些过两年翻出来还成立的内容 &mdash; 能被认真读完，就更好了。</p>
-    </div>
-  </section>
+  </section> -->
 
   <!-- HIT ME UP NOW -->
   <section class="section-hitme">

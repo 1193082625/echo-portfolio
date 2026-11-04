@@ -6,15 +6,15 @@
 window.SITE_DATA = {
 
   /* ---------- 作品 ----------
-     featured: true  → 首页精选大卡（拍立得板式，建议放最重要的 2 个）
-     featured: false → 小卡网格（项目多了自动铺开，最多约 6-9 个，再多可自行分页）
-     cover: 图片路径（建议 4:3 或宽幅截图，放 assets/img/）
-     urlLabel: 卡片上展示的域名文字
-     caption: 拍立得下方的手写小字
+     所有作品都会渲染进「信封作品集」（SHIPPED WORKS 区块）。
+     cover: 图片路径，放 assets/img/；卡片只锁高度、宽度按图片原始比例展示，
+            所以竖版截图 / 横版截图都可以，不必裁成统一尺寸。
+     tag: 卡片标签页上的小字（如 WEB APP · 2026）
+     建议同时放 2-4 个：再多会自动换行向上叠，视觉上会挤。
+     url: 点击卡片跳转的线上地址
   */
   works: [
     {
-      featured: true,
       tag: "WEB APP · 2026",
       title: "发车日记",
       en: "Departure Diary",
@@ -25,7 +25,6 @@ window.SITE_DATA = {
       cover: "assets/img/work-fache.png"
     },
     {
-      featured: true,
       tag: "FUN TEST · 2026",
       title: "怪人样本库",
       en: "Specimen",

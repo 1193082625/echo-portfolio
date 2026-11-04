@@ -4,38 +4,30 @@
 
   const DATA = window.SITE_DATA || { works: [], articles: [] };
 
-  /* ---------- 渲染：项目横滑卡（SERVICES 下方） ---------- */
+  /* ---------- 渲染：信封里的项目卡 ----------
+     图片保持原始宽高比：卡片只锁高度，宽度由 height:auto 决定。
+     鼠标悬停时由 CSS 做「抽出 + 放大」效果。 */
   function renderProjects() {
-    const track = document.getElementById("projTrack");
-    if (!track) return;
+    const box = document.getElementById("envProjects");
+    if (!box) return;
 
-    track.innerHTML = DATA.works
-      .map(
-        (w) => `
-      <a class="proj-card reveal" href="${w.url}" target="_blank" rel="noopener">
-        <span class="proj-cover"><img src="${w.cover}" alt="${w.title}" loading="lazy" /><span class="proj-badge" aria-hidden="true">&#8599;</span></span>
-        <span class="proj-name">${w.title}</span>
-        <span class="proj-sub">${w.en}</span>
-        <span class="proj-role">${w.tag}</span>
+    const tilts = [-4, 3.5, -2, 4.5, -3];
+    box.insertAdjacentHTML(
+      "beforeend",
+      DATA.works
+        .map(
+          (w, i) => `
+      <a class="env-card" href="${w.url}" target="_blank" rel="noopener" style="--r:${tilts[i % tilts.length]}deg" aria-label="${w.title} · ${w.en}">
+        <img src="${w.cover}" alt="${w.title}" loading="lazy" />
+        <span class="env-card-tab">
+          <span class="env-card-name">${w.title}</span>
+          <span class="env-card-tag">${w.tag}</span>
+          <span class="env-card-open" aria-hidden="true">&#8599;</span>
+        </span>
       </a>`
-      )
-      .join("") + `
-      <div class="proj-card proj-card-soon reveal" aria-hidden="true">
-        <span class="proj-cover"><span class="proj-soon-inner hand">next departure<br />loading&hellip; &#10047;</span></span>
-        <span class="proj-name">COMING SOON</span>
-        <span class="proj-sub">下一个项目在路上</span>
-      </div>`;
-  }
-
-  /* ---------- 项目横滑：PREVIOUS / NEXT ---------- */
-  function initProjNav() {
-    const track = document.getElementById("projTrack");
-    const prev = document.getElementById("projPrev");
-    const next = document.getElementById("projNext");
-    if (!track || !prev || !next) return;
-    const step = () => Math.min(track.clientWidth * 0.8, 640);
-    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
-    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+        )
+        .join("")
+    );
   }
 
   /* ---------- 渲染：文章拍立得 ---------- */
@@ -94,7 +86,6 @@
   /* ---------- 渲染 ---------- */
   renderProjects();
   renderWordPolaroids();
-  initProjNav();
   initTalkForm();
 
   /* ---------- 导航滚动态 ---------- */
