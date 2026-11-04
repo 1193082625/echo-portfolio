@@ -50,9 +50,10 @@ window.SITE_DATA = {
   ],
 
   /* ---------- 文章 ----------
-     date: "YYYY-MM-DD"（用于年份分组和排序）
-     tag: 用于标签筛选，建议固定用这几个：开发手记 / 设计笔记 / 随笔
+     date: "YYYY-MM-DD"（用于排序）
+     tag: 开发手记 / 设计笔记 / 随笔
      url: 站内文章页路径，如 articles/xxx.html
+     cover: 拍立得卡片用的图片路径
   */
   articles: [
     {
@@ -61,7 +62,8 @@ window.SITE_DATA = {
       tag: "开发手记",
       title: "「发车日记」是怎么发车的",
       excerpt: "一个库存管理小工具从一句\u201c要不我来做个吧\u201d，到真实跑在生意里的全过程。",
-      url: "articles/fache-diary.html"
+      url: "articles/fache-diary.html",
+      cover: "assets/img/work-fache.png"
     },
     {
       date: "2026-10-15",
@@ -69,7 +71,8 @@ window.SITE_DATA = {
       tag: "设计笔记",
       title: "造一个「怪人样本库」：18 道题背后的设计",
       excerpt: "怎么把一次人格测试做得不像测试，而像一本正经胡说八道的田野调查手册。",
-      url: "articles/specimen.html"
+      url: "articles/specimen.html",
+      cover: "assets/img/work-sbti.webp"
     },
     {
       date: "2026-09-30",
@@ -77,7 +80,8 @@ window.SITE_DATA = {
       tag: "随笔",
       title: "前端开发者的写作手记",
       excerpt: "为什么写、写什么、怎么坚持 — 一个既写代码又写字的人的真实答案。",
-      url: "articles/writing-notes.html"
+      url: "articles/writing-notes.html",
+      cover: "assets/img/sea-sunset.jpg"
     }
     /* ↓ 以后加新文章，照这个样子往下面贴：
     ,{

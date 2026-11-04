@@ -4,107 +4,67 @@
 
   const DATA = window.SITE_DATA || { works: [], articles: [] };
 
-  /* ---------- 渲染：作品（精选大卡 + 小卡网格） ---------- */
-  function renderWorks() {
-    const featuredBox = document.getElementById("workFeatured");
-    const gridBox = document.getElementById("workGrid");
-    if (!featuredBox || !gridBox) return;
+  /* ---------- 渲染：项目横滑卡（SERVICES 下方） ---------- */
+  function renderProjects() {
+    const track = document.getElementById("projTrack");
+    if (!track) return;
 
-    const feats = DATA.works.filter((w) => w.featured);
-    const minis = DATA.works.filter((w) => !w.featured);
-
-    featuredBox.innerHTML = feats
-      .map(
-        (w, i) => `
-      <a class="work-card work-scrap reveal ${i % 2 ? "work-card-flip" : ""}" href="${w.url}" target="_blank" rel="noopener">
-        <figure class="work-polaroid">
-          <span class="pin" aria-hidden="true"></span>
-          <span class="tape tape-top" aria-hidden="true"></span>
-          <img src="${w.cover}" alt="${w.title} 界面截图" loading="lazy" />
-          <figcaption class="hand">${w.caption || w.en}</figcaption>
-        </figure>
-        <div class="work-meta">
-          <span class="work-tag">${w.tag}</span>
-          <h3 class="work-name">${w.title} <em>${w.en}</em></h3>
-          <p class="work-desc">${w.desc}</p>
-          <span class="work-link">${w.urlLabel} <span class="arrow">&rarr;</span></span>
-        </div>
-      </a>`
-      )
-      .join("");
-
-    gridBox.innerHTML = minis
+    track.innerHTML = DATA.works
       .map(
         (w) => `
-      <a class="work-mini reveal" href="${w.url}" target="_blank" rel="noopener">
-        <span class="work-mini-cover"><img src="${w.cover}" alt="${w.title}" loading="lazy" /><span class="tape tape-top" aria-hidden="true"></span></span>
-        <span class="work-tag">${w.tag}</span>
-        <h4 class="work-mini-name">${w.title} <em>${w.en}</em></h4>
-        <span class="work-link">${w.urlLabel} <span class="arrow">&rarr;</span></span>
+      <a class="proj-card reveal" href="${w.url}" target="_blank" rel="noopener">
+        <span class="proj-cover"><img src="${w.cover}" alt="${w.title}" loading="lazy" /><span class="proj-badge" aria-hidden="true">&#8599;</span></span>
+        <span class="proj-name">${w.title}</span>
+        <span class="proj-sub">${w.en}</span>
+        <span class="proj-role">${w.tag}</span>
+      </a>`
+      )
+      .join("") + `
+      <div class="proj-card proj-card-soon reveal" aria-hidden="true">
+        <span class="proj-cover"><span class="proj-soon-inner hand">next departure<br />loading&hellip; &#10047;</span></span>
+        <span class="proj-name">COMING SOON</span>
+        <span class="proj-sub">下一个项目在路上</span>
+      </div>`;
+  }
+
+  /* ---------- 项目横滑：PREVIOUS / NEXT ---------- */
+  function initProjNav() {
+    const track = document.getElementById("projTrack");
+    const prev = document.getElementById("projPrev");
+    const next = document.getElementById("projNext");
+    if (!track || !prev || !next) return;
+    const step = () => Math.min(track.clientWidth * 0.8, 640);
+    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+  }
+
+  /* ---------- 渲染：文章拍立得 ---------- */
+  function renderWordPolaroids() {
+    const box = document.getElementById("wordPolaroids");
+    if (!box) return;
+    box.innerHTML = DATA.articles
+      .map(
+        (a, i) => `
+      <a class="wpol reveal" href="${a.url}" style="--r:${[-6, 3, -2][i % 3]}deg">
+        <span class="wpol-img"><img src="${a.cover}" alt="" loading="lazy" /></span>
+        <span class="wpol-caption">${a.title}</span>
+        <span class="wpol-meta">${a.date.replace(/-/g, " · ")} · ${a.read}</span>
       </a>`
       )
       .join("");
-
-    // 没有网格项目时隐藏 "more goods" 标注
-    document.getElementById("workGridWrap").style.display = minis.length ? "" : "none";
   }
 
-  /* ---------- 渲染：文章（年份分组 + 标签筛选） ---------- */
-  let activeTag = "ALL";
-
-  function renderChips() {
-    const chipsBox = document.getElementById("wordChips");
-    const tags = [...new Set(DATA.articles.map((a) => a.tag))];
-    chipsBox.innerHTML = ["ALL", ...tags]
-      .map(
-        (t) =>
-          `<button class="chip ${t === activeTag ? "chip-active" : ""}" data-tag="${t}" role="tab" aria-selected="${t === activeTag}">${
-            t === "ALL" ? "全部" : t
-          }</button>`
-      )
-      .join("");
-  }
-
-  function renderArticles() {
-    const listBox = document.getElementById("wordsList");
-    const countBox = document.getElementById("wordCount");
-    if (!listBox) return;
-
-    const list = [...DATA.articles].sort((a, b) => (a.date < b.date ? 1 : -1));
-    const shown = activeTag === "ALL" ? list : list.filter((a) => a.tag === activeTag);
-
-    // 按年份分组
-    const groups = {};
-    shown.forEach((a) => {
-      const y = a.date.slice(0, 4);
-      (groups[y] = groups[y] || []).push(a);
+  /* ---------- 联系表单：mailto ---------- */
+  function initTalkForm() {
+    const form = document.getElementById("talkForm");
+    if (!form) return;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const subject = `Hi Echo，来自 ${fd.get("name") || "访客"} 的合作请求`;
+      const body = `${fd.get("text") || ""}\n\n—\nName: ${fd.get("name")}\nEmail: ${fd.get("email")}`;
+      window.location.href = `mailto:hello@echocanoe.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
-
-    listBox.innerHTML = Object.keys(groups)
-      .sort((a, b) => (a < b ? 1 : -1))
-      .map(
-        (year) => `
-      <div class="word-year-wrap">
-        <div class="word-year hand">${year} <svg viewBox="0 0 60 12" class="scribble" aria-hidden="true"><path d="M2,8 C14,3 26,10 38,5 C46,2 52,6 58,4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-        ${groups[year]
-          .map(
-            (a) => `
-        <a class="word-row reveal" href="${a.url}">
-          <span class="word-date">${a.date.replace(/-/g, " · ")}</span>
-          <div class="word-body">
-            <h3 class="word-title">${a.title}</h3>
-            <p class="word-excerpt">${a.excerpt}</p>
-          </div>
-          <span class="word-read">${a.read} · ${a.tag}</span>
-        </a>`
-          )
-          .join("")}
-      </div>`
-      )
-      .join("");
-
-    countBox.textContent = `${shown.length} 篇${activeTag === "ALL" ? "" : " · " + activeTag}`;
-    observeReveals();
   }
 
   /* ---------- 滚动渐现（需在渲染前定义，供渲染函数调用） ---------- */
@@ -132,18 +92,10 @@
   }
 
   /* ---------- 渲染 ---------- */
-  renderWorks();
-  if (document.getElementById("wordChips")) {
-    renderChips();
-    renderArticles();
-    document.getElementById("wordChips").addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip");
-      if (!btn) return;
-      activeTag = btn.dataset.tag;
-      renderChips();
-      renderArticles();
-    });
-  }
+  renderProjects();
+  renderWordPolaroids();
+  initProjNav();
+  initTalkForm();
 
   /* ---------- 导航滚动态 ---------- */
   const nav = document.querySelector(".nav");
