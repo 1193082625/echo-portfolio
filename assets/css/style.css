@@ -1626,7 +1626,8 @@ a { color: inherit; text-decoration: none; }
 /* 蜜罐字段：视觉上彻底移走，但对机器人可见 */
 .talk-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
 
-/* 提交成功提示 */
+/* 提交成功提示（hidden 属性必须赢过下面的 display:flex） */
+.talk-done[hidden] { display: none !important; }
 .talk-done {
   margin-top: 22px;
   display: flex; align-items: flex-start; gap: 12px;
