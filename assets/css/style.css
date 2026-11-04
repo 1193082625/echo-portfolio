@@ -719,25 +719,17 @@ a { color: inherit; text-decoration: none; }
   position: relative;
   display: grid; grid-template-columns: 1.05fr 0.95fr;
   gap: clamp(24px, 3.5vw, 52px); align-items: center;
-  background: linear-gradient(165deg, #d2a76e 0%, #c69a5f 48%, #b9884e 100%);
-  border-radius: 20px;
-  padding: clamp(40px, 5vw, 64px) clamp(24px, 3.6vw, 52px) clamp(56px, 6vw, 80px);
-  box-shadow:
-    0 34px 80px rgba(0, 0, 0, 0.62),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    inset 0 0 90px rgba(96, 61, 24, 0.38);
-}
-.board-clip {
-  position: absolute; top: -34px; left: 50%; transform: translateX(-50%);
-  width: clamp(64px, 7vw, 92px); z-index: 20;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+  background: url("../img/folder-bg.jpg") center / cover no-repeat #0f0e0c;
+  background-size: 116% 110%;
+  border-radius: 14px;
+  padding: clamp(56px, 7vw, 96px) clamp(32px, 5vw, 76px) clamp(64px, 7vw, 96px);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.62);
 }
 .about-board::before {
-  /* 板面纸纹 */
-  content: ""; position: absolute; inset: 0; border-radius: 20px; pointer-events: none;
+  content: ""; position: absolute; inset: 0; border-radius: 14px; pointer-events: none;
   background:
-    radial-gradient(ellipse 60% 45% at 18% 12%, rgba(255, 235, 200, 0.16), transparent 60%),
-    radial-gradient(ellipse 50% 40% at 85% 90%, rgba(70, 42, 12, 0.22), transparent 65%);
+    radial-gradient(ellipse 60% 45% at 18% 12%, rgba(255, 235, 200, 0.10), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 90%, rgba(0, 0, 0, 0.18), transparent 65%);
 }
 
 /* ---- 左侧拼贴 ---- */
@@ -753,7 +745,7 @@ a { color: inherit; text-decoration: none; }
   clip-path: polygon(0 4%, 4% 0, 20% 3%, 40% 0, 60% 3%, 80% 0, 100% 4%, 98% 30%, 100% 60%, 97% 88%, 100% 96%, 90% 100%, 70% 97%, 50% 100%, 30% 97%, 10% 100%, 0 94%, 2% 60%, 0 30%);
 }
 .board-underlay-b {
-  right: 6%; bottom: -3%; width: 46%; height: 42%;
+  right: 6%; bottom: -7%; width: 46%; height: 42%;
   background: #e9c9d2; transform: rotate(6deg); z-index: 0;
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
   clip-path: polygon(3% 0, 24% 4%, 46% 0, 68% 4%, 90% 0, 100% 6%, 97% 34%, 100% 62%, 97% 90%, 100% 100%, 78% 96%, 56% 100%, 34% 96%, 12% 100%, 0 92%, 3% 64%, 0 36%, 3% 12%);
@@ -807,7 +799,7 @@ a { color: inherit; text-decoration: none; }
 
 /* 彩色村子拍立得（照片角贴固定） */
 .board-photo-village {
-  right: 1%; top: 30%; width: 42%; transform: rotate(3.5deg); z-index: 5;
+  right: 7%; top: 35%; width: 42%; transform: rotate(3.5deg); z-index: 5;
   animation: float-b 10s ease-in-out infinite;
 }
 .board-photo-village img { aspect-ratio: 4 / 3; }
@@ -828,7 +820,7 @@ a { color: inherit; text-decoration: none; }
 
 /* 白鹭小快照 */
 .board-photo-bird {
-  left: 42%; bottom: 26%; width: 26%; transform: rotate(8deg); z-index: 7;
+  left: 40%; bottom: 32%; width: 26%; transform: rotate(-10deg); z-index: 7;
   padding: 5px 5px 4px;
   animation: float-a 8.5s ease-in-out infinite;
 }
@@ -836,7 +828,7 @@ a { color: inherit; text-decoration: none; }
 
 /* 落日明信片 */
 .postcard {
-  left: 0; bottom: 2%; width: 56%; z-index: 6;
+  left: 0; bottom: -5%; width: 56%; z-index: 6;
   display: flex; align-items: stretch;
   background: #f4edda; transform: rotate(-4deg);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
@@ -864,7 +856,7 @@ a { color: inherit; text-decoration: none; }
 
 /* 手写标注 */
 .board-fav {
-  right: 47%; top: 34%; z-index: 8; color: var(--accent); text-align: right;
+  right: 47%; top: 26%; z-index: 8; color: var(--accent); text-align: right;
   transform: rotate(-6deg);
   animation: float-a 7.5s ease-in-out infinite;
 }
@@ -873,10 +865,10 @@ a { color: inherit; text-decoration: none; }
 
 /* 登机牌 */
 .bpass {
-  right: 0; bottom: 15%; width: 44%; z-index: 6;
+  right: 58px; bottom: -1%; width: 44%; z-index: 6;
   display: flex; align-items: stretch;
   background: #f2e9d4; color: #2f2920;
-  transform: rotate(3deg);
+  transform: rotate(7deg);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
 }
 .bpass::before, .bpass::after {
@@ -912,13 +904,13 @@ a { color: inherit; text-decoration: none; }
 }
 .bstamp span { font-size: clamp(7px, 0.9vw, 9px); }
 .bstamp i { font-style: normal; color: #b06a80; font-size: 8px; }
-.bstamp-1 { right: 4%; top: 2%; width: clamp(40px, 5.5vw, 54px); height: clamp(48px, 6.5vw, 62px); transform: rotate(8deg); z-index: 7; }
-.bstamp-2 { left: 4%; top: 51%; width: clamp(36px, 5vw, 48px); height: clamp(44px, 6vw, 58px); transform: rotate(-12deg); z-index: 7; }
+.bstamp-1 { right: 10%; top: -8%; width: clamp(40px, 5.5vw, 54px); height: clamp(48px, 6.5vw, 62px); transform: rotate(8deg); z-index: 7; }
+.bstamp-2 { left: -4%; top: 49%; width: clamp(36px, 5vw, 48px); height: clamp(44px, 6vw, 58px); transform: rotate(-12deg); z-index: 7; }
 
 /* 邮戳 */
 .bpostmark {
-  left: 14%; top: 45%; width: clamp(84px, 12vw, 128px); color: rgba(64, 46, 22, 0.55);
-  transform: rotate(-14deg); z-index: 1; opacity: 0.85;
+  right: 14%; bottom: 13%; width: clamp(84px, 12vw, 128px); color: rgba(64, 46, 22, 0.55);
+  transform: rotate(-14deg); z-index: 5; opacity: 0.85;
 }
 .bpostmark svg { display: block; width: 100%; height: auto; }
 
@@ -947,9 +939,13 @@ a { color: inherit; text-decoration: none; }
   padding: clamp(30px, 3.6vw, 52px) clamp(24px, 3vw, 44px) clamp(34px, 4vw, 54px);
   transform: rotate(0.6deg);
   box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5);
+  margin-left: -3vw;
+  height: 100%;
+  margin-top: 3vh;
+  width: 100%;
 }
 .note-clip {
-  position: absolute; top: -22px; right: 9%; width: clamp(24px, 2.6vw, 34px);
+  position: absolute; top: -59px; right: 13%; width: clamp(24px, 2.6vw, 52px);
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
 }
 .note-title { margin-bottom: 24px; line-height: 1.08; }
@@ -1024,20 +1020,20 @@ a { color: inherit; text-decoration: none; }
   background: rgba(247, 243, 234, 0.4);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
 }
-.license-tape2 { right: -14px; top: 34%; left: auto; transform: rotate(64deg); }
+.license-tape2 { right: -30px; top: 59%; left: auto; transform: rotate(64deg); }
 
 .board-tape-a {
-  left: 40%; top: 60%; width: 15%; height: 18px; z-index: 8;
+  left: 36%; top: 67%; width: 15%; height: 18px; z-index: 8;
   transform: rotate(38deg);
   background: repeating-linear-gradient(45deg, rgba(232, 160, 180, 0.55) 0 6px, rgba(247, 243, 234, 0.42) 6px 12px);
 }
 .board-tape-b {
-  left: 4%; top: 27%; width: 12%; height: 16px; z-index: 7;
+  left: -3%; top: 2%; width: 12%; height: 16px; z-index: 7;
   transform: rotate(-18deg);
   background: radial-gradient(circle 2px, rgba(201, 184, 146, 0.9) 96%, transparent 100%) 0 0 / 8px 8px, rgba(247, 243, 234, 0.4);
 }
 .board-tape-c {
-  right: 6%; bottom: 9%; width: 11%; height: 14px; z-index: 9;
+  right: 4%; bottom: 15%; width: 11%; height: 14px; z-index: 9;
   transform: rotate(28deg);
   background: repeating-linear-gradient(90deg, rgba(173, 196, 230, 0.55) 0 5px, rgba(247, 243, 234, 0.4) 5px 10px);
 }
@@ -1090,7 +1086,7 @@ a { color: inherit; text-decoration: none; }
 
 /* 咖啡渍 */
 .coffee-stain {
-  left: 21%; top: 41%; width: 16%; aspect-ratio: 1; z-index: 2;
+  left: 29%; bottom: -10%; width: 16%; aspect-ratio: 1; z-index: 2;
   border-radius: 50%;
   border: 5px solid rgba(112, 74, 34, 0.18);
   box-shadow: inset 0 0 0 2px rgba(112, 74, 34, 0.1), 0 0 0 3px rgba(112, 74, 34, 0.05);
@@ -1106,7 +1102,7 @@ a { color: inherit; text-decoration: none; }
 
 /* 条纹收据 */
 .receipt {
-  left: 27%; top: 34%; width: 30%; z-index: 5;
+  right: 8%; top: 2%; width: 30%; z-index: 2;
   background: #f4eedb;
   padding: 9% 7% 7% 9%;
   transform: rotate(8deg);
@@ -1146,7 +1142,7 @@ a { color: inherit; text-decoration: none; }
 
 /* 便签右上角：撕下来的条码贴纸堆 */
 .label-pile {
-  position: absolute; right: -12px; top: -14px; width: clamp(56px, 6vw, 80px); aspect-ratio: 1.1;
+  position: absolute; right: -12px; top: -42px; width: clamp(56px, 6vw, 100px); aspect-ratio: 1.1;
   z-index: 8; transform: rotate(9deg);
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
 }
