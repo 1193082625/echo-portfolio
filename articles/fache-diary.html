@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>「发车日记」是怎么发车的 | ECHO</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="article">
+    <a class="article-back" href="../index.html#words">&larr; BACK TO WORDS / 回到文章</a>
+    <span class="article-tag">开发手记</span>
+    <h1 class="article-title">「发车日记」是怎么发车的</h1>
+    <p class="article-meta">2026 · 10 · 28 &nbsp;/&nbsp; 8 MIN READ &nbsp;/&nbsp; ECHO</p>
+
+    <figure class="article-cover"><img src="../assets/img/work-fache.png" alt="发车日记界面" /></figure>
+
+    <div class="article-body">
+      <p>事情的起点很简单：家里人做生意，每天水果发车、入库、对账，全靠微信群里你一句我一句。到了月底，谁也说不清这个月到底发了几趟、库存还剩多少。<strong>「要不我来做个吧。」</strong>——说这句话的时候，我还不知道后面有多少坑等着我。</p>
+
+      <h2>先想清楚，再动手</h2>
+      <p>这个工具的用户不是程序员，是每天凌晨四点起床的经营者。所以第一条原则很快就定下来了：<strong>任何操作不能超过三步</strong>。新建发车、独立入库、发车记录确认——三个动作放在首页最显眼的位置，其它一切都可以往后放。</p>
+      <p>第二条原则是「先确认，再入库」。采集员在产地提交发车信息后，经营者在手机上核对一遍斤数，确认之后才真正计入库存。听起来是很朴素的流程，但它解决的是生意里最容易扯皮的部分。</p>
+
+      <blockquote>好的工具不是功能多，而是让用户少想。</blockquote>
+
+      <h2>技术上踩的坑</h2>
+      <p>前端这边没有用什么重框架的必要，核心是<strong>列表 + 表单 + 状态同步</strong>。但有几个点值得记下来：</p>
+      <ul>
+        <li>斤数输入必须兼容小数和"斤两"的口语习惯，输入框做了自动格式化；</li>
+        <li>离线弱网环境下提交要能本地暂存，联网后再同步；</li>
+        <li>经营者最关心的是"今天"——所以首页所有数字都围绕今天组织，历史数据收进二级页面。</li>
+      </ul>
+      <p>尤其是第三点。我最初把功能做得大而全，用户测试的时候直接说："我只想知道今天发了几趟。"于是整个首页推翻重做，把「今日发车」放在了最下面一屏的黄金位置。</p>
+
+      <h2>上线之后</h2>
+      <p>现在它每天都在被真实使用。看到"2 条发车记录待确认"这种提示变成日常的一部分，比任何数据报表都让我高兴。</p>
+      <p>下一步想加上多角色权限和月度对账导出。<strong>一个工具的生命力，在于它敢跟着真实业务长。</strong></p>
+
+      <p>如果你也在给家里或朋友做类似的工具，欢迎来交流，坑我都替你踩过了。</p>
+    </div>
+
+    <nav class="article-nav">
+      <a href="../index.html#words">&larr; ALL WORDS</a>
+      <a href="specimen.html">NEXT: 造一个「怪人样本库」 &rarr;</a>
+    </nav>
+  </main>
+</body>
+</html>

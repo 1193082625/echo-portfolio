@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECHO | 前端开发 &amp; 内容创作</title>
+  <meta name="description" content="Echo — 前端开发 & 内容创作。做产品，也写字。作品集与文字都在这里。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23101010'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f2ecdf' font-family='Georgia,serif'>E</text></svg>" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- 噪点纹理 -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- 导航 -->
+  <header class="nav" id="top">
+    <a class="nav-brand" href="#top">
+      <span class="nav-avatar"><img src="assets/img/me-2.jpg" alt="Echo" /></span>
+      <span class="nav-name">ECHO<br /><em>front-end &amp; words</em></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#about">ABOUT ME</a>
+      <a href="#work">MY WORK</a>
+      <a href="#words">WORDS</a>
+    </nav>
+    <a class="nav-cta" href="#contact">SAY HI <span class="arrow">&rarr;</span></a>
+  </header>
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="hero-collage" id="heroCollage">
+
+      <!-- 背层撕纸 -->
+      <div class="paper paper-cream" data-depth="14" aria-hidden="true"></div>
+      <div class="paper paper-pink" data-depth="22" aria-hidden="true"></div>
+
+      <!-- 胶片边 -->
+      <div class="filmstrip" data-depth="30" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <!-- 宝丽来照片 -->
+      <figure class="polaroid" data-depth="8">
+        <span class="pin" aria-hidden="true"></span>
+        <span class="tape tape-top" aria-hidden="true"></span>
+        <img src="assets/img/me-1.jpg" alt="Echo 的照片" />
+        <figcaption>hi, it's me &nbsp;&#10047;&nbsp; '26</figcaption>
+        <span class="tape tape-bottom" aria-hidden="true"></span>
+        <svg class="paperclip" viewBox="0 0 40 90" aria-hidden="true">
+          <path d="M13 18 v52 a9 9 0 0 0 18 0 V24 a6 6 0 0 0 -12 0 v48" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/>
+        </svg>
+      </figure>
+
+      <!-- 夹在后面的第二张拍立得 -->
+      <figure class="polaroid polaroid-mini" data-depth="18">
+        <span class="tape tape-top" aria-hidden="true"></span>
+        <img src="assets/img/me-3.jpg" alt="海边的照片" />
+        <figcaption>sea day</figcaption>
+      </figure>
+
+      <!-- 邮票（带齿孔） -->
+      <div class="stamp" data-depth="26" aria-hidden="true">
+        <svg viewBox="0 0 80 96" role="img">
+          <defs>
+            <mask id="stampPerf">
+              <rect width="80" height="96" fill="#fff" />
+              <g fill="#000">
+                <circle cx="5" cy="0" r="3.2" /><circle cx="15" cy="0" r="3.2" /><circle cx="25" cy="0" r="3.2" /><circle cx="35" cy="0" r="3.2" /><circle cx="45" cy="0" r="3.2" /><circle cx="55" cy="0" r="3.2" /><circle cx="65" cy="0" r="3.2" /><circle cx="75" cy="0" r="3.2" />
+                <circle cx="5" cy="96" r="3.2" /><circle cx="15" cy="96" r="3.2" /><circle cx="25" cy="96" r="3.2" /><circle cx="35" cy="96" r="3.2" /><circle cx="45" cy="96" r="3.2" /><circle cx="55" cy="96" r="3.2" /><circle cx="65" cy="96" r="3.2" /><circle cx="75" cy="96" r="3.2" />
+                <circle cx="0" cy="5" r="3.2" /><circle cx="0" cy="15" r="3.2" /><circle cx="0" cy="25" r="3.2" /><circle cx="0" cy="35" r="3.2" /><circle cx="0" cy="45" r="3.2" /><circle cx="0" cy="55" r="3.2" /><circle cx="0" cy="65" r="3.2" /><circle cx="0" cy="75" r="3.2" /><circle cx="0" cy="85" r="3.2" />
+                <circle cx="80" cy="5" r="3.2" /><circle cx="80" cy="15" r="3.2" /><circle cx="80" cy="25" r="3.2" /><circle cx="80" cy="35" r="3.2" /><circle cx="80" cy="45" r="3.2" /><circle cx="80" cy="55" r="3.2" /><circle cx="80" cy="65" r="3.2" /><circle cx="80" cy="75" r="3.2" /><circle cx="80" cy="85" r="3.2" />
+              </g>
+            </mask>
+          </defs>
+          <g mask="url(#stampPerf)">
+            <rect width="80" height="96" fill="#f2ead8" />
+            <rect x="7" y="8" width="66" height="80" fill="none" stroke="#a89a7c" stroke-width="0.8" stroke-dasharray="3 2.5" />
+            <text x="40" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="1.5" fill="#3d362c">ECHO</text>
+            <text x="40" y="53" text-anchor="middle" font-size="11" fill="#b06a80">&#10047;</text>
+            <text x="40" y="70" text-anchor="middle" font-family="Georgia, serif" font-size="9" letter-spacing="2.5" fill="#3d362c">20 26</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 登机牌票根 -->
+      <div class="ticket" data-depth="16" aria-hidden="true">
+        <span class="ticket-main">
+          <span class="ticket-kicker">BOARDING PASS</span>
+          <span class="ticket-name">ECHO &middot; CANOE</span>
+          <span class="ticket-route">SHA &rarr; ANYWHERE</span>
+          <span class="ticket-foot">SEAT 01A &nbsp;&middot;&nbsp; GATE 04 &nbsp;&middot;&nbsp; 2026</span>
+        </span>
+        <span class="ticket-stub">
+          <span class="ticket-code">&#10047;</span>
+          <span class="barcode"></span>
+        </span>
+      </div>
+
+      <!-- 撕纸剪报 -->
+      <div class="clipping" data-depth="22" aria-hidden="true">
+        <span>FRONT-END DEV &nbsp;&#10047;</span>
+        <span>CONTENT CREATOR</span>
+      </div>
+
+      <!-- 圆形贴纸 -->
+      <div class="sticker" data-depth="32" aria-hidden="true">
+        <span class="hand">open<br />for work &#10047;</span>
+      </div>
+
+      <!-- 爱心涂鸦 -->
+      <div class="doodle doodle-hearts" data-depth="28" aria-hidden="true">
+        <svg viewBox="0 0 70 60">
+          <path d="M18,28 C8,18 12,6 22,8 C28,9 30,15 30,17 C30,15 32,9 38,8 C48,6 52,18 42,28 L30,40 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M52,44 C46,38 48,31 54,32 C57,32 58,36 58,37 C58,36 59,32 63,32 C69,31 70,38 64,44 L58,50 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- 手写标注 + 手绘箭头 -->
+      <div class="doodle doodle-me" data-depth="20" aria-hidden="true">
+        <svg viewBox="0 0 120 90" class="doodle-arrow-svg">
+          <path d="M8,12 C40,4 78,14 96,38 C104,49 106,60 102,72" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M92,64 L102,74 L110,62" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="hand">this is me!</span>
+      </div>
+
+      <!-- 星星贴纸 -->
+      <div class="doodle doodle-star1" data-depth="34" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M20,2 C22,14 26,18 38,20 C26,22 22,26 20,38 C18,26 14,22 2,20 C14,18 18,14 20,2 Z" fill="currentColor"/></svg>
+      </div>
+      <div class="doodle doodle-star2" data-depth="40" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M20,2 C22,14 26,18 38,20 C26,22 22,26 20,38 C18,26 14,22 2,20 C14,18 18,14 20,2 Z" fill="currentColor"/></svg>
+      </div>
+
+      <!-- 便利贴 -->
+      <div class="doodle doodle-note" data-depth="24" aria-hidden="true">
+        <span class="hand">code by day,<br />write by night &#10047;</span>
+      </div>
+
+      <!-- 花纹胶带 -->
+      <span class="tape tape-stripe tape-left" data-depth="30" aria-hidden="true"></span>
+      <span class="tape tape-dot tape-right" data-depth="26" aria-hidden="true"></span>
+
+      <!-- 邮戳 -->
+      <div class="postmark" data-depth="26" aria-hidden="true">
+        <svg viewBox="0 0 160 160">
+          <defs>
+            <path id="circlePath" d="M 80,80 m -58,0 a 58,58 0 1,1 116,0 a 58,58 0 1,1 -116,0" />
+          </defs>
+          <circle cx="80" cy="80" r="70" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="80" cy="80" r="44" fill="none" stroke="currentColor" stroke-width="1" />
+          <text font-size="12.5" letter-spacing="3.5" fill="currentColor">
+            <textPath href="#circlePath">DEPARTURE &#10047; ECHO CANOE &#10047; KEEP SHIPPING &#10047;</textPath>
+          </text>
+          <text x="80" y="88" text-anchor="middle" font-size="15" letter-spacing="2" fill="currentColor">2026</text>
+        </svg>
+      </div>
+    </div>
+
+    <p class="hero-kicker reveal">Front-end Dev &amp; Content Creation</p>
+    <h1 class="hero-title reveal">ECHO</h1>
+    <p class="hero-sub reveal">前端开发 &amp; 内容创作 &mdash; 做产品，也写字。</p>
+    <a class="hero-cta reveal" href="#about">
+      <span class="cta-en">VIEW THE GOODS</span>
+      <span class="cta-cn">看看作品</span>
+    </a>
+
+    <div class="hero-scroll" aria-hidden="true"><span></span>scroll</div>
+  </section>
+
+  <!-- 跑马灯分隔 -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>CODE&nbsp;&#10047;&nbsp;FRONT-END&nbsp;&#10047;&nbsp;内容创作&nbsp;&#10047;&nbsp;DESIGN&nbsp;&#10047;&nbsp;WRITING&nbsp;&#10047;&nbsp;做产品&nbsp;&#10047;&nbsp;</span>
+      <span>CODE&nbsp;&#10047;&nbsp;FRONT-END&nbsp;&#10047;&nbsp;内容创作&nbsp;&#10047;&nbsp;DESIGN&nbsp;&#10047;&nbsp;WRITING&nbsp;&#10047;&nbsp;做产品&nbsp;&#10047;&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- 关于我 -->
+  <section class="section section-about" id="about">
+    <div class="section-head reveal">
+      <span class="section-no">01</span>
+      <h2 class="section-title">ABOUT ME <em>关于我</em></h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="about-lead">我是 Echo，一名<mark>前端开发</mark> &amp; <mark>内容创作</mark>者。</p>
+        <p>白天和 JavaScript、CSS 打交道，把一个个想法做成能跑起来的产品；晚上用文字记录这些过程、踩过的坑和突然冒出来的念头。</p>
+        <p>我相信<em>好的作品会自己说话</em>，而好的文字能让它走得更远。所以一边造东西，一边把造东西的事写下来 &mdash; 这个网站就是这两件事的交汇处。</p>
+        <p class="about-sign">currently: building &amp; writing &#10047; Shanghai</p>
+        <p class="about-ps hand">ps. 这个网站本身，也算我的手工作品之一 &#8599;</p>
+      </div>
+
+      <div class="about-photos reveal">
+        <figure class="snap snap-1"><span class="tape tape-top" aria-hidden="true"></span><img src="assets/img/me-2.jpg" alt="Echo 近照" /><figcaption class="hand">coffee &amp; code &#9786;</figcaption></figure>
+        <figure class="snap snap-2"><span class="tape tape-top" aria-hidden="true"></span><img src="assets/img/me-3.jpg" alt="Echo 旅拍" /><figcaption class="hand">看海的日子</figcaption></figure>
+        <figure class="snap snap-3"><span class="tape tape-top" aria-hidden="true"></span><img src="assets/img/me-4.jpg" alt="Echo 在彩色院子里" /><figcaption class="hand">life in color &#10047;</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品 -->
+  <section class="section section-work" id="work">
+    <div class="section-head reveal">
+      <span class="section-no">02</span>
+      <h2 class="section-title">SELECTED WORK <em>作品入口</em></h2>
+      <p class="section-note hand">点开看 live demo &#8599;</p>
+    </div>
+
+    <div class="work-list">
+      <div class="work-featured" id="workFeatured"></div>
+
+      <div class="work-grid-wrap" id="workGridWrap">
+        <div class="work-grid-label reveal">
+          <svg viewBox="0 0 90 34" class="doodle-arrow-svg" aria-hidden="true">
+            <path d="M4,26 C24,10 52,8 82,16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M72,8 L84,16 L74,26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="hand">more goods &rarr;</span>
+        </div>
+        <div class="work-grid" id="workGrid"></div>
+      </div>
+
+      <div class="work-card work-card-ghost reveal">
+        <div class="work-meta">
+          <span class="work-tag">COMING SOON</span>
+          <h3 class="work-name">下一个项目 <em>on the way</em></h3>
+          <p class="work-desc">正在攒灵感，很快就会把新作品钉在这面墙上。如果你有想一起做的，欢迎来聊聊。</p>
+          <span class="work-link">stay tuned&hellip;</span>
+        </div>
+      </div>
+    </div>
+    <noscript><p class="noscript-note">作品列表需要启用 JavaScript 查看，或直接访问 departure.echocanoe.com / echocanoe.com/sbti-test</p></noscript>
+  </section>
+
+  <!-- 文章 -->
+  <section class="section section-words" id="words">
+    <div class="section-head reveal">
+      <span class="section-no">03</span>
+      <h2 class="section-title">WORDS <em>写点东西</em></h2>
+      <p class="section-note hand">站内可读，慢慢看 &#10047;</p>
+    </div>
+
+    <div class="words-tools reveal">
+      <div class="chips" id="wordChips" role="tablist" aria-label="文章标签筛选"></div>
+      <span class="word-count hand" id="wordCount"></span>
+    </div>
+    <div class="words-list" id="wordsList"></div>
+    <noscript><p class="noscript-note">文章列表需要启用 JavaScript 查看。</p></noscript>
+  </section>
+
+  <!-- 联系 -->
+  <section class="section section-contact" id="contact">
+    <div class="section-head reveal">
+      <span class="section-no">04</span>
+      <h2 class="section-title">SAY HI <em>来找我玩</em></h2>
+    </div>
+
+    <p class="contact-lead reveal">有想做的产品、想聊的合作，<br />或者只是想打个招呼 &mdash; 都欢迎。</p>
+
+    <div class="contact-grid">
+      <a class="contact-card contact-mail reveal" href="mailto:hello@echocanoe.com">
+        <span class="contact-label">EMAIL</span>
+        <span class="contact-value">hello@echocanoe.com</span>
+        <span class="contact-hint">最稳的联系方式，一定回</span>
+      </a>
+      <a class="contact-card reveal" href="#" aria-label="小红书">
+        <span class="contact-label">小红书</span>
+        <span class="contact-value">Echo 的小红书</span>
+        <span class="contact-hint">日常 &amp; 建站记录</span>
+      </a>
+      <a class="contact-card reveal" href="#" aria-label="公众号">
+        <span class="contact-label">公众号</span>
+        <span class="contact-value">Echo 的公众号</span>
+        <span class="contact-hint">长文首发在这里</span>
+      </a>
+    </div>
+
+    <footer class="footer">
+      <span>&copy; 2026 ECHO &middot; code &amp; words</span>
+      <a href="#top">back to top &uarr;</a>
+    </footer>
+  </section>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
