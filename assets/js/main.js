@@ -47,6 +47,7 @@
   }
 
   /* ---------- 联系表单：mailto ---------- */
+  const CONTACT_EMAIL = "echowangyue@aliyun.com";
   function initTalkForm() {
     const form = document.getElementById("talkForm");
     if (!form) return;
@@ -55,7 +56,40 @@
       const fd = new FormData(form);
       const subject = `Hi Echo，来自 ${fd.get("name") || "访客"} 的合作请求`;
       const body = `${fd.get("text") || ""}\n\n—\nName: ${fd.get("name")}\nEmail: ${fd.get("email")}`;
-      window.location.href = `mailto:hello@echocanoe.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  }
+
+  /* ---------- 页脚二维码：移动端点按弹窗，桌面端悬停小卡 + 点击弹窗 ---------- */
+  function initQrModal() {
+    const modal = document.getElementById("qrModal");
+    if (!modal) return;
+    const img = modal.querySelector(".qr-img");
+    const name = modal.querySelector(".qr-name");
+    const meta = modal.querySelector(".qr-meta");
+
+    const open = (btn) => {
+      img.src = btn.dataset.qr;
+      img.alt = `${btn.dataset.name}二维码`;
+      name.textContent = btn.dataset.name;
+      meta.textContent = btn.dataset.meta;
+      modal.hidden = false;
+      document.body.classList.add("qr-open");
+    };
+    const close = () => {
+      modal.hidden = true;
+      document.body.classList.remove("qr-open");
+    };
+
+    document.querySelectorAll(".pill-qr").forEach((btn) => {
+      btn.addEventListener("click", () => open(btn));
+    });
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) close();
+    });
+    modal.querySelector(".qr-close").addEventListener("click", close);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) close();
     });
   }
 
@@ -87,6 +121,7 @@
   renderProjects();
   renderWordPolaroids();
   initTalkForm();
+  initQrModal();
 
   /* ---------- 导航滚动态 ---------- */
   const nav = document.querySelector(".nav");

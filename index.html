@@ -559,9 +559,21 @@
   <!-- 页脚 -->
   <footer class="footer-new">
     <div class="footer-pills">
-      <a class="pill" href="mailto:hello@echocanoe.com">Email</a>
-      <a class="pill" href="#" aria-label="小红书">小红书</a>
-      <a class="pill" href="#" aria-label="公众号">公众号</a>
+      <a class="pill" href="mailto:echowangyue@aliyun.com" title="echowangyue@aliyun.com">Email</a>
+      <button class="pill pill-qr" type="button" data-qr="assets/img/qr-xhs.jpg" data-name="小红书" data-meta="小红书号 918459537 · 照临">
+        小红书
+        <span class="qr-pop" aria-hidden="true">
+          <img src="assets/img/qr-xhs.jpg" alt="" />
+          <em>小红书号 918459537</em>
+        </span>
+      </button>
+      <button class="pill pill-qr" type="button" data-qr="assets/img/qr-wechat.jpg" data-name="公众号" data-meta="微信扫码关注">
+        公众号
+        <span class="qr-pop" aria-hidden="true">
+          <img src="assets/img/qr-wechat.jpg" alt="" />
+          <em>微信扫码关注</em>
+        </span>
+      </button>
       <a class="pill" href="#top">TOP &uarr;</a>
     </div>
     <div class="footer-meta">
@@ -569,6 +581,17 @@
       <span>All rights reserved &mdash; &copy; 2026 ECHO</span>
     </div>
   </footer>
+
+  <!-- 二维码弹窗（移动端点按 / 桌面端点击打开） -->
+  <div class="qr-modal" id="qrModal" hidden>
+    <div class="qr-card" role="dialog" aria-modal="true" aria-label="扫码联系">
+      <span class="qr-tape" aria-hidden="true"></span>
+      <button class="qr-close" type="button" aria-label="关闭">&times;</button>
+      <img class="qr-img" src="" alt="二维码" />
+      <strong class="qr-name"></strong>
+      <span class="qr-meta"></span>
+    </div>
+  </div>
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/main.js"></script>
