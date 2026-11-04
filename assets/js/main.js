@@ -117,17 +117,61 @@
     revealEls().forEach((el) => io.observe(el));
   }
 
+  /* ---------- 返回顶部 ----------
+     原生 #top 跳转有两个坑：① 目标元素若挂在 fixed 导航上，浏览器算出的目标位置等于当前滚动位置，点了不动；
+     ② URL 里已经是 #top 时 hash 没变化，再点一次也不会滚动。这里统一接管，保证每次点击都真的回到顶部。 */
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, left: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    try {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch (err) {
+      /* file:// 等环境不支持时不处理，滚动已完成 */
+    }
+  }
+
+  function initBackToTop() {
+    document.querySelectorAll('a[href="#top"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        // 保留「新标签页打开」等原生行为
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        scrollToTop();
+      });
+    });
+  }
+
   /* ---------- 渲染 ---------- */
   renderProjects();
   renderWordPolaroids();
   initTalkForm();
   initQrModal();
+  initBackToTop();
 
-  /* ---------- 导航滚动态 ---------- */
+  /* ---------- 滚动状态：导航底色 + 固定「返回顶部」按钮显隐 ---------- */
   const nav = document.querySelector(".nav");
-  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 40);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  const toTopBtn = document.getElementById("toTop");
+  const footerEl = document.querySelector(".footer-new");
+
+  function syncScrollUI() {
+    const y = window.scrollY;
+    if (nav) nav.classList.toggle("scrolled", y > 40);
+
+    if (toTopBtn) {
+      // 滚过首屏才浮出；页脚一进入视口就让位（页脚自带 TOP 按钮，避免压住右下角版权行）
+      const footerTop = footerEl ? footerEl.getBoundingClientRect().top : Infinity;
+      const show = y > window.innerHeight * 0.9 && footerTop > window.innerHeight * 0.95;
+      toTopBtn.classList.toggle("is-on", show);
+      toTopBtn.tabIndex = show ? 0 : -1;
+      toTopBtn.setAttribute("aria-hidden", show ? "false" : "true");
+    }
+  }
+
+  if (toTopBtn) toTopBtn.addEventListener("click", scrollToTop);
+  window.addEventListener("scroll", syncScrollUI, { passive: true });
+  window.addEventListener("resize", syncScrollUI);
+  syncScrollUI();
 
   observeReveals();
 

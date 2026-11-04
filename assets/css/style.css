@@ -29,6 +29,12 @@
 
 html { scroll-behavior: smooth; }
 
+/* 顶部锚点：零尺寸、脱离文档流，只为给「返回顶部」提供一个位于 0 位置的目标 */
+.anchor-top {
+  position: absolute; top: 0; left: 0;
+  width: 0; height: 0; overflow: hidden;
+}
+
 body {
   background: var(--bg);
   color: var(--ink);
@@ -1627,6 +1633,53 @@ a { color: inherit; text-decoration: none; }
 .footer-pills .pill:hover { background: rgba(242, 236, 223, 0.1); }
 .footer-pills .pill { position: relative; }
 .footer-pills button.pill { font: inherit; letter-spacing: inherit; cursor: pointer; background: none; }
+
+/* ---------- 固定返回顶部 ----------
+   滚过首屏后从右下角浮出，贴在纸片上的一枚小手写标签；
+   进入页脚时淡出，避免与页脚自带的 TOP 按钮重复。 */
+.to-top {
+  position: fixed;
+  right: clamp(16px, 2.2vw, 34px);
+  bottom: calc(clamp(16px, 2.2vw, 30px) + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 15px 10px 13px;
+  background: #f4efe3; color: #2a251f;
+  border: none; border-radius: 5px;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em;
+  text-transform: uppercase; cursor: pointer;
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.52),
+    0 1px 0 rgba(255, 255, 255, 0.55) inset;
+  transform: rotate(-2deg) translateY(16px);
+  opacity: 0; visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.4s cubic-bezier(0.22, 0.8, 0.3, 1),
+    box-shadow 0.3s ease;
+}
+/* 顶部一条胶带，跟站内的随手贴纸同一套语言 */
+.to-top::before {
+  content: ""; position: absolute; left: 50%; top: -7px;
+  width: 32px; height: 12px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(226, 196, 140, 0.75);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+}
+.to-top span { font-size: 12px; line-height: 1; letter-spacing: 0; }
+.to-top.is-on {
+  opacity: 1; visibility: visible;
+  transform: rotate(-2deg) translateY(0);
+}
+.to-top.is-on:hover {
+  transform: rotate(-0.5deg) translateY(-3px);
+  box-shadow:
+    0 18px 34px rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.55) inset;
+}
+.to-top.is-on:active { transform: rotate(-1deg) translateY(0) scale(0.97); }
+.to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* 悬停二维码小卡（仅支持悬停的设备显示；触屏走底部弹窗） */
 .qr-pop {

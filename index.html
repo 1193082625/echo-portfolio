@@ -10,11 +10,14 @@
 </head>
 <body>
 
+  <!-- 顶部锚点：必须是文档流里的普通元素。挂在 fixed 的导航上时，浏览器算出的目标位置始终等于当前滚动位置，点了不会动 -->
+  <span id="top" class="anchor-top" aria-hidden="true"></span>
+
   <!-- 噪点纹理 -->
   <div class="grain" aria-hidden="true"></div>
 
   <!-- 导航 -->
-  <header class="nav" id="top">
+  <header class="nav">
     <a class="nav-brand" href="#top">
       <span class="nav-avatar"><img src="assets/img/me-2.jpg" alt="Echo" /></span>
       <span class="nav-name">ECHO<br /><em>front-end &amp; words</em></span>
@@ -581,6 +584,11 @@
       <span>All rights reserved &mdash; &copy; 2026 ECHO</span>
     </div>
   </footer>
+
+  <!-- 固定返回顶部：滚过首屏后出现，接近页脚时自动让位（页脚自带 TOP） -->
+  <button class="to-top" id="toTop" type="button" aria-label="返回页面顶部">
+    <span aria-hidden="true">&uarr;</span>TOP
+  </button>
 
   <!-- 二维码弹窗（移动端点按 / 桌面端点击打开） -->
   <div class="qr-modal" id="qrModal" hidden>
