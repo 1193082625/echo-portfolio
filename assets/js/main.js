@@ -46,18 +46,108 @@
       .join("");
   }
 
-  /* ---------- 联系表单：mailto ---------- */
+  /* ---------- 联系表单：先投到服务器留言箱（待审），服务器不在时回退邮件 ---------- */
   const CONTACT_EMAIL = "echowangyue@aliyun.com";
+
   function initTalkForm() {
     const form = document.getElementById("talkForm");
     if (!form) return;
-    form.addEventListener("submit", (e) => {
+    const sendBtn = form.querySelector(".talk-send");
+    const done = document.getElementById("talkDone");
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const fd = new FormData(form);
-      const subject = `Hi Echo，来自 ${fd.get("name") || "访客"} 的合作请求`;
-      const body = `${fd.get("text") || ""}\n\n—\nName: ${fd.get("name")}\nEmail: ${fd.get("email")}`;
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      const failOverToMail = () => {
+        // 服务器不可达（本地预览 / 服务重启中）：把内容拼成邮件交给访客的邮件客户端
+        const subject = `Hi Echo，来自 ${fd.get("name") || "访客"} 的合作请求`;
+        const body = `${fd.get("text") || ""}\n\n—\nName: ${fd.get("name")}\nEmail: ${fd.get("email")}`;
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      };
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = "发送中…";
+      try {
+        const res = await fetch("/api/messages", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: fd.get("name"),
+            email: fd.get("email"),
+            text: fd.get("text"),
+            website: fd.get("website"), // 蜜罐，正常人为空
+          }),
+        });
+        const j = await res.json().catch(() => ({}));
+        if (!res.ok || !j.ok) throw new Error(j.error || "发送失败");
+
+        form.reset();
+        sendBtn.textContent = "已收到 ✓";
+        if (done) done.hidden = false;
+        setTimeout(() => {
+          sendBtn.disabled = false;
+          sendBtn.textContent = "发送";
+        }, 4000);
+      } catch (err) {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "发送";
+        if (fd.get("text")) failOverToMail(); // 网络不通才退回邮件；用户自己没填好走浏览器原生校验
+      }
     });
+  }
+
+  /* ---------- 留言墙：拉「已上墙」的留言 + 我的回信 ----------
+     服务器不可达时降级为 data.js 里的 pinnedMessages（精选兜底）。 */
+  function renderBoardNotes(list, fallbackTip) {
+    const box = document.getElementById("boardNotes");
+    if (!box) return;
+    if (!list.length) {
+      box.innerHTML = '<p class="board-empty">墙上还没有纸条，来做第一个给我写信的人吧 &#10047;</p>';
+      return;
+    }
+    const tilts = [-2.4, 1.8, -1.2, 2.6, -2, 1.4];
+    box.innerHTML =
+      (fallbackTip ? '<p class="board-tip">' + fallbackTip + "</p>" : "") +
+      list
+        .map((m, i) => {
+          const r = tilts[i % tilts.length];
+          return `
+      <article class="bnote reveal" style="--r:${r}deg">
+        <span class="bnote-tape" aria-hidden="true"></span>
+        <header class="bnote-head">
+          <span class="bnote-name">${String(m.name).replace(/[<>&"]/g, "")}</span>
+          <span class="bnote-ago">${m.ago || ""}</span>
+        </header>
+        <p class="bnote-text"></p>
+        ${m.reply ? '<div class="bnote-reply"><em>ECHO &#10047; 回信</em><p></p></div>' : ""}
+      </article>`;
+        })
+        .join("");
+
+    // 文本走 textContent，避免任何富字符破坏结构
+    box.querySelectorAll(".bnote").forEach((el, i) => {
+      el.querySelector(".bnote-text").textContent = list[i].text;
+      const rp = el.querySelector(".bnote-reply p");
+      if (rp) rp.textContent = list[i].reply;
+    });
+    observeReveals();
+  }
+
+  function initBoard() {
+    const box = document.getElementById("boardNotes");
+    if (!box) return;
+    const pinned = (DATA.pinnedMessages || []).slice(0, 3);
+
+    fetch("/api/messages/public")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((j) => {
+        const list = (j.list || []).slice(0, 12);
+        renderBoardNotes(list.length ? list : pinned);
+      })
+      .catch(() => {
+        renderBoardNotes(pinned);
+      });
   }
 
   /* ---------- 页脚二维码：移动端点按弹窗，桌面端悬停小卡 + 点击弹窗 ---------- */
@@ -184,6 +274,7 @@
   renderWordPolaroids();
   initMarquee();
   initTalkForm();
+  initBoard();
   initQrModal();
   initBackToTop();
 

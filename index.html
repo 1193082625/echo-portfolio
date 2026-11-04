@@ -532,11 +532,17 @@
 
         <p class="talk-drop reveal">请给我留言吧！我会尽快回复你哒～</p>
         <form class="talk-form reveal" id="talkForm">
+          <!-- 蜜罐：正常人看不到，机器人会填，填了直接当垃圾丢弃 -->
+          <input type="text" name="website" class="talk-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <input type="text" name="name" placeholder="Name" autocomplete="name" required />
           <input type="email" name="email" placeholder="Email" autocomplete="email" required />
           <textarea name="text" rows="2" placeholder="Text" required></textarea>
           <button type="submit" class="talk-send">发送</button>
         </form>
+        <p class="talk-done" id="talkDone" hidden>
+          <span class="talk-done-seal" aria-hidden="true">&#10047;</span>
+          收到啦！留言先放到我桌上，我读过之后会贴上留言墙，记得回来看看～
+        </p>
       </div>
 
       <div class="talk-photos reveal" aria-hidden="true">
@@ -556,6 +562,16 @@
         </span>
       </div>
     </div>
+  </section>
+
+  <!-- 留言墙：先审后发，展示已上墙留言 + Echo 回信 -->
+  <section class="section-board" id="board">
+    <div class="board-head">
+      <p class="board-kicker reveal">LETTERS &middot; 留言墙</p>
+      <h2 class="board-title reveal">贴在墙上的<em>回信</em></h2>
+      <p class="board-desc reveal">每一条留言我都会认真读完。挑一些贴在这里，我的回信就压在旁边 &mdash; 也许下一张就是你的。</p>
+    </div>
+    <div class="board-notes" id="boardNotes" aria-live="polite"></div>
   </section>
 
   <!-- 页脚 -->

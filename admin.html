@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>留言后台 · ECHO</title>
+  <style>
+    :root {
+      --bg: #0f0e0c;
+      --bg-soft: #171613;
+      --ink: #f2ecdf;
+      --ink-dim: #b9b2a3;
+      --ink-faint: #8a8478;
+      --accent: #e8a0b4;
+      --accent-2: #c9b892;
+      --paper-cream: #ece4d2;
+      --line: rgba(242, 236, 223, 0.14);
+      --serif: "Didot", "Bodoni MT", "Playfair Display", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --hand: "Hannotate SC", "HanziPen SC", "Xingkai SC", "Marker Felt", "Bradley Hand", cursive;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      background-image:
+        radial-gradient(rgba(242,236,223,.045) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    /* ---------- 登录 ---------- */
+    .gate {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .gate-card {
+      width: min(400px, 92vw);
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 36px 32px 30px;
+      text-align: center;
+      transform: rotate(-1deg);
+      box-shadow: 0 18px 50px rgba(0,0,0,.5);
+      position: relative;
+    }
+    .gate-card::before {
+      content: "";
+      position: absolute;
+      top: -12px; left: 50%;
+      width: 84px; height: 24px;
+      transform: translateX(-50%) rotate(2deg);
+      background: rgba(233, 201, 210, .28);
+      border-left: 1px dashed rgba(255,255,255,.14);
+      border-right: 1px dashed rgba(255,255,255,.14);
+    }
+    .gate-card h1 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: .06em;
+    }
+    .gate-card p { color: var(--ink-faint); font-size: 13px; margin: 10px 0 22px; }
+    .gate-card input {
+      width: 100%;
+      background: rgba(0,0,0,.25);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      font-size: 14px;
+      padding: 12px 14px;
+      outline: none;
+      text-align: center;
+      letter-spacing: .12em;
+    }
+    .gate-card input:focus { border-color: var(--accent-2); }
+    .gate-card button {
+      margin-top: 14px;
+      width: 100%;
+      background: var(--paper-cream);
+      color: #1c1a16;
+      border: 0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px;
+      cursor: pointer;
+    }
+    .gate-card button:hover { background: #fff; }
+    .gate-err { color: var(--accent); font-size: 12px; margin-top: 12px; min-height: 16px; }
+
+    /* ---------- 主界面 ---------- */
+    .app { display: none; max-width: 860px; margin: 0 auto; padding: 34px 20px 80px; }
+    .app.on { display: block; }
+
+    .topbar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .topbar h1 { font-family: var(--serif); font-size: 24px; font-weight: 500; letter-spacing: .05em; }
+    .topbar h1 em { color: var(--accent); font-style: normal; }
+    .top-act { display: flex; gap: 10px; }
+    .top-act button {
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--ink-dim);
+      border-radius: 999px;
+      font-size: 12px;
+      padding: 6px 14px;
+      cursor: pointer;
+    }
+    .top-act button:hover { color: var(--ink); border-color: var(--ink-faint); }
+    .sub { color: var(--ink-faint); font-size: 12px; margin-bottom: 26px; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+    .tab {
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--ink-dim);
+      border-radius: 999px;
+      font-size: 13px;
+      padding: 7px 16px;
+      cursor: pointer;
+    }
+    .tab.on { background: var(--paper-cream); color: #1c1a16; border-color: transparent; font-weight: 600; }
+    .tab .n {
+      display: inline-block;
+      min-width: 18px;
+      margin-left: 5px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #1c1a16;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .tab.on .n { background: #1c1a16; color: var(--paper-cream); }
+
+    /* ---------- 留言纸条 ---------- */
+    .note {
+      position: relative;
+      background: var(--paper-cream);
+      color: #2b2822;
+      border-radius: 4px;
+      padding: 20px 22px 18px;
+      margin-bottom: 20px;
+      transform: rotate(-.6deg);
+      box-shadow: 0 10px 26px rgba(0,0,0,.42);
+    }
+    .note:nth-child(even) { transform: rotate(.7deg); }
+    .note::before {
+      content: "";
+      position: absolute;
+      top: -9px; left: 26px;
+      width: 62px; height: 18px;
+      transform: rotate(-3deg);
+      background: rgba(233, 201, 210, .5);
+      border-left: 1px dashed rgba(0,0,0,.12);
+      border-right: 1px dashed rgba(0,0,0,.12);
+    }
+    .note-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .note-name { font-family: var(--hand); font-size: 17px; }
+    .note-mail { font-size: 12px; color: #8a8064; word-break: break-all; }
+    .note-time { margin-left: auto; font-size: 11px; color: #9a9179; }
+    .note-text { font-size: 14px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; }
+    .note-status {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      background: rgba(0,0,0,.08);
+      color: #6f684f;
+    }
+    .note[data-status="published"] .note-status { background: rgba(120,140,80,.18); color: #5c6e34; }
+    .note[data-status="rejected"] .note-status { background: rgba(180,90,90,.14); color: #a05555; }
+
+    .reply-box { margin-top: 12px; }
+    .reply-box textarea {
+      width: 100%;
+      min-height: 64px;
+      resize: vertical;
+      border: 1px dashed rgba(0,0,0,.25);
+      border-radius: 6px;
+      background: rgba(255,255,255,.55);
+      color: #2b2822;
+      font-family: var(--hand);
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 10px 12px;
+      outline: none;
+    }
+    .reply-box textarea:focus { border-color: #a0622d; }
+    .reply-out {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      background: rgba(232,160,180,.12);
+      border-radius: 0 6px 6px 0;
+      font-family: var(--hand);
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+    .reply-out::before { content: "Echo 回信："; font-size: 12px; color: #a0556b; display: block; margin-bottom: 2px; }
+
+    .note-act { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .note-act button {
+      border: 1px solid rgba(0,0,0,.22);
+      background: rgba(255,255,255,.5);
+      color: #4a4433;
+      border-radius: 999px;
+      font-size: 12px;
+      padding: 6px 15px;
+      cursor: pointer;
+    }
+    .note-act button:hover { background: #fff; }
+    .note-act .primary { background: #2b2822; color: var(--paper-cream); border-color: #2b2822; }
+    .note-act .primary:hover { background: #000; }
+    .note-act .danger:hover { color: #a03333; border-color: #a03333; }
+
+    .empty { color: var(--ink-faint); font-size: 13px; text-align: center; padding: 60px 0; }
+    .toast {
+      position: fixed;
+      left: 50%; bottom: 34px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--paper-cream);
+      color: #1c1a16;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: .3s;
+    }
+    .toast.on { opacity: 1; transform: translateX(-50%); }
+
+    @media (max-width: 560px) {
+      .note-time { width: 100%; margin: 0 0 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 登录 -->
+  <div class="gate" id="gate">
+    <div class="gate-card">
+      <h1>留言后台</h1>
+      <p>ECHO &middot; 只给站主自己看</p>
+      <input type="password" id="pwd" placeholder="管理口令" autocomplete="current-password" />
+      <button type="button" id="loginBtn">进 去</button>
+      <div class="gate-err" id="gateErr"></div>
+    </div>
+  </div>
+
+  <!-- 主界面 -->
+  <div class="app" id="app">
+    <div class="topbar">
+      <h1>留言后台 <em>&#10047;</em></h1>
+      <div class="top-act">
+        <button type="button" id="refreshBtn">刷新</button>
+        <button type="button" id="logoutBtn">退出</button>
+      </div>
+    </div>
+    <p class="sub">待审的留言上墙后才会出现在站点留言墙上；回信会跟在留言旁边展示。</p>
+
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-st="pending" type="button">待审<span class="n" id="n-pending">0</span></button>
+      <button class="tab" data-st="published" type="button">已上墙<span class="n" id="n-published">0</span></button>
+      <button class="tab" data-st="rejected" type="button">已忽略<span class="n" id="n-rejected">0</span></button>
+    </div>
+
+    <div id="list"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+  (function () {
+    "use strict";
+    const KEY = "echo-admin-token";
+    let token = sessionStorage.getItem(KEY) || "";
+    let all = [];
+    let curTab = "pending";
+
+    const $ = (s) => document.querySelector(s);
+    const api = (path, opts) =>
+      fetch(path, Object.assign({
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+      }, opts)).then(async (r) => {
+        const j = await r.json().catch(() => ({}));
+        if (r.status === 401) { logout(); throw new Error("口令不对或已过期"); }
+        if (!r.ok || j.ok === false) throw new Error(j.error || "请求失败");
+        return j;
+      });
+
+    function toast(msg) {
+      const t = $("#toast");
+      t.textContent = msg;
+      t.classList.add("on");
+      clearTimeout(t._h);
+      t._h = setTimeout(() => t.classList.remove("on"), 2200);
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function ago(iso) {
+      const m = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+      if (m < 1) return "刚刚";
+      if (m < 60) return m + " 分钟前";
+      if (m < 1440) return Math.floor(m / 60) + " 小时前";
+      const d = new Date(iso);
+      return `${d.getFullYear()}·${String(d.getMonth() + 1).padStart(2, "0")}·${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    const STATUS_TXT = { pending: "待审", published: "已上墙", rejected: "已忽略" };
+
+    function noteHtml(m) {
+      const replyOut = m.reply
+        ? `<div class="reply-out">${esc(m.reply)}</div>` : "";
+      let acts = "";
+      if (m.status === "pending") {
+        acts = `
+          <div class="reply-box"><textarea id="rp-${m.id}" placeholder="写一段回信（可选），会跟留言一起贴到墙上"></textarea></div>
+          <div class="note-act">
+            <button type="button" class="primary" data-act="publish" data-id="${m.id}">上墙</button>
+            <button type="button" data-act="reject" data-id="${m.id}">忽略</button>
+            <button type="button" class="danger" data-act="delete" data-id="${m.id}">删除</button>
+          </div>`;
+      } else if (m.status === "published") {
+        acts = `
+          <div class="note-act">
+            <button type="button" data-act="editReply" data-id="${m.id}">${m.reply ? "改回信" : "补一封回信"}</button>
+            <button type="button" data-act="reject" data-id="${m.id}">从墙上取下</button>
+            <button type="button" class="danger" data-act="delete" data-id="${m.id}">删除</button>
+          </div>`;
+      } else {
+        acts = `
+          <div class="note-act">
+            <button type="button" data-act="publish" data-id="${m.id}">改为上墙</button>
+            <button type="button" class="danger" data-act="delete" data-id="${m.id}">删除</button>
+          </div>`;
+      }
+      return `
+        <article class="note" data-status="${m.status}">
+          <div class="note-head">
+            <span class="note-status">${STATUS_TXT[m.status] || m.status}</span>
+            <span class="note-name">${esc(m.name)}</span>
+            <span class="note-mail">${esc(m.email || "没留邮箱")}</span>
+            <span class="note-time">${ago(m.createdAtRaw || m.createdAt)}</span>
+          </div>
+          <p class="note-text">${esc(m.text)}</p>
+          ${replyOut}
+          ${acts}
+        </article>`;
+    }
+
+    function render() {
+      const box = $("#list");
+      const list = all.filter((m) => m.status === curTab);
+      ["pending", "published", "rejected"].forEach((st) => {
+        $("#n-" + st).textContent = all.filter((m) => m.status === st).length;
+      });
+      box.innerHTML = list.length ? list.map(noteHtml).join("") : '<p class="empty">这里暂时没有留言</p>';
+    }
+
+    async function load() {
+      try {
+        const j = await api("/api/admin/messages");
+        all = j.list || [];
+        render();
+      } catch (e) {
+        if (e.message.includes("口令")) return;
+        toast(e.message);
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem(KEY);
+      token = "";
+      $("#app").classList.remove("on");
+      $("#gate").style.display = "grid";
+    }
+
+    /* 登录 */
+    async function tryLogin(pwd) {
+      token = pwd;
+      await api("/api/admin/messages"); // 试一口，401 会抛
+      sessionStorage.setItem(KEY, pwd);
+      $("#gate").style.display = "none";
+      $("#app").classList.add("on");
+      load();
+    }
+    $("#loginBtn").addEventListener("click", async () => {
+      const v = $("#pwd").value.trim();
+      if (!v) return;
+      try {
+        await tryLogin(v);
+      } catch (e) {
+        $("#gateErr").textContent = "口令不对，再试试";
+      }
+    });
+    $("#pwd").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#loginBtn").click(); });
+
+    $("#logoutBtn").addEventListener("click", logout);
+    $("#refreshBtn").addEventListener("click", () => { load(); toast("已刷新"); });
+
+    $("#tabs").addEventListener("click", (e) => {
+      const b = e.target.closest(".tab");
+      if (!b) return;
+      curTab = b.dataset.st;
+      document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t === b));
+      render();
+    });
+
+    /* 操作 */
+    $("#list").addEventListener("click", async (e) => {
+      const b = e.target.closest("button[data-act]");
+      if (!b) return;
+      const id = b.dataset.id;
+      const act = b.dataset.act;
+      try {
+        if (act === "publish") {
+          const rp = document.getElementById("rp-" + id);
+          await api("/api/admin/messages/" + id, {
+            method: "POST",
+            body: JSON.stringify({ action: "publish", reply: rp ? rp.value.trim() : "" }),
+          });
+          toast("已上墙" + (rp && rp.value.trim() ? "，回信也贴好了" : ""));
+        } else if (act === "editReply") {
+          const cur = (all.find((m) => String(m.id) === id) || {}).reply || "";
+          const v = prompt("写回信（会展示在留言旁边）：", cur);
+          if (v == null) return;
+          await api("/api/admin/messages/" + id, {
+            method: "POST", body: JSON.stringify({ action: "reply", reply: v.trim() }),
+          });
+          toast("回信已更新");
+        } else if (act === "reject") {
+          await api("/api/admin/messages/" + id, { method: "POST", body: JSON.stringify({ action: "reject" }) });
+          toast("已处理");
+        } else if (act === "delete") {
+          if (!confirm("确定删除这条留言？删了就找不回来了。")) return;
+          await api("/api/admin/messages/" + id, { method: "POST", body: JSON.stringify({ action: "delete" }) });
+          toast("已删除");
+        }
+        load();
+      } catch (err) {
+        toast(err.message);
+      }
+    });
+
+    /* 已存过口令直接进 */
+    if (token) {
+      api("/api/admin/messages")
+        .then(() => { $("#gate").style.display = "none"; $("#app").classList.add("on"); load(); })
+        .catch(() => {});
+    }
+  })();
+  </script>
+</body>
+</html>
