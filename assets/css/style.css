@@ -225,8 +225,13 @@ a { color: inherit; text-decoration: none; }
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   overflow: hidden; padding: 14px 0; background: var(--bg-soft);
 }
-.marquee-track { display: flex; width: max-content; animation: marquee 26s linear infinite; }
+.marquee-track {
+  display: flex; width: max-content;
+  animation: marquee 26s linear infinite;
+  will-change: transform;
+}
 .marquee-track span {
+  flex: none;
   font-family: var(--serif); font-size: 15px; letter-spacing: 0.28em;
   color: var(--ink-faint); white-space: nowrap;
 }

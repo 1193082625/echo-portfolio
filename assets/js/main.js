@@ -142,9 +142,47 @@
     });
   }
 
+  /* ---------- 跑马灯 ----------
+     只有一份文本时，两份拼起来可能还比屏幕窄，滚到一半右侧就空了（看起来像「从中间往左滑」）。
+     这里按容器宽度把文本复制够一组（保证比屏幕宽），再复制第二组接在末尾，
+     于是 translateX(-50%) 退掉的正好是一整组，首尾永远无缝、任何时刻都铺满整行。 */
+  function initMarquee() {
+    const track = document.getElementById("marqueeTrack");
+    if (!track) return;
+    const base = track.querySelector(".marquee-item");
+    if (!base) return;
+
+    const source = base.outerHTML;
+    const SPEED = 40; // px / 秒，跟原 26s≈27px/s 相比略快一点，滚动感更清楚
+
+    const build = () => {
+      const boxW = track.parentElement.clientWidth;
+      if (!boxW) return;
+
+      // 先量单份宽度
+      track.innerHTML = source;
+      const unitW = track.firstElementChild.getBoundingClientRect().width || 1;
+
+      // 一组至少要比容器宽，滚动时才不会露出空白
+      const perGroup = Math.ceil(boxW / unitW) + 1;
+      const group = source.repeat(perGroup);
+
+      track.innerHTML = group + group; // 两组：滚完一组，第二组正好接上
+      track.style.animationDuration = `${(unitW * perGroup / SPEED).toFixed(2)}s`;
+    };
+
+    build();
+    let timer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(timer);
+      timer = setTimeout(build, 200);
+    });
+  }
+
   /* ---------- 渲染 ---------- */
   renderProjects();
   renderWordPolaroids();
+  initMarquee();
   initTalkForm();
   initQrModal();
   initBackToTop();

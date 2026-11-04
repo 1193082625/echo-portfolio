@@ -172,11 +172,10 @@
     <div class="hero-scroll" aria-hidden="true"><span></span>scroll</div>
   </section>
 
-  <!-- 跑马灯分隔 -->
+  <!-- 跑马灯分隔（文本只有一份，脚本会按容器宽度复制铺满，见 main.js initMarquee） -->
   <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>CODE&nbsp;&#10047;&nbsp;FRONT-END&nbsp;&#10047;&nbsp;内容创作&nbsp;&#10047;&nbsp;DESIGN&nbsp;&#10047;&nbsp;WRITING&nbsp;&#10047;&nbsp;做产品&nbsp;&#10047;&nbsp;</span>
-      <span>CODE&nbsp;&#10047;&nbsp;FRONT-END&nbsp;&#10047;&nbsp;内容创作&nbsp;&#10047;&nbsp;DESIGN&nbsp;&#10047;&nbsp;WRITING&nbsp;&#10047;&nbsp;做产品&nbsp;&#10047;&nbsp;</span>
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="marquee-item">CODE&nbsp;&#10047;&nbsp;FRONT-END&nbsp;&#10047;&nbsp;内容创作&nbsp;&#10047;&nbsp;DESIGN&nbsp;&#10047;&nbsp;WRITING&nbsp;&#10047;&nbsp;做产品&nbsp;&#10047;&nbsp;</span>
     </div>
   </div>
 
