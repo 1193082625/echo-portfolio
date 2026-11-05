@@ -318,6 +318,7 @@
 
   /* ---------- Hero 拼贴：鼠标视差 ---------- */
   const collage = document.getElementById("heroCollage");
+  // 只在精细指针设备上启用
   if (collage && window.matchMedia("(pointer: fine)").matches) {
     const layers = collage.querySelectorAll("[data-depth]");
     let targetX = 0, targetY = 0, curX = 0, curY = 0, rafId = null;
