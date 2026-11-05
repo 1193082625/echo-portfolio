@@ -1027,14 +1027,14 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 560px) {
   .board-collage { min-height: 540px; }
-  .bpostmark, .bstamp-2, .btag, .board-fav, .bstamp-1, .board-tape-a, .license-tape2 { display: none; }
-  .license { width: 96%; padding: 14px 14px 12px; }
-  .board-photo-village { width: 62%; top: 36%; right: 0; }
-  .board-photo-bird { width: 30%; left: 64%; bottom: 27%; }
+  .license { width: 96%; padding: 14px 14px 12px; top: 2%; }
+  .board-photo-village { width: 62%; top: 36%; right: 0; left: 0; top: 39%; }
+  .board-photo-bird { width: 30%; left: 69%; bottom: 34%; }
   .postcard { width: 76%; }
-  .bpass { width: 62%; bottom: 5%; }
+  .bpass { width: 62%; bottom: 5%; bottom: 18%; right: -10%; }
   .board-tape-c { right: 4%; bottom: 12%; }
   .quick-facts em { min-width: 7.5em; }
+  .btag{ right: -2%; }
 }
 
 /* ---- About 板补充：胶带 / 快问快答 ---- */
