@@ -375,7 +375,7 @@ a { color: inherit; text-decoration: none; }
 .doodle { position: absolute; z-index: 5; color: var(--accent); }
 .doodle .hand { color: var(--accent); text-shadow: 0 1px 0 rgba(0,0,0,0.3); }
 
-.doodle-me { left: -13%; top: -2%; width: 26%; transform: rotate(-10deg); z-index: 7; }
+.doodle-me { left: 1%; top: 0; width: 26%; transform: rotate(-10deg); z-index: 7; }
 .doodle-me .hand { display: block; font-size: clamp(13px, 1.8vw, 17px); margin-top: 4px; transform: rotate(-3deg); }
 .doodle-arrow-svg { width: 100%; height: auto; overflow: visible; }
 
