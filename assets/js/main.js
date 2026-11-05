@@ -301,7 +301,7 @@
     if (nav) nav.classList.toggle("scrolled", y > 40);
 
     if (toTopBtn) {
-      // 滚过首屏才浮出；页脚一进入视口就让位（页脚自带 TOP 按钮，避免压住右下角版权行）
+      // 滚过首屏才浮出；页脚进入视口时让位（固定按钮压住页脚右下角版权行会显乱）
       const footerTop = footerEl ? footerEl.getBoundingClientRect().top : Infinity;
       const show = y > window.innerHeight * 0.9 && footerTop > window.innerHeight * 0.95;
       toTopBtn.classList.toggle("is-on", show);
