@@ -282,6 +282,41 @@
     });
   }
 
+  /* ---------- 小花鼠标拖尾：路过之处绽放小花，随后渐隐 ---------- */
+  function initFlowerTrail() {
+    // 只在有真实鼠标指针的设备上生效；尊重系统"减少动态"设置
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const MAX = 36;          // 场上同时存在的小花上限，超出先摘最早的一朵
+    const GAP_MS = 36;       // 两次撒花的最小间隔
+    const GAP_PX = 26;       // 两次撒花的最小移动距离（保证"路过"才有花，悬停不刷屏）
+    let lastX = -1, lastY = -1, lastT = 0;
+
+    document.addEventListener("pointermove", (e) => {
+      const now = performance.now();
+      const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+      if (now - lastT < GAP_MS && dist < GAP_PX) return;
+      lastX = e.clientX; lastY = e.clientY; lastT = now;
+      spawn(e.clientX, e.clientY);
+    }, { passive: true });
+
+    function spawn(x, y) {
+      const live = document.querySelectorAll(".ftrail");
+      if (live.length >= MAX) live[0].remove();
+
+      const f = document.createElement("span");
+      f.className = "ftrail";
+      const size = 11 + Math.random() * 15; // 11~26px，大小错落
+      f.style.width = f.style.height = size.toFixed(1) + "px";
+      f.style.left = x + "px";
+      f.style.top = y + "px";
+      f.style.setProperty("--rot", (Math.random() * 140 - 70).toFixed(0) + "deg");
+      document.body.appendChild(f);
+      f.addEventListener("animationend", () => f.remove());
+    }
+  }
+
   /* ---------- 渲染 ---------- */
   renderProjects();
   renderWordPolaroids();
@@ -290,6 +325,7 @@
   initBoard();
   initQrModal();
   initBackToTop();
+  initFlowerTrail();
 
   /* ---------- 滚动状态：导航底色 + 固定「返回顶部」按钮显隐 ---------- */
   const nav = document.querySelector(".nav");
