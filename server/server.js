@@ -205,6 +205,10 @@ async function handleApi(req, res, url) {
     } else if (action === "reply") {
       msg.reply = clean(body.reply, 500);
       msg.repliedAt = new Date().toISOString();
+    } else if (action === "unpublish") {
+      // 从墙上取下 = 回到待审，方便改回信后重新上墙
+      msg.status = "pending";
+      msg.handledAt = new Date().toISOString();
     } else if (action === "reject") {
       msg.status = "rejected";
       msg.handledAt = new Date().toISOString();

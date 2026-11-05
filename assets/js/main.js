@@ -139,15 +139,28 @@
     if (!box) return;
     const pinned = (DATA.pinnedMessages || []).slice(0, 3);
 
-    fetch("/api/messages/public")
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((j) => {
+    const load = () =>
+      fetch("/api/messages/public")
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((j) => {
+          const list = (j.list || []).slice(0, 12);
+          renderBoardNotes(list.length ? list : pinned);
+        })
+        .catch(() => {
+          renderBoardNotes(pinned);
+        });
+
+    load();
+    // 后台审核/取下后切回前台时，立即看到最新留言墙（仅隐藏→可见的瞬间拉一次，不轮询）
+    const refresh = () => {
+      if (!document.hidden) fetch("/api/messages/public").then((r) => r.ok ? r.json() : null).then((j) => {
+        if (!j) return;
         const list = (j.list || []).slice(0, 12);
-        renderBoardNotes(list.length ? list : pinned);
-      })
-      .catch(() => {
-        renderBoardNotes(pinned);
-      });
+        if (list.length) renderBoardNotes(list);
+      }).catch(() => {});
+    };
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+    window.addEventListener("focus", refresh);
   }
 
   /* ---------- 页脚二维码：移动端点按弹窗，桌面端悬停小卡 + 点击弹窗 ---------- */

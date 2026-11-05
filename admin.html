@@ -351,7 +351,7 @@
         acts = `
           <div class="note-act">
             <button type="button" data-act="editReply" data-id="${m.id}">${m.reply ? "改回信" : "补一封回信"}</button>
-            <button type="button" data-act="reject" data-id="${m.id}">从墙上取下</button>
+            <button type="button" data-act="unpublish" data-id="${m.id}">从墙上取下</button>
             <button type="button" class="danger" data-act="delete" data-id="${m.id}">删除</button>
           </div>`;
       } else {
@@ -455,9 +455,14 @@
             method: "POST", body: JSON.stringify({ action: "reply", reply: v.trim() }),
           });
           toast("回信已更新");
+        } else if (act === "unpublish") {
+          await api("/api/admin/messages/" + id, { method: "POST", body: JSON.stringify({ action: "unpublish" }) });
+          toast("已从墙上取下，回到「待审」，可修改后重新上墙");
+          curTab = "pending";
+          document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.dataset.st === "pending"));
         } else if (act === "reject") {
           await api("/api/admin/messages/" + id, { method: "POST", body: JSON.stringify({ action: "reject" }) });
-          toast("已处理");
+          toast("已忽略，可在「已忽略」里恢复上墙");
         } else if (act === "delete") {
           if (!confirm("确定删除这条留言？删了就找不回来了。")) return;
           await api("/api/admin/messages/" + id, { method: "POST", body: JSON.stringify({ action: "delete" }) });
