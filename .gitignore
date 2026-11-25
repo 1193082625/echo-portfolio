@@ -4,10 +4,20 @@ node_modules
 .DS_Store
 coverage
 
+.workbuddy/
+
 .history/
 .history/preview-*.html
 preview-*.html
 
+# Next.js 构建产物
+.next/
+out/
+
 # 留言数据与管理口令（部署后由服务器生成，绝不进仓库）
 server/data/
 .specstory/
+
+# TypeScript 增量缓存
+*.tsbuildinfo
+next-env.d.ts
