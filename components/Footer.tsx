@@ -45,7 +45,7 @@ export default function Footer() {
         <div className="qr-card" role="dialog" aria-modal="true" aria-label="二维码">
           <span className="qr-tape" aria-hidden="true" />
           <button className="qr-close" type="button" aria-label="关闭">×</button>
-          <img className="qr-img" src="" alt="二维码" />
+          <img className="qr-img" alt="二维码" />
           <strong className="qr-name" />
           <span className="qr-meta" />
         </div>
