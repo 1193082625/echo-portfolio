@@ -12,6 +12,9 @@ export interface Work {
   desc: string;
   url: string;
   urlLabel: string;
+  /** 存在时，作品卡优先打开站内二维码弹窗；否则跳转 url。 */
+  qrCode?: string;
+  qrMeta?: string;
   cover: string;
 }
 
@@ -52,6 +55,18 @@ export const works: Work[] = [
     url: "https://www.echocanoe.com/sbti-test",
     urlLabel: "echocanoe.com/sbti-test",
     cover: "/assets/img/work-sbti.webp",
+  },
+  {
+    tag: "WANDER LIGHT · 2026",
+    title: "拾光揽胜",
+    en: "WanderLight",
+    caption: "plan less, wander better ✳",
+    desc: "一款帮助旅行者整理行程、地点与出行灵感的旅行小程序。",
+    url: "https://wanderlight.echocanoe.com/",
+    urlLabel: "拾光揽胜",
+    qrCode: "/assets/img/qr-wanderlight.jpg",
+    qrMeta: "微信扫码打开小程序",
+    cover: "/assets/img/work-wanderlight.jpg",
   },
 ];
 

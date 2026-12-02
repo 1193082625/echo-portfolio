@@ -1432,6 +1432,16 @@ a { color: inherit; text-decoration: none; }
   filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.5));
   will-change: transform;
 }
+button.env-card {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
 .env-card:nth-of-type(2n) { height: clamp(134px, 17vw, 252px); }
 .env-card img {
   display: block; height: 100%; width: auto; max-width: none;

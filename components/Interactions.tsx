@@ -142,8 +142,13 @@ export default function Interactions() {
         modal.hidden = true;
         document.body.classList.remove("qr-open");
       };
-      const btns = Array.from(document.querySelectorAll<HTMLButtonElement>(".pill-qr"));
-      btns.forEach((b) => b.addEventListener("click", () => open(b)));
+      const btns = Array.from(document.querySelectorAll<HTMLButtonElement>(".qr-trigger"));
+      const clickHandlers = new Map<HTMLButtonElement, () => void>();
+      btns.forEach((b) => {
+        const onClick = () => open(b);
+        clickHandlers.set(b, onClick);
+        b.addEventListener("click", onClick);
+      });
       const onModalClick = (e: MouseEvent) => { if (e.target === modal) close(); };
       const closeBtn = modal.querySelector<HTMLButtonElement>(".qr-close");
       closeBtn?.addEventListener("click", close);
@@ -151,7 +156,10 @@ export default function Interactions() {
       modal.addEventListener("click", onModalClick);
       document.addEventListener("keydown", onKey);
       qrCleanup = () => {
-        btns.forEach((b) => b.removeEventListener("click", () => open(b)));
+        btns.forEach((b) => {
+          const onClick = clickHandlers.get(b);
+          if (onClick) b.removeEventListener("click", onClick);
+        });
         modal.removeEventListener("click", onModalClick);
         document.removeEventListener("keydown", onKey);
       };

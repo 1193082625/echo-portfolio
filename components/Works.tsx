@@ -1,7 +1,22 @@
 /* 信封作品集 — 项目卡由 data.ts 驱动，渲染逻辑与原 main.js renderProjects 等价 */
-import { works } from "@/lib/data";
+import { works, type Work } from "@/lib/data";
 
 const TILTS = [-4, 3.5, -2, 4.5, -3];
+
+function WorkCardContent({ work }: { work: Work }) {
+  return (
+    <>
+      <img src={work.cover} alt={work.title} loading="lazy" />
+      <span className="env-card-tab">
+        <span className="env-card-name">{work.title}</span>
+        <span className="env-card-tag">{work.tag}</span>
+        <span className="env-card-open" aria-hidden="true">
+          {work.qrCode ? "QR" : "↗"}
+        </span>
+      </span>
+    </>
+  );
+}
 
 export default function Works() {
   return (
@@ -18,24 +33,36 @@ export default function Works() {
         {/* 从信封口探出的项目卡 */}
         <span className="env-projects" id="envProjects">
           <span className="env-letter" aria-hidden="true" />
-          {works.map((w, i) => (
-            <a
-              key={w.title}
-              className="env-card"
-              href={w.url}
-              target="_blank"
-              rel="noopener"
-              style={{ "--r": `${TILTS[i % TILTS.length]}deg` } as React.CSSProperties}
-              aria-label={`${w.title} · ${w.en}`}
-            >
-              <img src={w.cover} alt={w.title} loading="lazy" />
-              <span className="env-card-tab">
-                <span className="env-card-name">{w.title}</span>
-                <span className="env-card-tag">{w.tag}</span>
-                <span className="env-card-open" aria-hidden="true">↗</span>
-              </span>
-            </a>
-          ))}
+          {works.map((w, i) => {
+            const style = { "--r": `${TILTS[i % TILTS.length]}deg` } as React.CSSProperties;
+
+            return w.qrCode ? (
+              <button
+                key={w.title}
+                className="env-card qr-trigger"
+                type="button"
+                data-qr={w.qrCode}
+                data-name={w.title}
+                data-meta={w.qrMeta || "微信扫码打开小程序"}
+                style={style}
+                aria-label={`显示${w.title}小程序码`}
+              >
+                <WorkCardContent work={w} />
+              </button>
+            ) : (
+              <a
+                key={w.title}
+                className="env-card"
+                href={w.url}
+                target="_blank"
+                rel="noopener"
+                style={style}
+                aria-label={`${w.title} · ${w.en}`}
+              >
+                <WorkCardContent work={w} />
+              </a>
+            );
+          })}
         </span>
 
         <span className="env-tag hand" aria-hidden="true">shipped lately ✳</span>

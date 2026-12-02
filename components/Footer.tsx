@@ -5,7 +5,7 @@ export default function Footer() {
       <footer className="footer-new">
         <div className="footer-pills">
           <button
-            className="pill pill-qr"
+            className="pill pill-qr qr-trigger"
             type="button"
             data-qr="/assets/img/qr-xhs.jpg"
             data-name="小红书"
@@ -18,7 +18,7 @@ export default function Footer() {
             </span>
           </button>
           <button
-            className="pill pill-qr"
+            className="pill pill-qr qr-trigger"
             type="button"
             data-qr="/assets/img/qr-wechat.jpg"
             data-name="公众号"
@@ -42,7 +42,7 @@ export default function Footer() {
       </button>
 
       <div className="qr-modal" id="qrModal" hidden>
-        <div className="qr-card" role="dialog" aria-modal="true" aria-label="扫码联系">
+        <div className="qr-card" role="dialog" aria-modal="true" aria-label="二维码">
           <span className="qr-tape" aria-hidden="true" />
           <button className="qr-close" type="button" aria-label="关闭">×</button>
           <img className="qr-img" src="" alt="二维码" />
