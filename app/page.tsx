@@ -33,7 +33,7 @@ export default function HomePage() {
         <Experience />
         <Works />
         <Services />
-        <Words />
+        {/* <Words /> */}
         <section className="section-hitme">
           <h2 className="hitme-title reveal">HIT ME UP NOW</h2>
         </section>

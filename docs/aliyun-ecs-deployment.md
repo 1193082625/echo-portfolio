@@ -117,7 +117,7 @@ ssh root@echo.echocanoe.com 'find /srv/www/echo-site -maxdepth 2 -type f -not -p
 ```bash
 cd /srv/www/echo-site
 pm2 delete echo-site 2>/dev/null || true
-pm2 start npm --name echo-site -- run start --time
+pm2 start npm --name echo-site --time -- run start
 pm2 status echo-site
 curl -i http://127.0.0.1:8787/api/messages/public
 ```
