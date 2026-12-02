@@ -12,7 +12,12 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
-const DATA_DIR = path.join(process.cwd(), "server", "data");
+const configuredDataDir = process.env.ECHO_SITE_DATA_DIR;
+
+const DATA_DIR = configuredDataDir
+  ? path.resolve(configuredDataDir)
+  : path.join(process.cwd(), "server", "data");
+
 const DATA_FILE = path.join(DATA_DIR, "messages.json");
 const TOKEN_FILE = path.join(DATA_DIR, "admin-token.txt");
 
