@@ -32,8 +32,8 @@ export default function HomePage() {
         <CreativeWork />
         <Experience />
         <Works />
-        <Services />
-        {/* <Words /> */}
+        {/* <Services /> */}
+        <Words limit={2} showMore />
         <section className="section-hitme">
           <h2 className="hitme-title reveal">HIT ME UP NOW</h2>
         </section>

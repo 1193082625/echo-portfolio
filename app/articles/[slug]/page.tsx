@@ -35,7 +35,7 @@ export default async function ArticlePage({ params }: PageProps) {
     <>
       <div className="grain" aria-hidden="true" />
       <main className="article">
-        <a className="article-back" href="/#words">← BACK TO WORDS / 回到文章</a>
+        <a className="article-back" href="/articles">← BACK TO WORDS / 回到文章</a>
         <span className="article-tag">{meta.tag}</span>
         <h1 className="article-title">{meta.title}</h1>
         <p className="article-meta">{metaText}</p>
@@ -54,12 +54,12 @@ export default async function ArticlePage({ params }: PageProps) {
           {meta.prev ? (
             <a href={meta.prev}>← PREV: {meta.prevTitle || "上一篇"}</a>
           ) : (
-            <a href="/#words">← ALL WORDS</a>
+            <a href="/articles">← ALL WORDS</a>
           )}
           {meta.next ? (
             <a href={meta.next}>NEXT: {meta.nextTitle || "下一篇"} →</a>
           ) : (
-            <a href="/#words">ALL WORDS →</a>
+            <a href="/articles">ALL WORDS →</a>
           )}
         </nav>
       </main>
