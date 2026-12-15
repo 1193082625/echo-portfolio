@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   verification: {
     other: {
       "baidu-site-verification": "codeva-D2j5OjWv36",
+      "msvalidate.01": "C6470C5BD62E4AD360AADE7FD64BABFB",
     },
   },
   openGraph: {
