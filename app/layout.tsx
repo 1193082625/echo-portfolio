@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  verification: {
+    other: {
+      "baidu-site-verification": "codeva-D2j5OjWv36",
+    },
+  },
   openGraph: {
     type: "website",
     locale: "zh_CN",
