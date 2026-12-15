@@ -134,6 +134,25 @@ cat /srv/www/echo-site/server/data/admin-token.txt
 
 不要把该口令写进文档、仓库或聊天记录。
 
+### 配置文章图片 OSS（可选，但启用后台上传前必须完成）
+
+文章后台的封面上传和正文图片/GIF 上传使用阿里云 OSS。请创建一个仅用于网站图片的 Bucket，并为服务端使用的 RAM 身份授予该 Bucket 的 `articles/*` 前缀最小写入权限；不要使用阿里云主账号 AccessKey。
+
+在服务器上设置以下环境变量（真实密钥只留在服务器，不写进仓库）：
+
+```bash
+export ECHO_SITE_OSS_REGION=oss-cn-hangzhou
+export ECHO_SITE_OSS_BUCKET=你的公开图片桶
+export ECHO_SITE_OSS_ACCESS_KEY_ID=你的RAM访问密钥ID
+export ECHO_SITE_OSS_ACCESS_KEY_SECRET=你的RAM访问密钥Secret
+# 可选：已配置 CDN 时使用 CDN 域名；不配置则使用 OSS 公网地址
+export ECHO_SITE_OSS_PUBLIC_BASE_URL=https://cdn.example.com
+pm2 restart echo-site --update-env
+pm2 save
+```
+
+Bucket 或 CDN 必须允许访客读取上传后的 `articles/*` 图片，否则文章中的图片不会显示。上传接口仅接受 JPG、PNG、WebP、GIF，单文件最大 12MB；OSS 未配置时后台会明确提示，且不会把密钥返回给浏览器。
+
 启用开机自动恢复：
 
 ```bash
@@ -154,6 +173,8 @@ server {
     listen 80;
     listen [::]:80;
     server_name echo.echocanoe.com;
+    # 与文章后台单文件 12MB 上传限制保持一致
+    client_max_body_size 12m;
 
     location / {
         proxy_pass http://127.0.0.1:8787;
@@ -246,7 +267,7 @@ pm2 restart echo-site
 pm2 status echo-site
 ```
 
-> 只改文章正文时，也可直接编辑 `content/articles/*.mdx` 后重新 `npm run build`。文章通过 MDX 文件管理，新增文章只需添加 `.mdx` 并在 `lib/data.ts` 登记列表项。
+> 日常文章写作请在 `/admin` 的「文章管理」中完成：草稿、发布、下架和回收站操作会直接写入持久化文章库，不需要重新构建或重启服务。首次升级后，应用会把随代码部署的历史 `content/articles/*.mdx` 自动迁移到 `server/data/articles.json`；旧 MDX 会保留作迁移备份。以后发布代码时仍必须排除整个 `server/data/`，否则会覆盖文章、留言和管理口令。
 
 若改动了 Nginx 配置，始终先运行 `sudo nginx -t`，成功后才执行 `sudo nginx -s reload`。
 
@@ -258,7 +279,13 @@ pm2 status echo-site
 /srv/www/echo-site/server/data/messages.json
 ```
 
-至少定期将它复制到服务器外的可靠位置。不要只依赖同一台 ECS 磁盘。
+文章数据是：
+
+```text
+/srv/www/echo-site/server/data/articles.json
+```
+
+至少定期将这两个文件复制到服务器外的可靠位置。不要只依赖同一台 ECS 磁盘。
 
 ## 11. 常见问题
 

@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
-import { getArticle, listArticleSlugs } from "@/lib/articles";
+import { listPublicArticles } from "@/lib/articles";
 import { absoluteUrl } from "@/lib/site";
 
+export const dynamic = "force-dynamic";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const articleEntries = listArticleSlugs()
-    .map((slug) => getArticle(slug))
-    .filter((article): article is NonNullable<typeof article> => article !== null)
-    .sort((a, b) => b.meta.date.localeCompare(a.meta.date))
+  const articleEntries = listPublicArticles()
     .map((article) => ({
       url: absoluteUrl(`/articles/${article.slug}`),
       changeFrequency: "monthly" as const,

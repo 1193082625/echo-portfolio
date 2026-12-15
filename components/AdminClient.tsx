@@ -3,6 +3,7 @@
 /* 留言后台 — 逻辑逐条对应原 admin.html 内联脚本：
    口令登录（sessionStorage）/ 三状态 tab / 上墙·回信·取下·忽略·删除 / toast */
 import { useEffect, useRef, useState } from "react";
+import ArticleManager from "@/components/ArticleManager";
 
 const KEY = "echo-admin-token";
 
@@ -41,8 +42,11 @@ export default function AdminClient() {
   const [gateErr, setGateErr] = useState("");
   const [all, setAll] = useState<AdminMessage[]>([]);
   const [curTab, setCurTab] = useState<Status>("pending");
+  const [area, setArea] = useState<"articles" | "messages">("articles");
   const [replyDrafts, setReplyDrafts] = useState<Record<number, string>>({});
   const [toastMsg, setToastMsg] = useState("");
+  const [loginBusy, setLoginBusy] = useState(false);
+  const [messageBusy, setMessageBusy] = useState(false);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   function toast(msg: string) {
@@ -87,7 +91,8 @@ export default function AdminClient() {
 
   async function tryLogin() {
     const v = pwd.trim();
-    if (!v) return;
+    if (!v || loginBusy) return;
+    setLoginBusy(true);
     try {
       await api("/api/admin/messages", {}, v);
       sessionStorage.setItem(KEY, v);
@@ -97,6 +102,8 @@ export default function AdminClient() {
       load(v);
     } catch {
       setGateErr("口令不对，再试试");
+    } finally {
+      setLoginBusy(false);
     }
   }
 
@@ -118,6 +125,8 @@ export default function AdminClient() {
   }, []);
 
   async function act(id: number, action: string, reply?: string) {
+    if (messageBusy) return;
+    setMessageBusy(true);
     try {
       await api(`/api/admin/messages/${id}`, {
         method: "POST",
@@ -133,6 +142,8 @@ export default function AdminClient() {
       load();
     } catch (e) {
       toast((e as Error).message);
+    } finally {
+      setMessageBusy(false);
     }
   }
 
@@ -181,7 +192,7 @@ export default function AdminClient() {
               onChange={(e) => setPwd(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter") tryLogin(); }}
             />
-            <button type="button" onClick={tryLogin}>进 去</button>
+            <button type="button" onClick={tryLogin} disabled={loginBusy}>{loginBusy ? "验证中…" : "进 去"}</button>
             <div className="gate-err">{gateErr}</div>
           </div>
         </div>
@@ -189,12 +200,18 @@ export default function AdminClient() {
 
       <div className={`app${loggedIn ? " on" : ""}`} id="app">
         <div className="topbar">
-          <h1>留言后台 <em>✳</em></h1>
+          <h1>网站后台 <em>✳</em></h1>
           <div className="top-act">
-            <button type="button" onClick={() => { load(); toast("已刷新"); }}>刷新</button>
+            <button type="button" onClick={() => { if (area === "messages") load(); toast("已刷新"); }}>刷新</button>
             <button type="button" onClick={logout}>退出</button>
           </div>
         </div>
+        <div className="admin-areas" role="tablist">
+          <button type="button" className={area === "articles" ? "on" : ""} onClick={() => setArea("articles")}>文章管理</button>
+          <button type="button" className={area === "messages" ? "on" : ""} onClick={() => { setArea("messages"); load(); }}>留言管理</button>
+        </div>
+
+        {area === "articles" ? <ArticleManager token={token} toast={toast} /> : <>
         <p className="sub">待审的留言上墙后才会出现在站点留言墙上；回信会跟在留言旁边展示。</p>
 
         <div className="tabs" id="tabs">
@@ -236,29 +253,29 @@ export default function AdminClient() {
                       />
                     </div>
                     <div className="note-act">
-                      <button type="button" className="primary" data-act="publish" data-id={m.id}>上墙</button>
-                      <button type="button" data-act="reject" data-id={m.id}>忽略</button>
-                      <button type="button" className="danger" data-act="delete" data-id={m.id}>删除</button>
+                      <button type="button" className="primary" data-act="publish" data-id={m.id} disabled={messageBusy}>上墙</button>
+                      <button type="button" data-act="reject" data-id={m.id} disabled={messageBusy}>忽略</button>
+                      <button type="button" className="danger" data-act="delete" data-id={m.id} disabled={messageBusy}>删除</button>
                     </div>
                   </>
                 )}
                 {m.status === "published" && (
                   <div className="note-act">
-                    <button type="button" data-act="editReply" data-id={m.id}>{m.reply ? "改回信" : "补一封回信"}</button>
-                    <button type="button" data-act="unpublish" data-id={m.id}>从墙上取下</button>
-                    <button type="button" className="danger" data-act="delete" data-id={m.id}>删除</button>
+                    <button type="button" data-act="editReply" data-id={m.id} disabled={messageBusy}>{m.reply ? "改回信" : "补一封回信"}</button>
+                    <button type="button" data-act="unpublish" data-id={m.id} disabled={messageBusy}>从墙上取下</button>
+                    <button type="button" className="danger" data-act="delete" data-id={m.id} disabled={messageBusy}>删除</button>
                   </div>
                 )}
                 {m.status === "rejected" && (
                   <div className="note-act">
-                    <button type="button" data-act="publish" data-id={m.id}>改为上墙</button>
-                    <button type="button" className="danger" data-act="delete" data-id={m.id}>删除</button>
+                    <button type="button" data-act="publish" data-id={m.id} disabled={messageBusy}>改为上墙</button>
+                    <button type="button" className="danger" data-act="delete" data-id={m.id} disabled={messageBusy}>删除</button>
                   </div>
                 )}
               </article>
             ))
           )}
-        </div>
+        </div></>}
       </div>
 
       <div className={`toast${toastMsg ? " on" : ""}`} id="toast">{toastMsg}</div>

@@ -1,7 +1,7 @@
 /* WORDS — 文章列表沿用 Services 的图文内容卡 */
 import FeatureCard from "@/components/FeatureCard";
 import SectionHeading from "@/components/SectionHeading";
-import { articles } from "@/lib/data";
+import { listPublicArticles } from "@/lib/articles";
 
 interface WordsProps {
   limit?: number;
@@ -9,9 +9,8 @@ interface WordsProps {
   animate?: boolean;
 }
 
-const newestFirst = [...articles].sort((a, b) => b.date.localeCompare(a.date));
-
 export default function Words({ limit, showMore = false, animate = true }: WordsProps) {
+  const newestFirst = listPublicArticles();
   const visibleArticles = limit ? newestFirst.slice(0, limit) : newestFirst;
 
   return (
@@ -26,7 +25,7 @@ export default function Words({ limit, showMore = false, animate = true }: Words
       />
       {visibleArticles.map((article, index) => (
         <FeatureCard
-          key={article.url}
+          key={article.id}
           kicker={article.tag}
           title={article.title}
           number={`(0${index + 1})`}
@@ -34,7 +33,7 @@ export default function Words({ limit, showMore = false, animate = true }: Words
           tags={[article.date, article.read]}
           image={article.cover}
           imageAlt={article.title}
-          href={article.url}
+          href={`/articles/${article.slug}`}
           animate={animate}
         />
       ))}

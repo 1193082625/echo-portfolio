@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/site";
 import Words from "@/components/Words";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Words | ECHO",
   description: "Echo 的产品手记、开发笔记与随笔。",

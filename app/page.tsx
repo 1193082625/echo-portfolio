@@ -16,6 +16,8 @@ import Board from "@/components/Board";
 import Footer from "@/components/Footer";
 import Interactions from "@/components/Interactions";
 
+export const dynamic = "force-dynamic";
+
 export default function HomePage() {
   return (
     <>

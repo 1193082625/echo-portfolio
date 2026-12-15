@@ -21,3 +21,10 @@ server/data/
 # TypeScript 增量缓存
 *.tsbuildinfo
 next-env.d.ts
+
+# 本地和服务器密钥
+.env*
+!.env.example
+
+
+learning.md
