@@ -492,6 +492,41 @@ a { color: inherit; text-decoration: none; }
   width: min(var(--page-max), calc(100% - (var(--page-pad) * 2)));
   margin: 0 auto;
 }
+
+/* ---------- 404 ---------- */
+.not-found-page {
+  min-height: 100svh; width: min(720px, calc(100% - 40px)); margin: 0 auto;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: 92px 0 64px; position: relative;
+}
+.not-found-brand {
+  position: absolute; top: 30px; left: 0; color: var(--ink); font-family: var(--serif);
+  font-size: 15px; letter-spacing: .24em; transition: color .3s ease;
+}
+.not-found-brand span { color: var(--accent); font-size: 21px; vertical-align: -1px; }
+.not-found-brand:hover { color: var(--accent); }
+.not-found-card {
+  width: 100%; background: var(--paper-cream); color: #2b2822; border-radius: 3px;
+  padding: clamp(38px, 8vw, 76px); position: relative; overflow: hidden;
+  box-shadow: 17px 19px 0 rgba(232,160,180,.78), 0 22px 48px rgba(0,0,0,.34);
+  transform: rotate(-1deg);
+}
+.not-found-card::after {
+  content: ""; position: absolute; width: 160px; height: 28px; right: -34px; top: 24px;
+  background: rgba(232,160,180,.78); transform: rotate(38deg);
+}
+.not-found-code { font: 11px var(--mono); color: #8d7659; letter-spacing: .2em; margin-bottom: 22px; }
+.not-found-card h1 { font: 400 clamp(42px, 8vw, 76px)/1.05 var(--serif); letter-spacing: .02em; margin-bottom: 18px; }
+.not-found-card > p:not(.not-found-code) { color: #665f51; font-size: 14px; line-height: 1.8; }
+.not-found-actions { display: flex; align-items: center; gap: 13px; flex-wrap: wrap; margin-top: 36px; }
+.not-found-primary, .not-found-secondary {
+  border: 1px solid #2b2822; border-radius: 999px; padding: 10px 17px; font-size: 12px;
+  letter-spacing: .08em; transition: transform .25s ease, background .25s ease, color .25s ease;
+}
+.not-found-primary { background: #2b2822; color: var(--paper-cream); }
+.not-found-primary:hover { background: #000; transform: translateY(-2px); }
+.not-found-secondary:hover { background: rgba(43,40,34,.08); transform: translateY(-2px); }
+.not-found-note { align-self: flex-end; margin-top: 45px; color: var(--ink-faint); font: 10px var(--mono); letter-spacing: .2em; transform: rotate(2deg); }
 .article-tag {
   font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.3em; color: var(--accent);
   border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; display: inline-block; margin-bottom: 22px;

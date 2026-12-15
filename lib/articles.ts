@@ -81,7 +81,6 @@ function migrateLegacyArticles(): ArticleDb {
 }
 
 function loadDb(): ArticleDb {
-  if (db) return db;
   try {
     const parsed = JSON.parse(fs.readFileSync(DATA_FILE, "utf8")) as ArticleDb;
     if (Array.isArray(parsed.articles) && Number.isInteger(parsed.nextId)) { db = parsed; return db; }

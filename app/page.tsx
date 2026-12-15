@@ -9,7 +9,6 @@ import About from "@/components/About";
 import CreativeWork from "@/components/CreativeWork";
 import Experience from "@/components/Experience";
 import Works from "@/components/Works";
-import Services from "@/components/Services";
 import Words from "@/components/Words";
 import Contact from "@/components/Contact";
 import Board from "@/components/Board";

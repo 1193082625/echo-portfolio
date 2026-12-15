@@ -13,7 +13,7 @@ export default function SiteChrome() {
       </a>
       <nav className="nav-links" aria-label="主导航">
         <a href="#about">ABOUT ME</a>
-        <a href="#services">SERVICES</a>
+        <a href="#words">ARTICLES</a>
         <a href="#work">MY WORK</a>
       </nav>
       <a className="nav-cta" href="#contact">

@@ -1,4 +1,4 @@
-/* WORDS — 文章列表沿用 Services 的图文内容卡 */
+/* ARTICLES — 文章列表沿用原 Services 的图文内容卡 */
 import FeatureCard from "@/components/FeatureCard";
 import SectionHeading from "@/components/SectionHeading";
 import { listPublicArticles } from "@/lib/articles";
@@ -16,7 +16,7 @@ export default function Words({ limit, showMore = false, animate = true }: Words
   return (
     <section className="section-services" id="words">
       <SectionHeading
-        title="WORDS"
+        title="ARTICLES"
         leftImage="/assets/img/sea-sunset.jpg"
         rightImage="/assets/img/me-3.jpg"
         actionHref={showMore ? "/articles" : undefined}
