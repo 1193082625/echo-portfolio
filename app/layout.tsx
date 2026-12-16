@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
+
+const baiduTongjiId = process.env.ECHO_SITE_BAIDU_TONGJI_ID;
+const hasBaiduTongji = Boolean(baiduTongjiId && /^[a-f0-9]{32}$/i.test(baiduTongjiId));
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL,
@@ -45,7 +49,20 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-CN">
-      <body>{children}</body>
+      <body>
+        {children}
+        {hasBaiduTongji ? (
+          <Script id="baidu-tongji" strategy="afterInteractive">
+            {`var _hmt = window._hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?${baiduTongjiId}";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();`}
+          </Script>
+        ) : null}
+      </body>
     </html>
   );
 }
