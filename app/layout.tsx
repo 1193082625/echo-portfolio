@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const baiduTongjiId = process.env.ECHO_SITE_BAIDU_TONGJI_ID;
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     default: "ECHO | 前端开发 & 内容创作",
     template: "%s | ECHO",
   },
-  description: "Echo — 前端开发 & 内容创作。做产品，也写字。作品集与文字都在这里。",
+  description: SITE_DESCRIPTION,
   alternates: {
     canonical: "/",
   },
@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     url: "/",
     siteName: SITE_NAME,
     title: "ECHO | 前端开发 & 内容创作",
-    description: "Echo — 前端开发 & 内容创作。做产品，也写字。作品集与文字都在这里。",
+    description: SITE_DESCRIPTION,
     images: [{ url: DEFAULT_OG_IMAGE, alt: "ECHO 的创作文件夹" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "ECHO | 前端开发 & 内容创作",
-    description: "Echo — 前端开发 & 内容创作。做产品，也写字。作品集与文字都在这里。",
+    description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
   icons: {

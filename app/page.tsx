@@ -14,12 +14,38 @@ import Contact from "@/components/Contact";
 import Board from "@/components/Board";
 import Footer from "@/components/Footer";
 import Interactions from "@/components/Interactions";
+import JsonLd from "@/components/JsonLd";
+import { AUTHOR_NAME, DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 export default function HomePage() {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${absoluteUrl("/")}#website`,
+        name: SITE_NAME,
+        url: absoluteUrl("/"),
+        description: SITE_DESCRIPTION,
+        inLanguage: "zh-CN",
+      },
+      {
+        "@type": "Person",
+        "@id": `${absoluteUrl("/")}#person`,
+        name: AUTHOR_NAME,
+        url: absoluteUrl("/"),
+        image: absoluteUrl(DEFAULT_OG_IMAGE),
+        jobTitle: "前端开发者、内容创作者",
+        description: SITE_DESCRIPTION,
+      },
+    ],
+  };
+
   return (
     <>
+      <JsonLd data={structuredData} />
       {/* 顶部锚点：必须是文档流里的普通元素 */}
       <span id="top" className="anchor-top" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />

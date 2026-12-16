@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
+import JsonLd from "@/components/JsonLd";
 import { getPublishedArticle, publicArticleNeighbors } from "@/lib/articles";
-import { SITE_NAME } from "@/lib/site";
+import { AUTHOR_NAME, SITE_NAME, absoluteUrl } from "@/lib/site";
 
 interface PageProps { params: Promise<{ slug: string }>; }
 export const dynamic = "force-dynamic";
@@ -35,9 +36,25 @@ export default async function ArticlePage({ params }: PageProps) {
   const dateText = article.date.replace(/-/g, " · ");
   const metaText = `${dateText}  /  ${article.read.toUpperCase()} READ  /  ECHO`;
   const { prev, next } = publicArticleNeighbors(article);
+  const articleUrl = absoluteUrl(`/articles/${article.slug}`);
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: article.date,
+    dateModified: article.updatedAt,
+    mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+    author: { "@type": "Person", name: AUTHOR_NAME, url: absoluteUrl("/") },
+    publisher: { "@type": "Person", name: AUTHOR_NAME, url: absoluteUrl("/") },
+    inLanguage: "zh-CN",
+    ...(article.tag ? { articleSection: article.tag } : {}),
+    ...(article.cover ? { image: [absoluteUrl(article.cover)] } : {}),
+  };
 
   return (
     <>
+      <JsonLd data={structuredData} />
       <div className="grain" aria-hidden="true" />
       <main className="article">
         <a className="article-back" href="/articles">← BACK TO WORDS / 回到文章</a>

@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const articleEntries = listPublicArticles()
     .map((article) => ({
       url: absoluteUrl(`/articles/${article.slug}`),
+      lastModified: article.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     }));
