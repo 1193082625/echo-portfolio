@@ -4,7 +4,9 @@ import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/s
 import "./globals.css";
 
 const baiduTongjiId = process.env.ECHO_SITE_BAIDU_TONGJI_ID;
-const hasBaiduTongji = Boolean(baiduTongjiId && /^[a-f0-9]{32}$/i.test(baiduTongjiId));
+const hasBaiduTongji =
+  process.env.NODE_ENV === "production" &&
+  Boolean(baiduTongjiId && /^[a-f0-9]{32}$/i.test(baiduTongjiId));
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL,
