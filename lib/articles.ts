@@ -1,4 +1,5 @@
 import "server-only";
+import { submitIndexNow } from "@/lib/indexnow";
 
 /* 文章持久化层。
    正常写作不再依赖重新构建：文章与留言一样保存在 server/data 中。
@@ -142,20 +143,41 @@ export function updateArticle(id: number, input: ArticleInput): { ok: boolean; a
   if (!article) return { ok: false, error: "没有这篇文章" };
   const checked = validateInput(input, id);
   if (!checked.value) return { ok: false, error: checked.error };
-  Object.assign(article, checked.value, { updatedAt: new Date().toISOString() }); saveDb(); return { ok: true, article };
+
+  const shouldNotifyIndexNow = article.status === "published";
+
+  Object.assign(article, checked.value, {
+    updatedAt: new Date().toISOString(),
+  });
+
+  saveDb();
+
+  if (shouldNotifyIndexNow) {
+    void submitIndexNow(`/articles/${article.slug}`);
+  }
+
+  return { ok: true, article };
 }
 
 export function handleArticle(id: number, action: unknown): { ok: boolean; article?: Article; error?: string } {
   const article = getStoredArticle(id);
   if (!article) return { ok: false, error: "没有这篇文章" };
   const now = new Date().toISOString();
+  const wasPublished = article.status === "published";
   if (article.status === "deleted" && action !== "restore") return { ok: false, error: "请先从回收站恢复文章" };
   if (action === "publish") { article.status = "published"; article.publishedAt ||= now; }
   else if (action === "offline") article.status = "offline";
   else if (action === "restore") { article.status = "draft"; article.deletedAt = null; }
   else if (action === "delete") { article.status = "deleted"; article.deletedAt = now; }
   else return { ok: false, error: "未知操作" };
-  article.updatedAt = now; saveDb(); return { ok: true, article };
+  article.updatedAt = now;
+  saveDb();
+
+  if (wasPublished || action === "publish") {
+    void submitIndexNow(`/articles/${article.slug}`);
+  }
+
+  return { ok: true, article };
 }
 
 export function publicArticleNeighbors(article: Article): { prev: Article | null; next: Article | null } {
