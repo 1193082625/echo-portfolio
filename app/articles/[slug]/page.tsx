@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import JsonLd from "@/components/JsonLd";
+import ArticleReadTracker from "@/components/ArticleReadTracker";
 import { getPublishedArticle, publicArticleNeighbors } from "@/lib/articles";
 import { AUTHOR_NAME, SITE_NAME, absoluteUrl } from "@/lib/site";
+import TrackedArticleLink from "@/components/TrackedArticleLink";
 
 interface PageProps { params: Promise<{ slug: string }>; }
 export const dynamic = "force-dynamic";
@@ -55,6 +57,7 @@ export default async function ArticlePage({ params }: PageProps) {
   return (
     <>
       <JsonLd data={structuredData} />
+      <ArticleReadTracker slug={article.slug} />
       <div className="grain" aria-hidden="true" />
       <main className="article">
         <a className="article-back" href="/articles">← BACK TO WORDS / 回到文章</a>
@@ -64,8 +67,31 @@ export default async function ArticlePage({ params }: PageProps) {
         {article.cover && <figure className="article-cover"><img src={article.cover} alt={article.title} /></figure>}
         <div className="article-body"><MDXRemote source={article.content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} /></div>
         <nav className="article-nav">
-          {prev ? <a href={`/articles/${prev.slug}`}>← PREV: {prev.title}</a> : <a href="/articles">← ALL WORDS</a>}
-          {next ? <a href={`/articles/${next.slug}`}>NEXT: {next.title} →</a> : <a href="/articles">ALL WORDS →</a>}
+          {prev ? (
+            <TrackedArticleLink
+              href={`/articles/${prev.slug}`}
+              sourceSlug={article.slug}
+              targetSlug={prev.slug}
+              direction="previous"
+            >
+              ← PREV: {prev.title}
+            </TrackedArticleLink>
+          ) : (
+            <a href="/articles">← ALL WORDS</a>
+          )}
+
+          {next ? (
+            <TrackedArticleLink
+              href={`/articles/${next.slug}`}
+              sourceSlug={article.slug}
+              targetSlug={next.slug}
+              direction="next"
+            >
+              NEXT: {next.title} →
+            </TrackedArticleLink>
+          ) : (
+            <a href="/articles">ALL WORDS →</a>
+          )}
         </nav>
       </main>
     </>
