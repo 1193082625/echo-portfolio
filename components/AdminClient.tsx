@@ -38,6 +38,7 @@ function ago(iso: string): string {
 export default function AdminClient() {
   const [token, setToken] = useState("");
   const [loggedIn, setLoggedIn] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
   const [pwd, setPwd] = useState("");
   const [gateErr, setGateErr] = useState("");
   const [all, setAll] = useState<AdminMessage[]>([]);
@@ -108,17 +109,31 @@ export default function AdminClient() {
   }
 
   useEffect(() => {
-    const saved = sessionStorage.getItem(KEY) || "";
-    if (saved) {
-      api("/api/admin/messages", {}, saved)
-        .then(() => {
-          setToken(saved);
-          setLoggedIn(true);
-          load(saved);
-        })
-        .catch(() => {});
+    let cancelled = false;
+
+    async function restoreSession() {
+      const saved = sessionStorage.getItem(KEY) || "";
+
+      if (saved) {
+        try {
+          await api("/api/admin/messages", {}, saved);
+          if (!cancelled) {
+            setToken(saved);
+            setLoggedIn(true);
+            load(saved);
+          }
+        } catch {
+          // 口令无效时，在验证结束后正常展示登录页。
+        }
+      }
+
+      if (!cancelled) setAuthChecked(true);
     }
+
+    void restoreSession();
+
     return () => {
+      cancelled = true;
       if (toastTimer.current) clearTimeout(toastTimer.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -179,7 +194,7 @@ export default function AdminClient() {
 
   return (
     <>
-      {!loggedIn ? (
+      {authChecked && !loggedIn ? (
         <div className="gate" id="gate">
           <div className="gate-card">
             <h1>留言后台</h1>

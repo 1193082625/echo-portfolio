@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import "./admin.css";
 import AdminClient from "@/components/AdminClient";
 
@@ -14,5 +15,9 @@ export const metadata: Metadata = {
 };
 
 export default function AdminPage() {
-  return <AdminClient />;
+  return (
+    <Suspense fallback={null}>
+      <AdminClient />
+    </Suspense>
+  );
 }

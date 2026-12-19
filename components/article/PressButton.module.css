@@ -1,0 +1,86 @@
+.root {
+    --button-size: 52px;
+
+    position: relative;
+    display: inline-grid;
+    /* 把按钮内部的内容同时在垂直和水平方向局中展示 */
+    place-items: center;
+    min-width: 148px;
+    min-height: var(--button-size);
+    padding: 0 24px;
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    cursor: pointer;
+    /* font 的简写，等价于 font-size: 11px; line-height: 1; font-family: var(--mono) */
+    font: 11px/1 var(--mono);
+    letter-spacing: 0.16em;
+    transition: transform var(--press-duration) var(--press-easing), background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.label {
+    position: relative;
+    z-index: 1;
+}
+
+.ripple {
+    position: absolute;
+    width: 18px;
+    aspect-ratio: 1;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+}
+
+.root:active {
+    box-shadow: none;
+    transform: translate(1px, 1px) scale(var(--press-scale));
+}
+
+.root:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.static {
+    transition: none;
+}
+
+.static:active {
+    box-shadow: none;
+    transform: none;
+}
+
+.isAnimating {
+    animation: pop var(--press-duration) var(--press-easing);
+}
+
+.isAnimating .ripple {
+    animation: ripple var(--press-duration) ease-out;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    28% { transform: scale(var(--press-scale)); }
+    62% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes ripple {
+    0% { opacity: 0.16; transform: translate(-50%, -50%) scale(0); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(12); }
+}
+
+/* 用户偏好减少动态效果的媒体查询 */
+@media (prefers-reduced-motion: reduce) {
+    .root,
+    .isAnimating,
+    .isAnimating .ripple {
+        animation-duration: 1ms;
+        transition-duration: 1ms;
+    }
+}

@@ -1,0 +1,48 @@
+.root {
+    margin: 34px 0;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg-soft);
+}
+
+.header {
+    margin-bottom: 20px;
+}
+
+.kicker {
+    margin-bottom: 6px;
+    color: var(--accent);
+    font: 11px/1 var(--mono);
+    letter-spacing: 0.14em;
+}
+
+.title {
+    margin: 0;
+    color: var(--ink);
+    font: 400 22px/1.3 var(--serif);
+}
+
+.description {
+    margin: 8px 0 0;
+    color: var(--ink-dim);
+    font-size: 14px;
+}
+
+.stage {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.controls,
+.code,
+.footer {
+    margin-top: 18px;
+}
+
+.footer {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}

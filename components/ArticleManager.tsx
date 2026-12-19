@@ -1,6 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  Children,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentPropsWithoutRef,
+} from "react";
+import PressButton from "@/components/article/PressButton";
+import ButtonFeedbackDemo from "@/components/article/ButtonFeedbackDemo";
+import { normalizeArticleMarkdown } from "@/lib/article-markdown";
+import { useRouter, useSearchParams } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -13,9 +24,70 @@ type Draft = Omit<Article, "id" | "status" | "updatedAt">;
 
 const STATUS_TEXT: Record<Status, string> = { draft: "草稿", published: "已发布", offline: "已下架", deleted: "回收站" };
 const emptyDraft = (): Draft => ({ slug: "", title: "", tag: "", date: new Date().toISOString().slice(0, 10), read: "", cover: "", excerpt: "", content: "" });
+const NEW_DRAFT_STORAGE_KEY = "echo-admin-new-article-draft";
+
+const pressButtonLinePattern =
+  /^<PressButton(?:\s+label=(?:"([^"]*)"|'([^']*)'))?\s*\/>$/gm;
+
+const previewButtonPattern = /^\[\[PRESS_BUTTON:([^\]]*)\]\]$/;
+
+const buttonFeedbackDemoLinePattern =
+  /^<ButtonFeedbackDemo\s*\/>$/gm;
+
+const previewButtonFeedbackDemoPattern =
+  /^\[\[BUTTON_FEEDBACK_DEMO\]\]$/;
+
+  function toPreviewMarkdown(content: string) {
+    return content
+      .replace(
+        pressButtonLinePattern,
+        (_matched, doubleQuotedLabel, singleQuotedLabel) => {
+          const label = doubleQuotedLabel ?? singleQuotedLabel ?? "点击试试";
+          return `[[PRESS_BUTTON:${encodeURIComponent(label)}]]`;
+        }
+      )
+      .replace(
+        buttonFeedbackDemoLinePattern,
+        "[[BUTTON_FEEDBACK_DEMO]]"
+      );
+  }
+
+function PreviewParagraph({
+  children,
+  ...props
+}: ComponentPropsWithoutRef<"p">) {
+  const text = Children.toArray(children)
+    .map((child) => (typeof child === "string" ? child : ""))
+    .join("")
+    .trim();
+
+  if (previewButtonFeedbackDemoPattern.test(text)) {
+    return <ButtonFeedbackDemo />;
+  }
+
+  const match = text.match(previewButtonPattern);
+
+  if (match) {
+    let label = "点击试试";
+
+    try {
+      label = decodeURIComponent(match[1]);
+    } catch {
+      // 预览标记异常时使用默认文案。
+    }
+
+    return <PressButton label={label} />;
+  }
+
+  return <p {...props}>{children}</p>;
+}
 
 export default function ArticleManager({ token, toast }: { token: string; toast: (message: string) => void }) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const articleParam = searchParams.get("article");
   const [articles, setArticles] = useState<Article[]>([]);
+  const [articlesLoaded, setArticlesLoaded] = useState(false);
   const [filter, setFilter] = useState<"all" | Status>("all");
   const [draft, setDraft] = useState<Draft | null>(null);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -33,18 +105,70 @@ export default function ArticleManager({ token, toast }: { token: string; toast:
   }
 
   async function load() {
-    try { const data = await api("/api/admin/articles"); setArticles(data.list || []); }
-    catch (error) { toast((error as Error).message); }
+    try {
+      const data = await api("/api/admin/articles");
+      setArticles(data.list || []);
+    } catch (error) {
+      toast((error as Error).message);
+    } finally {
+      setArticlesLoaded(true);
+    }
   }
   useEffect(() => { load(); }, [token]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (articleParam === "new") {
+      try {
+        const stored = sessionStorage.getItem(NEW_DRAFT_STORAGE_KEY);
+        setDraft(stored ? JSON.parse(stored) as Draft : emptyDraft());
+      } catch {
+        setDraft(emptyDraft());
+      }
+      setEditingId(null);
+      return;
+    }
+
+    if (!articleParam) {
+      setEditingId(null);
+      setDraft(null);
+    }
+  }, [articleParam]);
+
+  useEffect(() => {
+    if (!articleParam || articleParam === "new" || !articlesLoaded) return;
+    const articleId = Number(articleParam);
+    const article = Number.isInteger(articleId)
+      ? articles.find((item) => item.id === articleId)
+      : undefined;
+
+    if (!article) {
+      router.replace("/admin", { scroll: false });
+      return;
+    }
+
+    setEditingId(article.id);
+    setDraft({ slug: article.slug, title: article.title, tag: article.tag, date: article.date, read: article.read, cover: article.cover, excerpt: article.excerpt, content: article.content });
+  }, [articleParam, articles, articlesLoaded, router]);
+
+  useEffect(() => {
+    if (articleParam !== "new" || !draft || editingId !== null) return;
+    sessionStorage.setItem(NEW_DRAFT_STORAGE_KEY, JSON.stringify(draft));
+  }, [articleParam, draft, editingId]);
 
   const visible = useMemo(() => filter === "all" ? articles : articles.filter((article) => article.status === filter), [articles, filter]);
   function change<K extends keyof Draft>(key: K, value: Draft[K]) { setDraft((current) => current ? { ...current, [key]: value } : current); }
   function edit(article: Article) {
-    setEditingId(article.id);
-    setDraft({ slug: article.slug, title: article.title, tag: article.tag, date: article.date, read: article.read, cover: article.cover, excerpt: article.excerpt, content: article.content });
+    router.push(`/admin?article=${article.id}`, { scroll: false });
   }
-  function closeEditor() { if (busy) return; setEditingId(null); setDraft(null); }
+  function createArticle() {
+    sessionStorage.removeItem(NEW_DRAFT_STORAGE_KEY);
+    router.push("/admin?article=new", { scroll: false });
+  }
+  function closeEditor() {
+    if (busy) return;
+    if (articleParam === "new") sessionStorage.removeItem(NEW_DRAFT_STORAGE_KEY);
+    router.push("/admin", { scroll: false });
+  }
 
   async function upload(file: File): Promise<string | null> {
     if (uploading) return null;
@@ -82,12 +206,20 @@ export default function ArticleManager({ token, toast }: { token: string; toast:
 
   async function save() {
     if (!draft || busy || uploading) return;
+    const normalizedDraft = {
+      ...draft,
+      content: normalizeArticleMarkdown(draft.content),
+    };
+    setDraft(normalizedDraft);
     setBusy(true);
     try {
-      const data = await api(editingId ? `/api/admin/articles/${editingId}` : "/api/admin/articles", { method: editingId ? "PUT" : "POST", body: JSON.stringify(draft) });
+      const data = await api(editingId ? `/api/admin/articles/${editingId}` : "/api/admin/articles", { method: editingId ? "PUT" : "POST", body: JSON.stringify(normalizedDraft) });
       toast(editingId ? "文章已保存" : "草稿已创建");
       await load();
-      if (!editingId) edit(data.article as Article);
+      if (!editingId) {
+        sessionStorage.removeItem(NEW_DRAFT_STORAGE_KEY);
+        router.replace(`/admin?article=${(data.article as Article).id}`, { scroll: false });
+      }
     } catch (error) { toast((error as Error).message); }
     finally { setBusy(false); }
   }
@@ -100,7 +232,7 @@ export default function ArticleManager({ token, toast }: { token: string; toast:
       await api(`/api/admin/articles/${id}`, { method: "POST", body: JSON.stringify({ action: operation }) });
       toast({ publish: "文章已发布", offline: "文章已下架", restore: "文章已恢复为草稿", delete: "文章已移入回收站" }[operation]);
       await load();
-      if (operation === "delete" && editingId === id) { setEditingId(null); setDraft(null); }
+      if (operation === "delete" && editingId === id) router.replace("/admin", { scroll: false });
     } catch (error) { toast((error as Error).message); }
     finally { setBusy(false); }
   }
@@ -126,7 +258,10 @@ export default function ArticleManager({ token, toast }: { token: string; toast:
           {draft.cover && <img className="preview-cover" src={draft.cover} alt="封面预览" />}
           <p className="preview-excerpt">{draft.excerpt || "文章摘要会显示在这里。"}</p>
           <div className="article-body preview-body">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{draft.content || "正文预览会显示在这里。"}</ReactMarkdown>
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={{ p: PreviewParagraph }}
+          >{toPreviewMarkdown(draft.content || "正文预览会显示在这里。")}</ReactMarkdown>
           </div>
         </aside>
       </div>
@@ -135,7 +270,7 @@ export default function ArticleManager({ token, toast }: { token: string; toast:
 
   return (
     <section className="article-manager">
-      <div className="article-toolbar"><div className="tabs">{(["all", "draft", "published", "offline", "deleted"] as const).map((status) => <button key={status} type="button" className={`tab${filter === status ? " on" : ""}`} onClick={() => setFilter(status)}>{status === "all" ? "全部" : STATUS_TEXT[status]}<span className="n">{status === "all" ? articles.length : articles.filter((item) => item.status === status).length}</span></button>)}</div><button type="button" className="primary" onClick={() => { setEditingId(null); setDraft(emptyDraft()); }}>新建文章</button></div>
+      <div className="article-toolbar"><div className="tabs">{(["all", "draft", "published", "offline", "deleted"] as const).map((status) => <button key={status} type="button" className={`tab${filter === status ? " on" : ""}`} onClick={() => setFilter(status)}>{status === "all" ? "全部" : STATUS_TEXT[status]}<span className="n">{status === "all" ? articles.length : articles.filter((item) => item.status === status).length}</span></button>)}</div><button type="button" className="primary" onClick={createArticle}>新建文章</button></div>
       {visible.length === 0 ? <p className="empty">这里暂时没有文章</p> : <div className="article-list">{visible.map((article) => <article className="article-row" key={article.id}><div><span className={`article-status ${article.status}`}>{STATUS_TEXT[article.status]}</span><h2>{article.title}</h2><p>{article.tag || "未分类"} · {article.date} · 最后编辑 {new Date(article.updatedAt).toLocaleDateString("zh-CN")}</p></div><div className="note-act">{article.status === "deleted" ? <button type="button" className="primary" onClick={() => action(article.id, "restore")} disabled={busy}>恢复为草稿</button> : <><button type="button" onClick={() => edit(article)}>编辑</button>{article.status !== "published" && <button type="button" className="article-publish" onClick={() => action(article.id, "publish")} disabled={busy}>发布</button>}{article.status === "published" && <button type="button" onClick={() => action(article.id, "offline")} disabled={busy}>下架</button>}{article.status === "offline" && <button type="button" onClick={() => action(article.id, "restore")} disabled={busy}>转为草稿</button>}<button type="button" className="danger" onClick={() => action(article.id, "delete")} disabled={busy}>删除</button></>}</div></article>)}</div>}
     </section>
   );

@@ -8,6 +8,9 @@ import { getPublishedArticle, publicArticleNeighbors } from "@/lib/articles";
 import { AUTHOR_NAME, SITE_NAME, absoluteUrl } from "@/lib/site";
 import TrackedArticleLink from "@/components/TrackedArticleLink";
 
+import PressButton from "@/components/article/PressButton";
+import ButtonFeedbackDemo from "@/components/article/ButtonFeedbackDemo";
+
 interface PageProps { params: Promise<{ slug: string }>; }
 export const dynamic = "force-dynamic";
 
@@ -65,7 +68,13 @@ export default async function ArticlePage({ params }: PageProps) {
         <h1 className="article-title">{article.title}</h1>
         <p className="article-meta">{metaText}</p>
         {article.cover && <figure className="article-cover"><img src={article.cover} alt={article.title} /></figure>}
-        <div className="article-body"><MDXRemote source={article.content} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} /></div>
+        <div className="article-body">
+          <MDXRemote
+            source={article.content}
+            components={{ PressButton, ButtonFeedbackDemo }}
+            options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+          />
+        </div>
         <nav className="article-nav">
           {prev ? (
             <TrackedArticleLink
