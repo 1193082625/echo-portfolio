@@ -23,22 +23,12 @@
 .label {
     position: relative;
     z-index: 1;
-}
-
-.ripple {
-    position: absolute;
-    width: 18px;
-    aspect-ratio: 1;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    background: currentColor;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0);
+    color: #494237;
 }
 
 .root:active {
     box-shadow: none;
-    transform: translate(1px, 1px) scale(var(--press-scale));
+    transform: scale(var(--press-scale));
 }
 
 .root:focus-visible {
@@ -55,31 +45,9 @@
     transform: none;
 }
 
-.isAnimating {
-    animation: pop var(--press-duration) var(--press-easing);
-}
-
-.isAnimating .ripple {
-    animation: ripple var(--press-duration) ease-out;
-}
-
-@keyframes pop {
-    0% { transform: scale(1); }
-    28% { transform: scale(var(--press-scale)); }
-    62% { transform: scale(1.05); }
-    100% { transform: scale(1); }
-}
-
-@keyframes ripple {
-    0% { opacity: 0.16; transform: translate(-50%, -50%) scale(0); }
-    100% { opacity: 0; transform: translate(-50%, -50%) scale(12); }
-}
-
 /* 用户偏好减少动态效果的媒体查询 */
 @media (prefers-reduced-motion: reduce) {
-    .root,
-    .isAnimating,
-    .isAnimating .ripple {
+    .root {
         animation-duration: 1ms;
         transition-duration: 1ms;
     }

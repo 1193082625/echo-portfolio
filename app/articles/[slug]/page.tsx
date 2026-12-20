@@ -9,7 +9,7 @@ import { AUTHOR_NAME, SITE_NAME, absoluteUrl } from "@/lib/site";
 import TrackedArticleLink from "@/components/TrackedArticleLink";
 
 import PressButton from "@/components/article/PressButton";
-import ButtonFeedbackDemo from "@/components/article/ButtonFeedbackDemo";
+import { ARTICLE_DEMOS } from "@/components/article/article-demos";
 
 interface PageProps { params: Promise<{ slug: string }>; }
 export const dynamic = "force-dynamic";
@@ -71,7 +71,7 @@ export default async function ArticlePage({ params }: PageProps) {
         <div className="article-body">
           <MDXRemote
             source={article.content}
-            components={{ PressButton, ButtonFeedbackDemo }}
+            components={{ PressButton, ...ARTICLE_DEMOS }}
             options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
           />
         </div>

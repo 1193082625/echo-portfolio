@@ -1,11 +1,44 @@
 "use client";
 
 /* 留言后台 — 逻辑逐条对应原 admin.html 内联脚本：
-   口令登录（sessionStorage）/ 三状态 tab / 上墙·回信·取下·忽略·删除 / toast */
+   口令登录（本地保存 7 天）/ 三状态 tab / 上墙·回信·取下·忽略·删除 / toast */
 import { useEffect, useRef, useState } from "react";
 import ArticleManager from "@/components/ArticleManager";
 
-const KEY = "echo-admin-token";
+const LEGACY_SESSION_KEY = "echo-admin-token";
+const AUTH_STORAGE_KEY = "echo-admin-auth";
+const AUTH_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+interface StoredAuth {
+  token: string;
+  expiresAt: number;
+}
+
+function readStoredAuth(): { token: string; expired: boolean; legacy: boolean } {
+  const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw) as Partial<StoredAuth>;
+      if (typeof parsed.token === "string" && typeof parsed.expiresAt === "number") {
+        if (parsed.expiresAt > Date.now()) return { token: parsed.token, expired: false, legacy: false };
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+        return { token: "", expired: true, legacy: false };
+      }
+    } catch {
+      // 损坏的本地记录按未登录处理。
+    }
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+  }
+
+  const legacyToken = sessionStorage.getItem(LEGACY_SESSION_KEY) || "";
+  return { token: legacyToken, expired: false, legacy: Boolean(legacyToken) };
+}
+
+function persistAuth(token: string) {
+  const value: StoredAuth = { token, expiresAt: Date.now() + AUTH_TTL_MS };
+  localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(value));
+  sessionStorage.removeItem(LEGACY_SESSION_KEY);
+}
 
 type Status = "pending" | "published" | "rejected";
 interface AdminMessage {
@@ -67,7 +100,7 @@ export default function AdminClient() {
     });
     const j = await res.json().catch(() => ({}));
     if (res.status === 401) {
-      logout();
+      logout("登录状态已过期，请重新输入管理口令");
       throw new Error("口令不对或已过期");
     }
     if (!res.ok || j.ok === false) throw new Error(j.error || "请求失败");
@@ -84,10 +117,12 @@ export default function AdminClient() {
     }
   }
 
-  function logout() {
-    sessionStorage.removeItem(KEY);
+  function logout(message = "") {
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+    sessionStorage.removeItem(LEGACY_SESSION_KEY);
     setToken("");
     setLoggedIn(false);
+    setGateErr(message);
   }
 
   async function tryLogin() {
@@ -95,12 +130,12 @@ export default function AdminClient() {
     if (!v || loginBusy) return;
     setLoginBusy(true);
     try {
-      await api("/api/admin/messages", {}, v);
-      sessionStorage.setItem(KEY, v);
+      const verified = await api("/api/admin/messages", {}, v);
+      persistAuth(v);
       setToken(v);
       setLoggedIn(true);
       setGateErr("");
-      load(v);
+      setAll(verified.list || []);
     } catch {
       setGateErr("口令不对，再试试");
     } finally {
@@ -109,31 +144,23 @@ export default function AdminClient() {
   }
 
   useEffect(() => {
-    let cancelled = false;
-
-    async function restoreSession() {
-      const saved = sessionStorage.getItem(KEY) || "";
-
-      if (saved) {
-        try {
-          await api("/api/admin/messages", {}, saved);
-          if (!cancelled) {
-            setToken(saved);
-            setLoggedIn(true);
-            load(saved);
-          }
-        } catch {
-          // 口令无效时，在验证结束后正常展示登录页。
-        }
+    try {
+      const saved = readStoredAuth();
+      if (saved.token) {
+        // 当前页面的首个业务请求负责服务端鉴权。
+        if (saved.legacy) persistAuth(saved.token);
+        setToken(saved.token);
+        setLoggedIn(true);
+      } else if (saved.expired) {
+        setGateErr("登录已超过 7 天，请重新输入管理口令");
       }
-
-      if (!cancelled) setAuthChecked(true);
+    } catch {
+      setGateErr("无法读取登录记录，请重新登录");
+    } finally {
+      setAuthChecked(true);
     }
 
-    void restoreSession();
-
     return () => {
-      cancelled = true;
       if (toastTimer.current) clearTimeout(toastTimer.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -213,12 +240,13 @@ export default function AdminClient() {
         </div>
       ) : null}
 
-      <div className={`app${loggedIn ? " on" : ""}`} id="app">
+      {authChecked && loggedIn ? (
+      <div className="app on" id="app">
         <div className="topbar">
           <h1>网站后台 <em>✳</em></h1>
           <div className="top-act">
             <button type="button" onClick={() => { if (area === "messages") load(); toast("已刷新"); }}>刷新</button>
-            <button type="button" onClick={logout}>退出</button>
+            <button type="button" onClick={() => logout()}>退出</button>
           </div>
         </div>
         <div className="admin-areas" role="tablist">
@@ -226,7 +254,7 @@ export default function AdminClient() {
           <button type="button" className={area === "messages" ? "on" : ""} onClick={() => { setArea("messages"); load(); }}>留言管理</button>
         </div>
 
-        {area === "articles" ? <ArticleManager token={token} toast={toast} /> : <>
+        {area === "articles" ? <ArticleManager token={token} toast={toast} onUnauthorized={() => logout("登录状态已过期，请重新输入管理口令")} /> : <>
         <p className="sub">待审的留言上墙后才会出现在站点留言墙上；回信会跟在留言旁边展示。</p>
 
         <div className="tabs" id="tabs">
@@ -292,6 +320,7 @@ export default function AdminClient() {
           )}
         </div></>}
       </div>
+      ) : null}
 
       <div className={`toast${toastMsg ? " on" : ""}`} id="toast">{toastMsg}</div>
     </>

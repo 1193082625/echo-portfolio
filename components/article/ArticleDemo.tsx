@@ -31,8 +31,8 @@ export default function ArticleDemo({
             <div className={styles.stage}>{children}</div>
 
             {controls ? <div className={styles.controls}>{controls}</div> : null}
-            {code ? <div className={styles.code}>{code}</div> : null}
             {footer ? <footer className={styles.footer}>{footer}</footer> : null}
+            {code ? <div className={styles.code}>{code}</div> : null}
         </section>
     )
 }

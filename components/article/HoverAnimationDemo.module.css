@@ -1,0 +1,77 @@
+.comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.panel {
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    gap: 18px;
+    min-height: 150px;
+    padding: 22px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.label {
+    margin: 0;
+    color: var(--ink-faint);
+    font: 11px/1 var(--mono);
+}
+
+.card {
+    display: grid;
+    place-items: center;
+    width: min(100%, 240px);
+    min-height: 72px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg-soft);
+    color: var(--ink);
+}
+
+.animated {
+    transition: transform var(--hover-duration) var(--hover-easing), box-shadow  var(--hover-duration) var(--hover-easing);
+}
+
+.animated:hover,
+.animated:focus-visible {
+    transform: translateY(var(--hover-lift));
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.animated:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.code {
+    margin: 0;
+    overflow-x: auto;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--paper-cream);
+    font: 12px/1.7 var(--mono);
+    white-space: pre-wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animated {
+        transition: none;
+    }
+
+    .animated:hover,
+    .animated:focus-visible {
+        transform: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .comparison {
+        grid-template-columns: 1fr;
+    }
+}

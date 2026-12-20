@@ -1,6 +1,6 @@
 const CODE_FENCE_PATTERN = /^\s*(`{3,}|~{3,})/;
 const ARTICLE_COMPONENT_PATTERN =
-  /^\s*<(?:PressButton(?:\s+label=(?:"[^"]*"|'[^']*'))?|ButtonFeedbackDemo)\s*\/>\s*$/;
+  /^\s*<(?:PressButton(?:\s+label=(?:"[^"]*"|'[^']*'))?|[A-Z][A-Za-z0-9]*)\s*\/>\s*$/;
 
 /**
  * 在保存前整理文章结构，但绝不改写 fenced code block 内的内容，

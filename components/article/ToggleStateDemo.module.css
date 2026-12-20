@@ -1,0 +1,85 @@
+.comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.panel {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 18px;
+    min-height: 150px;
+    padding: 22px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.label {
+    margin: 0;
+    color: var(--ink-faint);
+    font: 11px/1 var(--mono);
+}
+
+.hint {
+    color: var(--ink-dim);
+    font-size: 13px;
+}
+
+.switch {
+    appearance: none;
+    position: relative;
+    width: 72px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--line);
+    cursor: pointer;
+}
+
+.switch::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--paper-cream);
+}
+
+.switch:checked {
+    background: var(--accent);
+}
+
+.switch:checked::before {
+    transform: translateX(32px);
+}
+
+.switch:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.switchAnimated {
+    transition: background-color var(--toggle-duration) var(--toggle-easing);
+}
+
+.switchAnimated::before {
+    transition: transform var(--toggle-duration) var(--toggle-easing);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .switchAnimated,
+    .switchAnimated::before {
+        transition: none;
+    }
+}
+
+@media (max-width: 560px) {
+    .comparison {
+        grid-template-columns: 1fr;
+    }
+}

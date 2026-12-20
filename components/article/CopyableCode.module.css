@@ -1,0 +1,65 @@
+.root {
+    margin-top: 18px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+.header p {
+    margin-bottom: 0;
+}
+
+.label {
+    margin: 0;
+    color: var(--ink-dim);
+    font: 11px/1 var(--mono);
+    letter-spacing: 0.12em;
+}
+
+.group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.copy {
+    border: 0;
+    background: transparent;
+    color: var(--ink-dim);
+    cursor: pointer;
+    font: 11px/1 var(--mono);
+    padding: 4px 0;
+}
+
+.copy:hover,
+.copy:focus-visible {
+    color: var(--accent);
+}
+
+.copy:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
+.code {
+    margin: 0;
+    overflow-x: auto;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(0, 0,0, 0.2);
+    color: var(--paper-cream);
+    font: 12px/1.7 var(--mono);
+    white-space: pre-wrap;
+}
+
+.status {
+    min-height: 18px;
+    margin: 8px 0 0;
+    color: var(--accent);
+    font-size: 12px;
+}

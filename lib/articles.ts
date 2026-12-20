@@ -33,6 +33,17 @@ export interface Article {
   deletedAt: string | null;
 }
 
+/** 后台列表专用字段；正文只通过单篇文章接口读取。 */
+export type ArticleListItem = Pick<
+  Article,
+  "id" | "slug" | "title" | "tag" | "date" | "read" | "excerpt" | "status" | "updatedAt"
+>;
+
+export function toArticleListItem(article: Article): ArticleListItem {
+  const { id, slug, title, tag, date, read, excerpt, status, updatedAt } = article;
+  return { id, slug, title, tag, date, read, excerpt, status, updatedAt };
+}
+
 interface ArticleDb { nextId: number; articles: Article[]; }
 const EMPTY_DB: ArticleDb = { nextId: 1, articles: [] };
 let db: ArticleDb | null = null;
@@ -139,10 +150,14 @@ export function createArticle(input: ArticleInput): { ok: boolean; article?: Art
 }
 
 export function updateArticle(id: number, input: ArticleInput): { ok: boolean; article?: Article; error?: string } {
-  const article = getAdminArticle(id);
-  if (!article) return { ok: false, error: "没有这篇文章" };
   const checked = validateInput(input, id);
   if (!checked.value) return { ok: false, error: checked.error };
+
+  // validateInput reloads the JSON database while checking for a duplicate slug.
+  // Resolve the article after validation so updates mutate the current db object
+  // that saveDb serializes, instead of a detached object from the previous load.
+  const article = getAdminArticle(id);
+  if (!article) return { ok: false, error: "没有这篇文章" };
 
   const shouldNotifyIndexNow = article.status === "published";
 
