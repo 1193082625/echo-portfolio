@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { trackEvent } from "@/lib/analytics";
 import ArticleDemo from "./ArticleDemo";
 import CopyableCode from "./CopyableCode";
 import DemoControls, {DemoResetButton, DemoRangeControl} from "./DemoControls";
@@ -17,6 +18,8 @@ export default function HoverAnimationDemo() {
     const [durationMs, setDurationMs] = useState(180);
     const [easing, setEasing] = useState("ease-out");
 
+    const hoverInteractionTracked = useRef(false);
+
     const HoverCardStyle: HoverCardStyle = {
         "--hover-lift": `-${liftDistance}px`,
         "--hover-duration": `${durationMs}ms`,
@@ -32,6 +35,35 @@ export default function HoverAnimationDemo() {
     box-shadow: 0 12px 28px rgba(0,0,0,0.18);
 }`;
 
+    useEffect(() => {
+        trackEvent("demoExposed", "hover_animation");
+    }, [])
+
+    const handleHoverInteract = () => {
+        if (hoverInteractionTracked.current) return
+
+        hoverInteractionTracked.current = true;
+        trackEvent("demoInteract", "hover_animation");
+    }
+
+    const handleLiftDistanceChange = (value: number) => {
+        setLiftDistance(value);
+        trackEvent("parameterChange", "hover_animation_lift_distance");
+    }
+
+    const handleDurationChange = (value: number) => {
+        setDurationMs(value);
+        trackEvent("parameterChange", "hover_animation_duration");
+    }
+
+    const handleEasingChange = (value: string) => {
+        setEasing(value);
+        trackEvent("parameterChange", "hover_animation_easing");
+    }
+
+    const handleCodeCopied = () => {
+        trackEvent("codeCopy", "hover_animation");
+    }
 
     return (
         <ArticleDemo
@@ -47,17 +79,17 @@ export default function HoverAnimationDemo() {
                 max="12"
                 step="1"
                 rangeValue={liftDistance}
-                onRangeChange={(value) => setLiftDistance(value)} />
+                onRangeChange={handleLiftDistanceChange} />
 
                 <DemoControls
                 durationMs={durationMs}
                 easing={easing}
-                onDurationChange={setDurationMs}
-                onEasingChange={setEasing}/>
+                onDurationChange={handleDurationChange}
+                onEasingChange={handleEasingChange}/>
             </>
         }
         code={
-            <CopyableCode code={cssCode} />
+            <CopyableCode code={cssCode} onCopied={handleCodeCopied} />
         }
         footer={
             <DemoResetButton
@@ -75,7 +107,18 @@ export default function HoverAnimationDemo() {
                 </div>
                 <div className={styles.panel}>
                     <p className={styles.label}>有动画</p>
-                    <div className={`${styles.card} ${styles.animated}`} style={HoverCardStyle} tabIndex={0} aria-label="有动画卡片，可悬停或键盘聚焦查看效果">
+                    <div
+                        className={`${styles.card} ${styles.animated}`}
+                        style={HoverCardStyle}
+                        tabIndex={0}
+                        aria-label="有动画卡片，可悬停或键盘聚焦查看效果"
+                        onMouseEnter={handleHoverInteract}
+                        onFocus={handleHoverInteract}
+                        onMouseLeave={() => hoverInteractionTracked.current = false}
+                        onBlur={() => {
+                            hoverInteractionTracked.current = false;
+                        }}
+                    >
                         移到这里看看
                     </div>
                 </div>

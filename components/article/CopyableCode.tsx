@@ -4,10 +4,11 @@ import { useEffect, useId, useState } from "react";
 import styles from "./CopyableCode.module.css";
 
 interface CopyableCodeProps {
-    code: string
+    code: string;
+    onCopied?: () => void;
 }
 
-export default function CopyableCode({code}: CopyableCodeProps) {
+export default function CopyableCode({code, onCopied}: CopyableCodeProps) {
     const [copying, setCopying] = useState(false);
     const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
 
@@ -45,6 +46,7 @@ export default function CopyableCode({code}: CopyableCodeProps) {
             }
 
             setCopyStatus("copied")
+            onCopied?.();
         } catch {
             setCopyStatus("error")
         } finally {

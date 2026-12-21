@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ArticleDemo from "./ArticleDemo";
 import PressButton from "./PressButton";
 import CopyableCode from "./CopyableCode";
 import DemoControls, {DemoResetButton, DemoRangeControl} from "./DemoControls";
 import styles from './ButtonFeedbackDemo.module.css';
+import { trackEvent } from "@/lib/analytics";
 
 export default function ButtonFeedbackDemo() {
     const defaults = {
@@ -28,6 +29,33 @@ export default function ButtonFeedbackDemo() {
         "}",
     ].join("\n");
 
+    useEffect(() => {
+        trackEvent("demoExposed", "button_feedback");
+    }, []);
+
+    const handleAnimatedInteract = () => {
+        trackEvent("demoInteract", "button_feedback");
+    }
+
+    const handlePressScaleChange = (value: number) => {
+        setPressScale(value);
+        trackEvent("parameterChange", "button_feedback_press_scale");
+    };
+
+    const handleDurationChange = (value: number) => {
+        setDurationMs(value);
+        trackEvent("parameterChange", "button_feedback_duration");
+    }
+
+    const handleEasingChange = (value: string) => {
+        setEasing(value);
+        trackEvent("parameterChange", "button_feedback_easing");
+    }
+
+    const handleCodeCopied = () => {
+        trackEvent("codeCopy", "button_feedback");
+    }
+
     return (
         <ArticleDemo
             number={1}
@@ -41,18 +69,18 @@ export default function ButtonFeedbackDemo() {
                       max="1"
                       step="0.01"
                       rangeValue={Number(pressScale.toFixed(2))}
-                      onRangeChange={(val) => setPressScale(val)}
+                      onRangeChange={handlePressScaleChange}
                     />
               
                   <DemoControls
                   durationMs={durationMs}
                   easing={easing}
-                  onDurationChange={setDurationMs}
-                  onEasingChange={setEasing} />
+                  onDurationChange={handleDurationChange}
+                  onEasingChange={handleEasingChange} />
                 </>
             }
             code={
-                <CopyableCode code={cssCode} />
+                <CopyableCode code={cssCode} onCopied={handleCodeCopied} />
             }
             footer={
               <DemoResetButton
@@ -72,7 +100,7 @@ export default function ButtonFeedbackDemo() {
 
                 <section className={styles.panel}>
                     <p className={styles.label}>有动画</p>
-                    <PressButton label="确认" pressScale={pressScale} durationMs={durationMs} easing={easing} />
+                    <PressButton label="确认" pressScale={pressScale} durationMs={durationMs} easing={easing} onInteract={handleAnimatedInteract} />
                 </section>
             </div>
         </ArticleDemo>

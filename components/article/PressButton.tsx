@@ -9,6 +9,7 @@ interface PressButtonProps {
     pressScale?: number;
     durationMs?: number;
     easing?: string;
+    onInteract?: () => void;
 }
 
 export default function PressButton({
@@ -17,6 +18,7 @@ export default function PressButton({
     pressScale = 0.93,
     durationMs = 560,
     easing = "cubic-bezier(.2, .9, .25, 1)",
+    onInteract,
 }: PressButtonProps) {
     const animationStyle = {
         "--press-scale": String(pressScale),
@@ -32,6 +34,7 @@ export default function PressButton({
                 !animated ? styles.static : "",
             ].filter(Boolean).join(" ")}
             style={animationStyle}
+            onClick={onInteract}
         >
             <span className={styles.label}>{label}</span>
         </button>

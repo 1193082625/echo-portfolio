@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useRef, type CSSProperties } from "react";
+import { useEffect, useState, useRef, type CSSProperties } from "react";
 import ArticleDemo from "./ArticleDemo";
 import CopyableCode from "./CopyableCode";
 import {DemoRangeControl, DemoResetButton} from "./DemoControls";
 import HeartIcon from "../icons/HeartIcon";
 import styles from "./LikeAnimationDemo.module.css";
+import { trackEvent } from "@/lib/analytics";
 
 type Particle = {
     id: number;
@@ -37,6 +38,24 @@ export default function LikeAnimationDemo() {
 
     const [heartScale, setHeartScale] = useState(defaults.heartScale);
     const [burstDurationMs, setBurstDurationMs] = useState(defaults.durationMs)
+
+    useEffect(() => {
+        trackEvent("demoExposed", "like_animation");
+    }, []);
+
+    const handleCodeCopied = () => {
+        trackEvent("codeCopy", "like_animation");
+    };
+
+    const handleHeartScaleChange = (value: number) => {
+        setHeartScale(value);
+        trackEvent("parameterChange", "like_animation_heart_scale");
+    };
+
+    const handleBurstDurationChange = (value: number) => {
+        setBurstDurationMs(value);
+        trackEvent("parameterChange", "like_animation_burst_duration");
+    };
 
     const likeStyle: LikeStyle = {
         "--like-scale": String(heartScale),
@@ -106,6 +125,7 @@ const cssCode = `.button {
 
         setAnimatedCount((count) => count + (nextLiked ? 1 : -1));
         setAnimatedLiked(nextLiked);
+        trackEvent("demoInteract", "like_animation");
 
         if (!nextLiked || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
             setParticles([]);
@@ -133,7 +153,7 @@ const cssCode = `.button {
         number={5}
         title="点赞动画"
         description="点赞状态相同，右侧的心形会平滑变色和缩放。"
-        code={<CopyableCode code={cssCode} />}
+        code={<CopyableCode code={cssCode} onCopied={handleCodeCopied} />}
         controls={
             <>
                 <DemoRangeControl
@@ -142,7 +162,7 @@ const cssCode = `.button {
                     max="1.6"
                     step="0.05"
                     rangeValue={heartScale}
-                    onRangeChange={setHeartScale}
+                    onRangeChange={handleHeartScaleChange}
                 />
                 <DemoRangeControl
                     title="粒子扩散时长"
@@ -151,7 +171,7 @@ const cssCode = `.button {
                     max="1200"
                     step="50"
                     rangeValue={burstDurationMs}
-                    onRangeChange={setBurstDurationMs}
+                    onRangeChange={handleBurstDurationChange}
                 />
             </>
         }

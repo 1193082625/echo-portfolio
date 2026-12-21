@@ -1,10 +1,11 @@
 "use client";
 
-import { CSSProperties, useState } from "react";
+import { CSSProperties, useEffect, useState } from "react";
 import ArticleDemo from "./ArticleDemo";
 import CopyableCode from "./CopyableCode";
 import DemoControls, {DemoResetButton} from "./DemoControls";
 import styles from "./AccordionAnimationDemo.module.css";
+import { trackEvent } from "@/lib/analytics";
 
 type AccordionAnimationStyle = CSSProperties & {
     "--accordion-duration": string;
@@ -21,6 +22,29 @@ export default function AccordionAnimationDemo() {
     const [animatedOpen, setAnimatedOpen] = useState(false);
     const [durationMs, setDurationMs] = useState(defaults.durationMs);
     const [easing, setEasing] = useState(defaults.easing);
+
+    useEffect(() => {
+        trackEvent("demoExposed", "accordion_animation");
+    }, []);
+
+    const handleAccordionInteract = () => {
+        setAnimatedOpen((open) => !open);
+        trackEvent("demoInteract", "accordion_animation");
+    };
+
+    const handleDurationChange = (value: number) => {
+        setDurationMs(value);
+        trackEvent("parameterChange", "accordion_animation_duration");
+    };
+
+    const handleEasingChange = (value: string) => {
+        setEasing(value);
+        trackEvent("parameterChange", "accordion_animation_easing");
+    };
+
+    const handleCodeCopied = () => {
+        trackEvent("codeCopy", "accordion_animation");
+    };
 
     const AccordionAnimationStyle: AccordionAnimationStyle = {
         "--accordion-duration": `${durationMs}ms`,
@@ -55,14 +79,14 @@ const cssCode = `.content {
             number={4}
             title="面板折叠展开"
             description="点击两个标题展开内容，观察右侧面板如何连续展开和收起。"
-            code={<CopyableCode code={cssCode} />}
+            code={<CopyableCode code={cssCode} onCopied={handleCodeCopied} />}
             controls={
                 <>
                     <DemoControls
                     durationMs={durationMs}
                     easing={easing}
-                    onDurationChange={setDurationMs}
-                    onEasingChange={setEasing}/>
+                    onDurationChange={handleDurationChange}
+                    onEasingChange={handleEasingChange}/>
                 </>
             }
             footer={<DemoResetButton
@@ -105,7 +129,7 @@ const cssCode = `.content {
                             className={styles.trigger}
                             aria-expanded={animatedOpen}
                             aria-controls="accordion-animated-content"
-                            onClick={() => setAnimatedOpen((open) => !open)}>
+                            onClick={handleAccordionInteract}>
                             <span>为什么展开动画有帮助？</span>
                             <span aria-hidden="true">{animatedOpen ? "-" : "+"}</span>
                         </button>

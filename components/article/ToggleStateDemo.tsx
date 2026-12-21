@@ -1,10 +1,11 @@
 "use client";
 
-import { CSSProperties, useState } from "react";
+import { CSSProperties, useEffect, useState } from "react";
 import ArticleDemo from "./ArticleDemo";
 import CopyableCode from "./CopyableCode";
 import DemoControls, { DemoResetButton } from "./DemoControls";
 import styles from "./ToggleStateDemo.module.css";
+import { trackEvent } from "@/lib/analytics";
 
 type ToggleStyle = CSSProperties & {
     "--toggle-duration": string;
@@ -19,6 +20,28 @@ export default function ToggleStateDemo() {
 
     const [durationMs, setDurationMs] = useState(defaults.durationMs);
     const [easing, setEasing] = useState(defaults.easing)
+
+    useEffect(() => {
+        trackEvent("demoExposed", "toggle_state");
+    }, [])
+
+    const handleToggleInteract = () => {
+        trackEvent("demoInteract", "toggle_state");
+    }
+
+    const handleDurationChange = (value: number) => {
+        setDurationMs(value);
+        trackEvent("parameterChange", "toggle_state_duration");
+    };
+
+    const handleEasingChange = (value: string) => {
+        setEasing(value);
+        trackEvent("parameterChange", "toggle_state_easing");
+    };
+
+    const handleCodeCopied = () => {
+        trackEvent("codeCopy", "toggle_state");
+    };
 
     const ToggleStyle: ToggleStyle = {
         "--toggle-duration": `${durationMs}ms`,
@@ -78,10 +101,10 @@ export default function ToggleStateDemo() {
             <DemoControls
             durationMs={durationMs}
             easing={easing}
-            onDurationChange={setDurationMs}
-            onEasingChange={setEasing}/>
+            onDurationChange={handleDurationChange}
+            onEasingChange={handleEasingChange}/>
         }
-        code={<CopyableCode code={cssCode} />}
+        code={<CopyableCode code={cssCode} onCopied={handleCodeCopied} />}
         footer={
             <DemoResetButton
             onReset={() => {
@@ -99,7 +122,7 @@ export default function ToggleStateDemo() {
                 </label>
                 <label className={styles.panel}>
                     <span className={styles.label}>有动画</span>
-                    <input type="checkbox" className={`${styles.switch} ${styles.switchAnimated}`} style={ToggleStyle} role="switch" aria-label="有动画开关" />
+                    <input type="checkbox" className={`${styles.switch} ${styles.switchAnimated}`} style={ToggleStyle} role="switch" aria-label="有动画开关" onChange={handleToggleInteract} />
                     <span className={styles.hint}>点击切换状态</span>
                 </label>
             </div>
