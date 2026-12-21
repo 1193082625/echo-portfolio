@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Script from "next/script";
+import BaiduAnalytics from "@/components/BaiduAnalytics";
 import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -53,16 +53,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="zh-CN">
       <body>
         {children}
-        {hasBaiduTongji ? (
-          <Script id="baidu-tongji" strategy="afterInteractive">
-            {`var _hmt = window._hmt || [];
-(function() {
-  var hm = document.createElement("script");
-  hm.src = "https://hm.baidu.com/hm.js?${baiduTongjiId}";
-  var s = document.getElementsByTagName("script")[0];
-  s.parentNode.insertBefore(hm, s);
-})();`}
-          </Script>
+        {hasBaiduTongji && baiduTongjiId ? (
+            <BaiduAnalytics id={baiduTongjiId} />
         ) : null}
       </body>
     </html>
