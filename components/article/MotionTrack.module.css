@@ -1,0 +1,116 @@
+.track {
+    --size: 28px;
+    --color: var(--accent);
+    --track-padding: 8px;
+
+    position: relative;
+    padding: var(--track-padding);
+    border-radius: 8px;
+    background: var(--line);
+    /* 由于 .mover 本身接近整条轨道的宽度，当它移动到终点时，透明的部分也会跟着移动，这可能导致页面产生横向滚动 */
+    overflow: clip;
+}
+
+.mover {
+    position: relative;
+
+    width: calc(100% - var(--size));
+
+    transform: translateX(calc(var(--progress) * 100%));
+
+    transition-property: transform;
+    transition-duration: var(--duration);
+    transition-timing-function: var(--easing);
+}
+
+.element {
+    width: var(--size);
+    height: var(--size);
+    border-radius: 6px;
+    background: var(--color);
+}
+
+.ticks {
+    position: absolute;
+    inset-block: 4px;
+    /* 
+    inset 是 top \ right \ bottom \ left 四个定位属性的简写： 
+    inset: 10px 20px 30px 40px; 它的参数规则和 margin 和 padding 完全一致 
+    默认静态定位下不会生效
+    */
+    /* 
+        逻辑属性根据文字书写方向确定对应的物理方向。
+
+        其中：
+        - inline：一行文字延伸的方向。  inset-inline 用来设置行内方向两端的定位偏移量。
+        - block：多行文字依次排列的方向。 inset-block 用来设置块方向两端的定位偏移量。
+    */
+    /* 在当前横向书写模式下，相当于同时设置 left 和 right */
+    inset-inline: calc(var(--track-padding) + var(--size) / 2);
+
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.ticks span {
+    position: relative;
+    width: 0;
+}
+
+.ticks span::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: -1px;
+    border-left: 2px dashed var(--line);
+}
+
+.ticks .startMarker,
+.ticks .endMarker {
+    position: absolute;
+    inset-block: 0;
+}
+
+.ticks .startMarker {
+    left: var(--start-position);
+}
+
+.ticks .endMarker {
+    left: var(--end-position);
+}
+
+.ticks .startMarker::before,
+.ticks .endMarker::before {
+    border-left-color: var(--ink-faint);
+}
+
+.track[data-shape="circle"] {
+    --size: 40px;
+}
+
+.track[data-shape="circle"] .element {
+    border-radius: 50%;
+}
+
+.track[data-tone="muted"] {
+    --color: var(--ink-faint);
+}
+
+.track[data-tone="blue"] {
+    --color: var(--demo-blue);
+}
+
+.track[data-tone="orange"] {
+    --color: var(--demo-orange);
+}
+
+.track[data-tone="purple"] {
+    --color: #a78bfa;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mover {
+        transition: none;
+    }
+}

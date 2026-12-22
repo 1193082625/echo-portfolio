@@ -130,11 +130,11 @@ function validateInput(input: ArticleInput, excludingId?: number): { value?: Art
   const read = clean(input.read, 20);
   const cover = clean(input.cover, 500);
   const excerpt = clean(input.excerpt, 300);
-  const content = String(input.content ?? "").trim().slice(0, 50000);
+  const content = String(input.content ?? "").slice(0, 50000);
   if (!validSlug(slug)) return { error: "Slug 只能使用小写字母、数字和连字符" };
   if (!title) return { error: "请填写文章标题" };
   if (!validDate(date)) return { error: "发布日期格式应为 YYYY-MM-DD" };
-  if (!content) return { error: "请填写文章正文" };
+  if (!content.trim()) return { error: "请填写文章正文" };
   const duplicate = loadDb().articles.find((article) => article.slug === slug && article.id !== excludingId && article.status !== "deleted");
   if (duplicate) return { error: "这个 slug 已被其他文章使用" };
   return { value: { slug, title, tag, date, read, cover, excerpt, content } };

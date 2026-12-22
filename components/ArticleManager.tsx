@@ -8,13 +8,14 @@ import {
   useState,
   type ComponentPropsWithoutRef,
 } from "react";
-import { normalizeArticleMarkdown } from "@/lib/article-markdown";
+import { getMarkdownCodeLines, normalizeArticleMarkdown } from "@/lib/article-markdown";
 import { useRouter, useSearchParams } from "next/navigation";
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, {type Components} from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 import PressButton from "@/components/article/PressButton";
 import { ARTICLE_DEMOS, type ArticleDemoName } from "@/components/article/article-demos";
+import ArticleCodeBlock from "./article/ArticleCodeBlock";
 
 type Status = "draft" | "published" | "offline" | "deleted";
 interface ArticleListItem {
@@ -61,20 +62,43 @@ const articleDemoLinePattern = new RegExp(
 
 const previewArticleDemoPattern = /^\[\[ARTICLE_DEMO:([A-Z][A-Za-z0-9]*)\]\]$/;
 
-  function toPreviewMarkdown(content: string) {
-    return content
-      .replace(
-        pressButtonLinePattern,
-        (_matched, doubleQuotedLabel, singleQuotedLabel) => {
-          const label = doubleQuotedLabel ?? singleQuotedLabel ?? "点击试试";
-          return `[[PRESS_BUTTON:${encodeURIComponent(label)}]]`;
-        }
-      )
-      .replace(
-        articleDemoLinePattern,
-        (_matched, name: ArticleDemoName) => `[[ARTICLE_DEMO:${name}]]`
-      );
-  }
+function toPreviewMarkdown(content: string) {
+  const normalized = content.replace(/\r\n?/g, "\n");
+
+  const codeLines = getMarkdownCodeLines(normalized);
+
+  return normalized
+      .split("\n")
+      .map((line, index) => {
+          // 代码区域不处理文章组件标签
+          if (codeLines.has(index)) {
+              return line;
+          }
+
+          return line
+              .replace(
+                  pressButtonLinePattern,
+                  (
+                      _matched,
+                      doubleQuotedLabel,
+                      singleQuotedLabel
+                  ) => {
+                      const label =
+                          doubleQuotedLabel ??
+                          singleQuotedLabel ??
+                          "点击试试";
+
+                      return `[[PRESS_BUTTON:${encodeURIComponent(label)}]]`;
+                  }
+              )
+              .replace(
+                  articleDemoLinePattern,
+                  (_matched, name: ArticleDemoName) =>
+                      `[[ARTICLE_DEMO:${name}]]`
+              );
+      })
+      .join("\n");
+}
 
 function PreviewParagraph({
   children,
@@ -106,6 +130,26 @@ function PreviewParagraph({
   }
 
   return <p {...props}>{children}</p>;
+}
+
+const PREVIEW_COMPONENTS: Components = {
+  p: PreviewParagraph,
+  pre: ArticleCodeBlock,
+}
+
+function ArticlePreviewContent({
+  content,
+}: {
+  content: string;
+}) {
+  return (
+      <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          components={PREVIEW_COMPONENTS}
+      >
+          {toPreviewMarkdown(content)}
+      </ReactMarkdown>
+  );
 }
 
 interface ArticleManagerProps {
@@ -165,25 +209,26 @@ export default function ArticleManager({ token, toast, onUnauthorized }: Article
   }, [token, articleParam]);
 
   useEffect(() => {
-    if (articleParam === "new") {
-      loadedArticleIdRef.current = null;
+    if (articleParam && articleParam !== "new") return;
+    loadedArticleIdRef.current = null;
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
       setCurrentArticle(null);
+      setEditingId(null);
+      setArticleLoading(false);
+      if (!articleParam) {
+        setDraft(null);
+        return;
+      }
       try {
         const stored = sessionStorage.getItem(NEW_DRAFT_STORAGE_KEY);
         setDraft(stored ? JSON.parse(stored) as Draft : emptyDraft());
       } catch {
         setDraft(emptyDraft());
       }
-      setEditingId(null);
-      return;
-    }
-
-    if (!articleParam) {
-      loadedArticleIdRef.current = null;
-      setEditingId(null);
-      setCurrentArticle(null);
-      setDraft(null);
-    }
+    });
+    return () => { cancelled = true; };
   }, [articleParam]);
 
   useEffect(() => {
@@ -198,9 +243,9 @@ export default function ArticleManager({ token, toast, onUnauthorized }: Article
 
     const controller = new AbortController();
     const { signal } = controller;
-    setArticleLoading(true);
 
     async function loadArticle() {
+      setArticleLoading(true);
       try {
         const data = await api(`/api/admin/articles/${articleId}?_=${Date.now()}`, { signal });
         const article = data.article as Article | undefined;
@@ -385,10 +430,7 @@ export default function ArticleManager({ token, toast, onUnauthorized }: Article
         {draft.cover ? <img className="article-detail-cover" src={draft.cover} alt={draft.title} /> : null}
 
         <div className="article-body article-detail-body">
-          <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
-            components={{ p: PreviewParagraph }}
-          >{toPreviewMarkdown(draft.content)}</ReactMarkdown>
+            <ArticlePreviewContent content={draft.content} />
         </div>
       </article>
     </section>
@@ -416,10 +458,9 @@ export default function ArticleManager({ token, toast, onUnauthorized }: Article
           {draft.cover && <img className="preview-cover" src={draft.cover} alt="封面预览" />}
           <p className="preview-excerpt">{draft.excerpt || "文章摘要会显示在这里。"}</p>
           <div className="article-body preview-body">
-          <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
-            components={{ p: PreviewParagraph }}
-          >{toPreviewMarkdown(draft.content || "正文预览会显示在这里。")}</ReactMarkdown>
+              <ArticlePreviewContent
+                  content={draft.content || "正文预览会显示在这里。"}
+              />
           </div>
         </aside>
       </div>

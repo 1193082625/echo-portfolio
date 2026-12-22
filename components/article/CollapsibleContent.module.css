@@ -1,0 +1,27 @@
+.root {
+    display: grid;
+    grid-template-rows: 0fr;
+}
+
+.root[data-expanded="true"] {
+    grid-template-rows: 1fr;
+}
+
+.root[data-animated="true"] {
+    transition:
+        grid-template-rows
+        var(--collapse-duration)
+        var(--collapse-easing);
+}
+
+.inner {
+    /* Grid 子元素默认具有自动最小尺寸，可能导致内容无法完全收起。 */
+    min-height: 0;
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .root[data-animated="true"] {
+        transition: none;
+    }
+}

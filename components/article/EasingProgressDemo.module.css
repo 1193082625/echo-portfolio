@@ -1,0 +1,63 @@
+.root {
+    composes: root from "./ArticleDemo.module.css";
+
+    display: grid;
+    gap: 20px;
+}
+
+.root > label:first-child {
+    margin-top: 0;
+}
+
+.tracks {
+    display: grid;
+    gap: 20px;
+}
+
+.group {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--ink);
+    font: 500 14px/1.5 var(--mono);
+}
+
+.value {
+    color: var(--ink-dim);
+    font-weight: 400;
+    /* 这个属性用于启用字体中的等宽数字， tabular-nums 可以让支持该特性的字体中的每个数字占据相同宽度 */
+    font-variant-numeric: tabular-nums;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: var(--ink-faint);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+    .root {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .tracks {
+        gap: 16px;
+    }
+
+    .header {
+        font-size: 13px;
+    }
+}

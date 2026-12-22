@@ -46,36 +46,12 @@
     outline-offset: 3px;
   }
   
-  .content {
-    display: grid;
-    grid-template-rows: 0fr;
-  }
-  
-  .contentOpen {
-    grid-template-rows: 1fr;
-  }
-  
-  .contentInner {
-    min-height: 0;
-    overflow: hidden;
-  }
-  
   .contentBody {
     padding: 12px 14px 14px;
     border-top: 1px solid var(--line);
     color: var(--ink-dim);
     font-size: 14px;
     line-height: 1.7;
-  }
-  
-  .contentAnimated {
-    transition: grid-template-rows var(--accordion-duration) var(--accordion-easing);
-  }
-  
-  @media (prefers-reduced-motion: reduce) {
-    .contentAnimated {
-      transition: none;
-    }
   }
   
   @media (max-width: 560px) {

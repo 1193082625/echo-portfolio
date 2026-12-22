@@ -15,15 +15,15 @@
     color: var(--paper);
     cursor: pointer;
     /* font 的简写，等价于 font-size: 11px; line-height: 1; font-family: var(--mono) */
-    font: 11px/1 var(--mono);
-    letter-spacing: 0.16em;
+    font: 500 14px/1.4 var(--sans);
+    letter-spacing: 0.04em;
     transition: transform var(--press-duration) var(--press-easing), background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .label {
     position: relative;
     z-index: 1;
-    color: #494237;
+    color: var(--bg);
 }
 
 .root:active {

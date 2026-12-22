@@ -1,0 +1,123 @@
+.graph {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.grid {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+
+.grid line {
+    /* 设置此属性后， svg 缩小后，描边可以保持原有的视觉宽度 */
+    vector-effect: non-scaling-stroke;
+}
+
+.axis {
+    stroke: var(--ink-faint);
+    stroke-width: 1.5;
+}
+
+.axis line {
+    vector-effect: non-scaling-stroke;
+}
+
+.tickLabel {
+    fill: var(--ink-dim);
+    font: 16px var(--mono);
+}
+
+.axisTitle {
+    fill: var(--ink);
+    font: 500 17px var(--sans);
+}
+
+.curve {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    /* 控制开放路径两端的形状 butt: 默认平直端点；round：圆形端点；square:向外延伸的方形端点 */
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.referenceLine {
+    stroke: var(--ink-faint);
+    stroke-width: 1;
+    /* 这个属性用于控制 SVG 描边的虚线模式； 6 6 表示绘制 6 个单位的线，然后空出6个单位，循环往复 */
+    stroke-dasharray: 6 6;
+    opacity: 0.6;
+    vector-effect: non-scaling-stroke;
+}
+
+.controlLines {
+    stroke: var(--ink-dim);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 5;
+}
+
+.controlLines line {
+    vector-effect: non-scaling-stroke;
+}
+
+.pointOne {
+    color: var(--demo-blue);
+}
+
+.pointTwo {
+    color: var(--demo-orange);
+}
+
+.controlPoint {
+    fill: currentColor;
+    stroke: var(--bg-soft);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+}
+
+.controlLabel {
+    fill: currentColor;
+    font: 500 17px var(--mono);
+    pointer-events: none;
+    user-select: none;
+}
+
+.progress {
+    pointer-events: none;
+}
+
+.progress line {
+    stroke: var(--accent);
+    stroke-width: 1;
+    stroke-dasharray: 5 5;
+    opacity: 0.8;
+    vector-effect: non-scaling-stroke;
+}
+
+.progress circle {
+    fill: var(--accent);
+    stroke: var(--bg-soft);
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+}
+
+.hitArea {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 28;
+    vector-effect: non-scaling-stroke;
+    /* 让透明圆形的内部和描边区域都能够响应指针事件 */
+    pointer-events: all;
+
+    cursor: grab;
+    /* touch-action 属性对移动端非常重要，如果没有设置，用户在手机上上下拖动控制点时，浏览器可能会将操作识别为页面滚动手势，从而触发 pointercancel。 */
+    touch-action: none;
+    user-select: none;
+}
+
+.hitArea:active {
+    cursor: grabbing;
+}

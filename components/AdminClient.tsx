@@ -144,26 +144,31 @@ export default function AdminClient() {
   }
 
   useEffect(() => {
-    try {
-      const saved = readStoredAuth();
-      if (saved.token) {
-        // 当前页面的首个业务请求负责服务端鉴权。
-        if (saved.legacy) persistAuth(saved.token);
-        setToken(saved.token);
-        setLoggedIn(true);
-      } else if (saved.expired) {
-        setGateErr("登录已超过 7 天，请重新输入管理口令");
+    // Strict Mode 首次挂载会立即清理，只恢复仍在使用的后台会话。
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        const saved = readStoredAuth();
+        if (saved.token) {
+          // 当前页面的首个业务请求负责服务端鉴权。
+          if (saved.legacy) persistAuth(saved.token);
+          setToken(saved.token);
+          setLoggedIn(true);
+        } else if (saved.expired) {
+          setGateErr("登录已超过 7 天，请重新输入管理口令");
+        }
+      } catch {
+        setGateErr("无法读取登录记录，请重新登录");
+      } finally {
+        setAuthChecked(true);
       }
-    } catch {
-      setGateErr("无法读取登录记录，请重新登录");
-    } finally {
-      setAuthChecked(true);
-    }
+    });
 
     return () => {
+      cancelled = true;
       if (toastTimer.current) clearTimeout(toastTimer.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function act(id: number, action: string, reply?: string) {

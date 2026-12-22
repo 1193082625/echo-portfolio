@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE, SITE_NAME } from "@/lib/site";
 import Words from "@/components/Words";
@@ -31,7 +32,7 @@ export default function ArticlesPage() {
     <>
       <div className="grain" aria-hidden="true" />
       <main className="articles-index">
-        <a className="article-back" href="/">← BACK TO HOME / 回到首页</a>
+        <Link className="article-back" href="/">← BACK TO HOME / 回到首页</Link>
         <Words animate={false} />
       </main>
     </>

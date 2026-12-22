@@ -1,10 +1,22 @@
 
+.control[data-tone="blue"] {
+    --control-color: var(--demo-blue);
+}
+
+.control[data-tone="orange"] {
+    --control-color: var(--demo-orange);
+}
+
 .control {
     display: grid;
     gap: 10px;
     margin-top: 18px;
 }
-  
+
+.control[data-tone] > span {
+    color: var(--control-color);
+}
+
 .control > span,
 .easing > span {
     display: flex;
@@ -21,8 +33,19 @@
   
 .control input[type="range"] {
     width: 100%;
-    accent-color: var(--accent);
+    /* var(--control-color, var(--accent)) 表示 存在 --control-color 则优先使用，不存在则使用 --accent */
+    accent-color: var(--control-color, var(--accent));
     cursor: pointer;
+}
+
+.control input[type="range"]:focus-visible {
+    outline: 2px solid color-mix(
+        in srgb,
+        var(--control-color, var(--accent)) 65%,
+        transparent
+    );
+    outline-offset: 4px;
+    border-radius: 999px;
 }
   
 .easing {
@@ -60,20 +83,94 @@
     color: #1a1214 !important;
 }
   
-.reset {
-    width: 100%;
+.reset,
+.action {
     border: 1px solid var(--line);
     border-radius: 999px;
     background: transparent;
     color: var(--ink-dim);
     cursor: pointer;
     font: 12px/1 var(--mono);
-    padding: 11px 16px;
     transition: border-color 160ms ease, color 160ms ease;
 }
-  
+
+.reset {
+    width: 100%;
+    padding: 11px 16px;
+}
+
+.action {
+    padding: 9px 14px;
+    min-height: 36px;
+    font: 500 13px/1.4 var(--sans);
+    white-space: nowrap;
+}
+
 .reset:hover,
-.reset:focus-visible {
+.reset:focus-visible,
+.action:hover,
+.action:focus-visible {
     border-color: var(--accent);
     color: var(--ink);
+}
+
+.action:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.selectControl {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.selectControl > span {
+    flex-shrink: 0;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.selectControl select {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    padding-inline: 14px;
+
+    border: 1px solid var(--line);
+    border-radius: 999px;
+
+    background: var(--bg-soft);
+    color: var(--ink);
+
+    font: 13px/1.4 var(--sans);
+    cursor: pointer;
+    /* 可以提示浏览器当前控件处于深色主题环境，具体展开菜单的外观仍会受到操作系统和浏览器影响 */
+    color-scheme: dark;
+
+    transition: border-color 180ms ease;
+}
+
+.selectControl select:hover {
+    border-color: var(--ink-faint);
+}
+
+.selectControl select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+    .selectControl {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .selectControl select {
+        flex: none;
+        width: 100%;
+    }
 }

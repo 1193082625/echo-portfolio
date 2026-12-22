@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -10,6 +11,7 @@ import TrackedArticleLink from "@/components/TrackedArticleLink";
 
 import PressButton from "@/components/article/PressButton";
 import { ARTICLE_DEMOS } from "@/components/article/article-demos";
+import ArticleCodeBlock from "@/components/article/ArticleCodeBlock";
 
 interface PageProps { params: Promise<{ slug: string }>; }
 export const dynamic = "force-dynamic";
@@ -63,7 +65,7 @@ export default async function ArticlePage({ params }: PageProps) {
       <ArticleReadTracker slug={article.slug} />
       <div className="grain" aria-hidden="true" />
       <main className="article">
-        <a className="article-back" href="/articles">← BACK TO WORDS / 回到文章</a>
+        <Link className="article-back" href="/articles">← BACK TO WORDS / 回到文章</Link>
         <span className="article-tag">{article.tag}</span>
         <h1 className="article-title">{article.title}</h1>
         <p className="article-meta">{metaText}</p>
@@ -71,7 +73,7 @@ export default async function ArticlePage({ params }: PageProps) {
         <div className="article-body">
           <MDXRemote
             source={article.content}
-            components={{ PressButton, ...ARTICLE_DEMOS }}
+            components={{ PressButton, ...ARTICLE_DEMOS, pre: ArticleCodeBlock }}
             options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
           />
         </div>
@@ -86,7 +88,7 @@ export default async function ArticlePage({ params }: PageProps) {
               ← PREV: {prev.title}
             </TrackedArticleLink>
           ) : (
-            <a href="/articles">← ALL WORDS</a>
+            <Link href="/articles">← ALL WORDS</Link>
           )}
 
           {next ? (
@@ -99,7 +101,7 @@ export default async function ArticlePage({ params }: PageProps) {
               NEXT: {next.title} →
             </TrackedArticleLink>
           ) : (
-            <a href="/articles">ALL WORDS →</a>
+            <Link href="/articles">ALL WORDS →</Link>
           )}
         </nav>
       </main>

@@ -1,0 +1,19 @@
+.comparison {
+    display: grid;
+    gap: 24px;
+}
+
+.group {
+    display: grid;
+    gap: 8px;
+}
+
+.label {
+    color: var(--ink-dim);
+    font: 12px/1.5 var(--mono);
+}
+
+.controls {
+    display: grid;
+    gap: 16px;
+}

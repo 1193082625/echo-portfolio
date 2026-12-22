@@ -1,16 +1,12 @@
 "use client";
 
-import { CSSProperties, useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import CollapsibleContent from "./CollapsibleContent";
 import ArticleDemo from "./ArticleDemo";
 import CopyableCode from "./CopyableCode";
 import DemoControls, {DemoResetButton} from "./DemoControls";
 import styles from "./AccordionAnimationDemo.module.css";
 import { trackEvent } from "@/lib/analytics";
-
-type AccordionAnimationStyle = CSSProperties & {
-    "--accordion-duration": string;
-    "--accordion-easing": string;
-}
 
 export default function AccordionAnimationDemo() {
     const defaults = {
@@ -22,6 +18,10 @@ export default function AccordionAnimationDemo() {
     const [animatedOpen, setAnimatedOpen] = useState(false);
     const [durationMs, setDurationMs] = useState(defaults.durationMs);
     const [easing, setEasing] = useState(defaults.easing);
+
+    // useId() 可以帮助我们生成唯一且适用于服务端渲染的关联 ID
+    const instantContentId = useId();
+    const animatedContentId = useId();
 
     useEffect(() => {
         trackEvent("demoExposed", "accordion_animation");
@@ -45,11 +45,6 @@ export default function AccordionAnimationDemo() {
     const handleCodeCopied = () => {
         trackEvent("codeCopy", "accordion_animation");
     };
-
-    const AccordionAnimationStyle: AccordionAnimationStyle = {
-        "--accordion-duration": `${durationMs}ms`,
-        "--accordion-easing": easing,
-    }
 
 
 const cssCode = `.content {
@@ -104,21 +99,20 @@ const cssCode = `.content {
                             type="button"
                             className={styles.trigger}
                             aria-expanded={instantOpen}
-                            aria-controls="accordion-instant-content"
+                            aria-controls={instantContentId}
                             onClick={() => setInstantOpen((open) => !open)}>
                             <span>为什么展开动画有帮助？</span>
                             <span aria-hidden="true">{instantOpen ? "-" : "+"}</span>
                         </button>
-                        <div
-                            id="accordion-instant-content"
-                            className={`${styles.content} ${instantOpen ? styles.contentOpen : ""}`}
-                            aria-hidden={!instantOpen}>
-                            <div className={styles.contentInner}>
-                                <div className={styles.contentBody}>
-                                    平滑展开能让读者看清新增内容的位置和变化过程。
-                                </div>
+                        <CollapsibleContent
+                            id={instantContentId}
+                            expanded={instantOpen}
+                            animated={false}
+                        >
+                            <div className={styles.contentBody}>
+                                平滑展开能让读者看清新增内容的位置和变化过程。
                             </div>
-                        </div>
+                        </CollapsibleContent>
                     </div>
                 </section>
                 <section className={styles.panel}>
@@ -128,22 +122,21 @@ const cssCode = `.content {
                             type="button"
                             className={styles.trigger}
                             aria-expanded={animatedOpen}
-                            aria-controls="accordion-animated-content"
+                            aria-controls={animatedContentId}
                             onClick={handleAccordionInteract}>
                             <span>为什么展开动画有帮助？</span>
                             <span aria-hidden="true">{animatedOpen ? "-" : "+"}</span>
                         </button>
-                        <div
-                            id="accordion-animated-content"
-                            className={`${styles.content} ${styles.contentAnimated} ${animatedOpen ? styles.contentOpen : ""}`}
-                            style={AccordionAnimationStyle}
-                            aria-hidden={!animatedOpen}>
-                            <div className={styles.contentInner}>
-                                <div className={styles.contentBody}>
-                                    平滑展开能让读者看清新增内容的位置和变化过程。
-                                </div>
+                        <CollapsibleContent
+                            id={animatedContentId}
+                            expanded={animatedOpen}
+                            durationMs={durationMs}
+                            easing={easing}
+                        >
+                            <div className={styles.contentBody}>
+                                平滑展开能让读者看清新增内容的位置和变化过程。
                             </div>
-                        </div>
+                        </CollapsibleContent>
                     </div>
                 </section>
             </div>
