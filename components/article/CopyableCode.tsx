@@ -3,6 +3,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import styles from "./CopyableCode.module.css";
 import { getCodeLanguageLabel } from "@/lib/code-language";
+import {
+    hasNonBreakingSpace,
+    normalizeCode,
+} from "@/lib/code-normalization";
 
 interface CopyableCodeProps {
     code: string;
@@ -62,12 +66,24 @@ export default function CopyableCode({
         setCopying(true);
     
         try {
+            const shouldNormalize =
+                hasNonBreakingSpace(code) &&
+                window.confirm(
+                    "代码中包含特殊空格，可能影响运行。\n\n" +
+                    "点击「确定」清理特殊空格后复制。\n" +
+                    "点击「取消」复制原始代码。"
+                );
+        
+            const codeToCopy = shouldNormalize
+                ? normalizeCode(code)
+                : code;
+        
             if (navigator.clipboard?.writeText) {
-                await navigator.clipboard.writeText(code);
+                await navigator.clipboard.writeText(codeToCopy);
             } else {
                 const textarea = document.createElement("textarea");
     
-                textarea.value = code;
+                textarea.value = codeToCopy;
                 textarea.style.position = "fixed";
                 textarea.style.opacity = "0";
     

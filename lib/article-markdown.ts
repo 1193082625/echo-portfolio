@@ -1,4 +1,5 @@
 import { fromMarkdown } from "mdast-util-from-markdown";
+import { normalizeCode } from "./code-normalization";
 import type { Nodes } from "mdast";
 
 const ARTICLE_COMPONENT_PATTERN =
@@ -32,10 +33,14 @@ export function getMarkdownCodeLines(content: string): Set<number> {
 
 
 /**
- * 在保存前整理文章结构，但绝不改写 fenced code block 内的内容，
- * 以免格式化 Markdown 时意外改变读者可复制的示例代码。
+ * 在保存前整理文章结构。
+ * 默认保留代码块原始内容，
+ * 可按需将代码块中的不换行空格替换为普通空格。
  */
-export function normalizeArticleMarkdown(content: string): string {
+export function normalizeArticleMarkdown(
+  content: string,
+  cleanCodeSpaces = false,
+): string {
   const normalized = content.replace(/\r\n?/g, "\n");
 
   const source = normalized.split("\n");
@@ -44,9 +49,11 @@ export function normalizeArticleMarkdown(content: string): string {
   const result: string[] = [];
 
   source.forEach((rawLine, index) => {
-    // 保留代码区域的缩紧、空格及原始内容
+    // 按需清理代码块中的特殊空格，保留其他内容
     if (codeLines.has(index)) {
-      result.push(rawLine);
+      result.push(
+        cleanCodeSpaces ? normalizeCode(rawLine) : rawLine
+      );
       return
     }
 
@@ -74,3 +81,4 @@ export function normalizeArticleMarkdown(content: string): string {
 
   return result.join("\n");
 }
+

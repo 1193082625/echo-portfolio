@@ -9,6 +9,7 @@ import {
   type ComponentPropsWithoutRef,
 } from "react";
 import { getMarkdownCodeLines, normalizeArticleMarkdown } from "@/lib/article-markdown";
+import { hasNonBreakingSpace } from "@/lib/code-normalization";
 import { useRouter, useSearchParams } from "next/navigation";
 import ReactMarkdown, {type Components} from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -362,9 +363,25 @@ export default function ArticleManager({ token, toast, onUnauthorized }: Article
       setEditorError(validationError);
       return;
     }
+    // 检测代码块中的特殊空格
+    const lines = draft.content.split(/\r\n?|\n/);
+    const codeLines = getMarkdownCodeLines(draft.content);
+
+    const hasCodeSpaces = lines.some(
+      (line, index) =>
+        codeLines.has(index) && hasNonBreakingSpace(line)
+    );
+
+    // 由作者决定是否清理
+    const cleanCodeSpaces = hasCodeSpaces && window.confirm(
+      "检测到代码块中存在特殊空格，可能影响代码运行。\n\n" +
+      "点击「确定」替换为普通空格并保存。\n" +
+      "点击「取消」保留原始代码并保存。"
+    );
+
     const normalizedDraft = {
       ...draft,
-      content: normalizeArticleMarkdown(draft.content),
+      content: normalizeArticleMarkdown(draft.content, cleanCodeSpaces),
     };
     setDraft(normalizedDraft);
     setBusy(true);

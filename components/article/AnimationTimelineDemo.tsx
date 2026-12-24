@@ -39,7 +39,7 @@ const INITIAL_TIME = 175;
 const TIME_MARKS = [0, 175, 300, 350, 500] as const;
 const MODE_OPTIONS = ["组合效果", "只看颜色", "只看缩放"] as const;
 const SLOW_FACTOR = 4;
-const DEFAULT_MODE: AnimationMode = "组合效果";
+const DEFAULT_MODE: AnimationMode = "只看缩放";
 
 type AnimationMode = (typeof MODE_OPTIONS)[number];
 const MODE_IDS: Record<AnimationMode, string> = {
