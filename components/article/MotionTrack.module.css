@@ -16,7 +16,9 @@
 
     width: calc(100% - var(--size));
 
-    transform: translateX(calc(var(--progress) * 100%));
+    transform: translateX(
+        calc(var(--progress) * var(--distance, 100%))
+    );
 
     transition-property: transform;
     transition-duration: var(--duration);
@@ -87,6 +89,22 @@
 
 .track[data-shape="circle"] {
     --size: 40px;
+}
+
+.track[data-fixed-distance="true"] {
+    --size: 28px;
+    --track-padding: 4px;
+
+    width: calc(
+        var(--distance) + var(--size) + var(--track-padding) * 2
+    );
+
+    box-sizing: border-box;
+    border-radius: 999px;
+}
+
+.track[data-tone="green"] {
+    --color: #009640;
 }
 
 .track[data-shape="circle"] .element {

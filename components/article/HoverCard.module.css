@@ -1,0 +1,52 @@
+.card {
+    display: grid;
+    place-items: center;
+
+    width: min(100%, 240px);
+    min-height: 72px;
+
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg-soft);
+    color: var(--ink);
+}
+
+.animated {
+    transition:
+        transform var(--hover-duration, 300ms) var(--hover-easing, ease),
+        box-shadow var(--hover-duration, 300ms) var(--hover-easing, ease);
+}
+
+.animated[data-lifted="true"] {
+    transform: translateY(var(--hover-lift, -6px));
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+@media (hover: hover) {
+    .animated:hover {
+        transform: translateY(var(--hover-lift, -6px));
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    }
+}
+
+.animated:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.animated[data-lift-on-focus="true"]:focus-visible {
+    transform: translateY(var(--hover-lift, -6px));
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animated {
+        transition: none;
+    }
+
+    .animated[data-lifted="true"],
+    .animated:hover,
+    .animated[data-lift-on-focus="true"]:focus-visible {
+        transform: none;
+    }
+}

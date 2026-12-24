@@ -120,10 +120,26 @@
 }
 
 .selectControl {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 16px;
     min-width: 0;
+}
+
+.selectControl::after {
+    content: "";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
 }
 
 .selectControl > span {
@@ -137,7 +153,9 @@
     flex: 1;
     min-width: 0;
     height: 38px;
-    padding-inline: 14px;
+
+    appearance: none;
+    padding-inline: 16px 38px;
 
     border: 1px solid var(--line);
     border-radius: 999px;
@@ -162,6 +180,14 @@
     outline-offset: 4px;
 }
 
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
 @media (max-width: 480px) {
     .selectControl {
         flex-direction: column;
@@ -169,8 +195,145 @@
         gap: 10px;
     }
 
+    .selectControl::after {
+        top: auto;
+        bottom: 17px;
+        transform: rotate(45deg);
+    }
+
     .selectControl select {
         flex: none;
         width: 100%;
+    }
+}
+
+/* 
+启用可自定义的原生选择器
+@supports 的作用是检测浏览器是否支持这些 CSS 能力
+这种开发方式叫作渐进增强（Progressive Enhancement），即使某些浏览器暂时不支持新能力，也不会影响原有功能。
+*/
+@supports (appearance: base-select) and selector(::picker(select)) {
+    .selectControl select,
+    .selectControl select::picker(select) {
+        appearance: base-select;
+    }
+
+    /* 隐藏浏览器默认箭头 */
+    .selectControl select::picker-icon {
+        display: none;
+    }
+
+    /* 优化选择框本体 */
+    .selectControl select {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+    
+        padding-inline: 16px 38px;
+    }
+    
+    /* ：open 它可以匹配当前处于展开状态的选择器 */
+    .selectControl select:open {
+        border-color: var(--accent);
+    }
+
+    /* 自定义展开菜单 */
+    .selectControl select::picker(select) {
+        margin-block: 6px;
+        padding: 5px;
+    
+        border: 1px solid var(--line);
+        border-radius: 12px;
+    
+        background: var(--bg-soft);
+        color: var(--ink);
+    
+        box-shadow:
+            0 8px 24px rgba(0, 0, 0, 0.25),
+            0 16px 48px rgba(0, 0, 0, 0.2);
+    
+        max-height: 260px;
+        overflow-y: auto;
+    }
+
+    .selectControl select option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    
+        min-height: 38px;
+        padding: 8px 12px;
+    
+        border-radius: 8px;
+    
+        color: var(--ink);
+        background: transparent;
+    
+        font: 13px/1.5 var(--sans);
+        cursor: pointer;
+    
+        transition:
+            color 150ms ease,
+            background-color 150ms ease;
+    }
+
+    .selectControl select option:hover,
+    .selectControl select option:focus-visible {
+        background: var(--line);
+        color: var(--ink);
+    }
+
+    .selectControl select option:checked {
+        color: var(--accent);
+    
+        background: color-mix(
+            in srgb,
+            var(--accent) 12%,
+            transparent
+        );
+    }
+
+    .selectControl select option::checkmark {
+        order: 1;
+        margin-inline-start: auto;
+    
+        color: var(--accent);
+        font-weight: 600;
+    }
+
+    /* 添加展开动画 */
+    .selectControl select::picker(select) {
+        opacity: 0;
+        transform: translateY(-4px);
+    
+        transition:
+            opacity 160ms ease,
+            transform 160ms ease,
+            display 160ms allow-discrete,
+            overlay 160ms allow-discrete;
+    }
+    
+    .selectControl select:open::picker(select) {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    @starting-style {
+        .selectControl select:open::picker(select) {
+            opacity: 0;
+            transform: translateY(-4px);
+        }
+    }
+    
+    .selectControl select option:disabled {
+        color: var(--ink-faint);
+        cursor: default;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+        .selectControl select::picker(select),
+        .selectControl select option {
+            transition: none;
+        }
     }
 }

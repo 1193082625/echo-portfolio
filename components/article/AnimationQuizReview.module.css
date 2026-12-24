@@ -1,0 +1,10 @@
+.review.review {
+    color: var(--accent);
+    line-height: 1.9;
+}
+
+.review.review a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}

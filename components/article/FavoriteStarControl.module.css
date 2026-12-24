@@ -1,0 +1,42 @@
+.demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 0;
+}
+
+.button {
+    display: grid;
+    place-items: center;
+
+    width: 120px;
+    height: 120px;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+    background: none;
+
+    cursor: pointer;
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.status {
+    color: var(--ink);
+    font-size: 14px;
+}
+
+.icon {
+    transition: color 300ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .icon {
+        transition: none;
+    }
+}

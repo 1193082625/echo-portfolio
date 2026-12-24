@@ -12,6 +12,7 @@ import TrackedArticleLink from "@/components/TrackedArticleLink";
 import PressButton from "@/components/article/PressButton";
 import { ARTICLE_DEMOS } from "@/components/article/article-demos";
 import ArticleCodeBlock from "@/components/article/ArticleCodeBlock";
+import { AnimationQuizProvider } from "@/components/article/AnimationQuizContext";
 
 interface PageProps { params: Promise<{ slug: string }>; }
 export const dynamic = "force-dynamic";
@@ -71,11 +72,14 @@ export default async function ArticlePage({ params }: PageProps) {
         <p className="article-meta">{metaText}</p>
         {article.cover && <figure className="article-cover"><img src={article.cover} alt={article.title} /></figure>}
         <div className="article-body">
-          <MDXRemote
-            source={article.content}
-            components={{ PressButton, ...ARTICLE_DEMOS, pre: ArticleCodeBlock }}
-            options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
-          />
+          {/* React 会通过 Key 判断组件的身份 */}
+          <AnimationQuizProvider key={article.slug}>
+            <MDXRemote
+              source={article.content}
+              components={{ PressButton, ...ARTICLE_DEMOS, pre: ArticleCodeBlock }}
+              options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+            />
+          </AnimationQuizProvider>
         </div>
         <nav className="article-nav">
           {prev ? (

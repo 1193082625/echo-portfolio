@@ -1,0 +1,94 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    min-height: 160px;
+    padding: 20px 0;
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+}
+
+.input {
+    width: 150px;
+    min-width: 0;
+    height: 42px;
+    padding: 0 14px;
+
+    border: 1px solid var(--line);
+    border-radius: 8px;
+
+    background: var(--bg-soft);
+    color: var(--ink);
+
+    font: 16px/1.5 var(--sans);
+
+    transition: border-color 180ms ease;
+}
+
+.input::placeholder {
+    color: var(--ink-faint);
+}
+
+.input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.input[aria-invalid="true"] {
+    border-color: var(--accent);
+}
+
+.message {
+    min-height: 22px;
+
+    color: var(--ink-dim);
+    font: 14px/1.5 var(--sans);
+    text-align: center;
+}
+
+.message[data-status="error"] {
+    color: var(--accent);
+}
+
+.message[data-status="success"] {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.shake {
+    animation: shake 180ms ease-in-out 3;
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    75% {
+        transform: translateX(6px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shake {
+        animation: none;
+    }
+
+    .input {
+        transition: none;
+    }
+}

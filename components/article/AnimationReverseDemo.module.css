@@ -1,0 +1,126 @@
+.tracks {
+    display: grid;
+    justify-content: center;
+    gap: 18px;
+    padding: 24px 0;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 100px auto 56px;
+    align-items: center;
+    gap: 24px;
+}
+
+.row strong {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tracks .animationMover {
+    transition: none;
+}
+
+.tracks[data-direction="forward"] .animationMover {
+    /* 最后一个 forwards 等价于：动画播放完成之后，继续保持最后一帧的样式。 */
+    animation: forward var(--duration) linear forwards;
+}
+
+.tracks[data-direction="backward"] .animationMover {
+    animation: backward var(--duration) linear forwards;
+}
+
+.tracks[data-direction="idle"] .transitionMover {
+    transition: none;
+}
+
+.value {
+    color: var(--ink-dim);
+    font: 13px/1.5 var(--mono);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: center;
+}
+
+.toolbar > label {
+    width: 240px;
+    max-width: 100%;
+}
+
+.note {
+    display: grid;
+    gap: 8px;
+
+    color: var(--ink-dim);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.note span:first-child {
+    color: var(--ink);
+}
+
+@keyframes forward {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(var(--distance));
+    }
+}
+
+@keyframes backward {
+    from {
+        transform: translateX(var(--distance));
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .row {
+        grid-template-columns: 76px auto 44px;
+        gap: 8px;
+    }
+
+    .row strong {
+        font-size: 13px;
+    }
+
+    .value {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .row {
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+    }
+
+    .row strong {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tracks[data-direction] .animationMover {
+        animation: none;
+    }
+}

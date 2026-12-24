@@ -14,6 +14,24 @@ export const ANALYTICS_EVENTS = {
       _hmt?: unknown[][];
     }
   }
+
+  export function isAdminPath(pathname: string) {
+    return (
+      pathname === "/admin" || pathname.startsWith("/admin/")
+    )
+  }
+
+  export function isAnalyticsExcluded() {
+    if (typeof window === "undefined") return true;
+
+    try {
+      return window.localStorage.getItem(
+          "analytics_excluded"
+      ) === "true";
+    } catch {
+      return false;
+    }
+  }
   
   /**
    * 统一发送百度统计事件。
@@ -26,7 +44,12 @@ export const ANALYTICS_EVENTS = {
   ) {
     if (typeof window === "undefined") return;
   
+    if (isAdminPath(window.location.pathname)) return;
+
+    if (isAnalyticsExcluded()) return;
+
     const event = ANALYTICS_EVENTS[name];
+
     const command: unknown[] = ["_trackEvent", event.category, event.action];
   
     if (label || typeof value === "number") {

@@ -1,0 +1,19 @@
+.transition {
+    transform: scale(1);
+    transition: transform 500ms ease;
+}
+
+.transition[data-active="true"] {
+    transform: scale(1);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .transition {
+        transition: none;
+    }
+}

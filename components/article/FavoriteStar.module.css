@@ -1,0 +1,19 @@
+.star {
+    display: block;
+    width: 78px;
+    height: 78px;
+
+    color: #9ca3af;
+    transform-origin: center;
+}
+
+.favorite {
+    color: #eab308;
+}
+
+@media (max-width: 520px) {
+    .star {
+        width: 63px;
+        height: 63px;
+    }
+}

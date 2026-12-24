@@ -10,6 +10,20 @@ import EasingProgressDemo from "./EasingProgressDemo";
 import BezierEditorDemo from "./BezierEditorDemo";
 import AnimationPlaygroundDemo from "./AnimationPlaygroundDemo";
 
+// 文章：让元素动起来，应该选择 transition 还是 animation？
+import AnimationQuizDemo from "./AnimationQuizDemo";
+import AnimationQuizReview from "./AnimationQuizReview";
+import FavoriteStarDemo from "./FavoriteStarDemo";
+import StarTransitionDemo from "./StarTransitionDemo";
+import StarAnimationDemo from "./StarAnimationDemo";
+import AnimationTimelineDemo from "./AnimationTimelineDemo";
+import FavoriteStateDemo from "./FavoriteStateDemo";
+import AnimationReverseDemo from "./AnimationReverseDemo";
+import CardHoverDemo from "./CardHoverDemo";
+import FormShakeDemo from "./FormShakeDemo";
+import LoadingDotsDemo from "./LoadingDotsDemo";
+import CartFeedbackDemo from "./CartFeedbackDemo";
+
 /**
  * Article demos are registered here once and then shared by the public article
  * renderer and the admin preview.
@@ -25,6 +39,19 @@ export const ARTICLE_DEMOS = {
   EasingProgressDemo,
   BezierEditorDemo,
   AnimationPlaygroundDemo,
+
+  AnimationQuizDemo,
+  AnimationQuizReview,
+  FavoriteStarDemo,
+  StarTransitionDemo,
+  StarAnimationDemo,
+  AnimationTimelineDemo,
+  FavoriteStateDemo,
+  AnimationReverseDemo,
+  CardHoverDemo,
+  FormShakeDemo,
+  LoadingDotsDemo,
+  CartFeedbackDemo,
 } as const;
 
 export type ArticleDemoName = keyof typeof ARTICLE_DEMOS;

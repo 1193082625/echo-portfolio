@@ -1,0 +1,42 @@
+.stage {
+    display: grid;
+    place-items: center;
+
+    min-height: 180px;
+    padding: 24px 0;
+}
+
+.articleCard.articleCard {
+    place-items: start;
+    align-content: center;
+    gap: 10px;
+
+    padding: 22px 26px;
+
+    font-family: var(--sans);
+    text-align: left;
+    cursor: pointer;
+}
+
+.meta {
+    color: var(--ink-dim);
+    font: 12px/1.5 var(--mono);
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    width: 100%;
+
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.title > span {
+    color: var(--accent);
+}

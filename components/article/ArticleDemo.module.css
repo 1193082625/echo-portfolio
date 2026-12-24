@@ -46,3 +46,23 @@
     padding-top: 16px;
     border-top: 1px solid var(--line);
 }
+
+.resetRow {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.footer > * + .resetRow {
+    margin-top: 14px;
+}
+
+@media (max-width: 520px) {
+    .root {
+        padding-inline: 12px;
+    }
+
+    .stage {
+        padding-inline: 8px;
+    }
+}

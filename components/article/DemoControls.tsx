@@ -2,7 +2,7 @@
 
 import { EASING_NAMES, type EasingName } from "@/lib/easing";
 import controlStyles from "./DemoControls.module.css";
-import { ComponentProps, ReactNode } from "react";
+import { useId, type ComponentProps, type ReactNode } from "react";
 
 type DemoControlsProps = {
     durationMs: number;
@@ -46,22 +46,75 @@ export function DemoRangeControl({
     output?: ReactNode;
     onRangeChange: (value: number) => void
 }) {
+    const inputId = useId();
+
     const displayValue = precision !== undefined ? rangeValue.toFixed(precision) : rangeValue;
 
     return (
-        <label className={controlStyles.control} data-tone={tone}>
+        <div
+            className={controlStyles.control}
+            data-tone={tone}
+        >
             <span>
-                {title}
-                <output>{ output ?? <>{displayValue}{unit}</> }</output>
+                <label htmlFor={inputId}>
+                    {title}
+                </label>
+
+                <output htmlFor={inputId}>
+                    {output ?? (
+                        <>
+                            {displayValue}
+                            {unit}
+                        </>
+                    )}
+                </output>
             </span>
-          <input
-            type="range"
-            min={min}
-            max={max}
-            step={step}
-            value={rangeValue}
-            onChange={(event) => onRangeChange(Number(event.target.value))}
-          />
+
+            <input
+                id={inputId}
+                type="range"
+                min={min}
+                max={max}
+                step={step}
+                value={rangeValue}
+                onChange={(event) =>
+                    onRangeChange(Number(event.target.value))
+                }
+            />
+        </div>
+    );
+}
+
+// T extends string 这里的 extends 表示约束，要求传入的类型必须属于字符串类型
+export function DemoSelect<T extends string>({
+    title,
+    value,
+    options,
+    onValueChange,
+}: {
+    title: string;
+    value: T;
+    options: readonly T[];
+    onValueChange: (value: T) => void;
+}) {
+    return (
+        <label className={controlStyles.selectControl}>
+            <span>{title}</span>
+
+            <select
+                value={value}
+                onChange={(event) => {
+                    const selected = options.find((option) => option === event.target.value);
+
+                    if (selected !== undefined) {
+                        onValueChange(selected);
+                    }
+                }}
+            >
+                {options.map((option) => (
+                    <option key={option} value={option}>{option}</option>
+                ))}
+            </select>
         </label>
     )
 }
@@ -103,10 +156,23 @@ export function DemoEasingSelect({
 // Omit 则排除了由公共组件统一管理的 type 和 className
 export function DemoActionButton({
     children,
+    type="button",
     ...props
-}: Omit<ComponentProps<"button">, "className" | "type">) {
+}: Omit<ComponentProps<"button">, "className">) {
     return (
-        <button {...props} type="button" className={controlStyles.action}>{children}</button>
+        <button {...props} type={type} className={controlStyles.action}>{children}</button>
+    )
+}
+
+export function DemoActions({
+    children
+}: {
+    children: ReactNode
+}) {
+    return (
+        <div className={controlStyles.actions}>
+            {children}
+        </div>
     )
 }
 
@@ -120,10 +186,15 @@ export default function DemoControls({
 
     return (
         <>
-            <label className={controlStyles.control}>
-                <span>过渡时长 <output>{durationMs}ms</output></span>
-                <input type="range" min={0} max={600} step={10} value={durationMs} onChange={(event) => onDurationChange(Number(event.target.value))} />
-            </label>
+            <DemoRangeControl
+                title="过渡时长"
+                unit="ms"
+                rangeValue={durationMs}
+                min="0"
+                max="600"
+                step="10"
+                onRangeChange={onDurationChange}
+            />
             <div className={controlStyles.easing}>
                 <span>缓动函数</span>
                 <div>

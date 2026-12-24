@@ -1,0 +1,61 @@
+.row {
+    padding: 16px 0;
+    /* scroll-margin-top 可以在锚点跳转时为顶部预留空间，避免题目紧贴浏览器顶部 */
+    scroll-margin-top: 100px;
+}
+
+/* CSS 相邻兄弟选择器，它只会匹配紧跟在另一个 .row 后面的 .row */
+.row + .row {
+    border-top: 1px solid var(--line);
+}
+
+.question {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.question strong {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.question small {
+    color: var(--ink-dim);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.message {
+    color: var(--accent);
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.message:empty {
+    display: none;
+}
+
+@media (min-width: 481px) {
+    .row.row > select {
+        flex: none;
+        width: 130px;
+    }
+}
+
+@media (max-width: 480px) {
+    .row.row::after {
+        bottom: 33px;
+    }
+}

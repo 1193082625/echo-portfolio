@@ -6,6 +6,7 @@ import ArticleDemo from "./ArticleDemo";
 import CopyableCode from "./CopyableCode";
 import DemoControls, {DemoResetButton, DemoRangeControl} from "./DemoControls";
 import styles from "./HoverAnimationDemo.module.css";
+import cardStyles from "./HoverCard.module.css";
 
 type HoverCardStyle = CSSProperties & {
     "--hover-lift": string;
@@ -103,12 +104,13 @@ export default function HoverAnimationDemo() {
             <div className={styles.comparison}>
                 <div className={styles.panel}>
                     <p className={styles.label}>无动画</p>
-                    <div className={styles.card}>移到这里看看</div>
+                    <div className={cardStyles.card}>移到这里看看</div>
                 </div>
                 <div className={styles.panel}>
                     <p className={styles.label}>有动画</p>
                     <div
-                        className={`${styles.card} ${styles.animated}`}
+                        className={`${cardStyles.card} ${cardStyles.animated}`}
+                        data-lift-on-focus="true"
                         style={HoverCardStyle}
                         tabIndex={0}
                         aria-label="有动画卡片，可悬停或键盘聚焦查看效果"

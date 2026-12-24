@@ -3,27 +3,27 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
+import {
+    isAdminPath,
+    isAnalyticsExcluded,
+} from "@/lib/analytics";
 
 function subscribe(onChange: () => void) {
     window.addEventListener("storage", onChange);
     return () => window.removeEventListener("storage", onChange);
 }
 
-function isExcluded() {
-    try {
-        return window.localStorage.getItem("analytics_excluded") === "true";
-    } catch {
-        return false;
-    }
-}
-
 export default function BaiduAnalytics({id}: {id: string}) {
     const pathname = usePathname();
-    const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+    const isAdmin = isAdminPath(pathname);
 
-    const isAnalyticsExcluded = useSyncExternalStore(subscribe, isExcluded, () => true);
+    const excluded = useSyncExternalStore(
+        subscribe,
+        isAnalyticsExcluded,
+        () => true
+    );
 
-    if (isAdmin || isAnalyticsExcluded !== false) return null;
+    if (isAdmin || excluded) return null;
 
     return (
         <Script id="baidu-tongji" strategy="afterInteractive">

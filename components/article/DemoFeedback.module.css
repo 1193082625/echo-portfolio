@@ -1,0 +1,23 @@
+.pop {
+    animation: feedback 500ms ease;
+}
+
+@keyframes feedback {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    35% {
+        transform: scale(1.35);
+    }
+
+    70% {
+        transform: scale(0.9);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pop {
+        animation: none;
+    }
+}

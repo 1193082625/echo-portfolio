@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, Ref } from "react";
 import styles from "./MotionTrack.module.css";
 
 interface MotionTrackProps {
@@ -8,12 +8,16 @@ interface MotionTrackProps {
     durationMs?: number; // 动画持续时间
     easing?: string; // 缓动函数
     shape?: "square" | "circle"; // 方块或圆形
-    tone?: "default" | "muted" | "blue" | "orange" | "purple"; // 运动元素的配色
+    tone?: "default" | "muted" | "blue" | "orange" | "purple" | "green"; // 运动元素的配色
     showTicks?: boolean; // 是否显示刻度
     progressRange?: {
         min: number;
         max: number;
-    }
+    },
+
+    distancePx?: number;
+    moverClassName?: string;
+    moverRef?: Ref<HTMLDivElement>;
 }
 
 export default function MotionTrack({
@@ -24,6 +28,9 @@ export default function MotionTrack({
     tone = "default",
     showTicks = false,
     progressRange,
+    distancePx,
+    moverClassName,
+    moverRef,
 }: MotionTrackProps) {
     const rangePadding = 0.1;
 
@@ -47,6 +54,7 @@ export default function MotionTrack({
         "--easing": easing,
         "--start-position": `${startPosition * 100}%`,
         "--end-position": `${endPosition * 100}%`,
+        "--distance": distancePx !== undefined ? `${distancePx}px` : undefined,
     } as CSSProperties;
 
     return (
@@ -56,6 +64,7 @@ export default function MotionTrack({
             style={motionStyle}
             data-shape={shape}
             data-tone={tone}
+            data-fixed-distance={distancePx !== undefined ? "true" : undefined}
             aria-hidden="true"
         >
             {progressRange ? (
@@ -71,7 +80,7 @@ export default function MotionTrack({
                 </div>
             ) : null}
 
-            <div className={styles.mover}>
+            <div ref={moverRef} className={[styles.mover, moverClassName].filter(Boolean).join(" ")}>
                 <div className={styles.element}></div>
             </div>
         </div>

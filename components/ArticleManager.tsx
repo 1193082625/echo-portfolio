@@ -17,6 +17,8 @@ import PressButton from "@/components/article/PressButton";
 import { ARTICLE_DEMOS, type ArticleDemoName } from "@/components/article/article-demos";
 import ArticleCodeBlock from "./article/ArticleCodeBlock";
 
+import { AnimationQuizProvider } from "./article/AnimationQuizContext";
+
 type Status = "draft" | "published" | "offline" | "deleted";
 interface ArticleListItem {
   id: number; slug: string; title: string; tag: string; date: string; read: string;
@@ -143,12 +145,14 @@ function ArticlePreviewContent({
   content: string;
 }) {
   return (
+    <AnimationQuizProvider>
       <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={PREVIEW_COMPONENTS}
       >
           {toPreviewMarkdown(content)}
       </ReactMarkdown>
+    </AnimationQuizProvider>
   );
 }
 
@@ -430,7 +434,7 @@ export default function ArticleManager({ token, toast, onUnauthorized }: Article
         {draft.cover ? <img className="article-detail-cover" src={draft.cover} alt={draft.title} /> : null}
 
         <div className="article-body article-detail-body">
-            <ArticlePreviewContent content={draft.content} />
+            <ArticlePreviewContent key={currentArticle.id} content={draft.content} />
         </div>
       </article>
     </section>
@@ -459,6 +463,7 @@ export default function ArticleManager({ token, toast, onUnauthorized }: Article
           <p className="preview-excerpt">{draft.excerpt || "文章摘要会显示在这里。"}</p>
           <div className="article-body preview-body">
               <ArticlePreviewContent
+                  key={editingId ?? "new"}
                   content={draft.content || "正文预览会显示在这里。"}
               />
           </div>

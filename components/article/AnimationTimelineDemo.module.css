@@ -1,0 +1,130 @@
+.stage {
+    display: grid;
+    place-items: center;
+    min-height: 220px;
+}
+
+.marks {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin-top: 10px;
+}
+
+.mark {
+    padding: 6px 8px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+
+    color: var(--ink-dim);
+    font: 12px/1.5 var(--sans);
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: color 180ms ease, background-color 180ms ease;
+}
+
+.mark:hover {
+    color: var(--ink);
+    background: var(--bg-soft);
+}
+
+
+.mark[aria-pressed="true"] {
+    color: var(--accent);
+    /* color-mix() 将两个颜色进行混合，这里相当于 10% 主题色 + 90% 透明色 从而得到一个浅色的主题色背景。 */
+    background: color-mix(
+        in srgb,
+        var(--accent) 10%,
+        transparent
+    );
+}
+
+.mark:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.values {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.valueItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 14px 6px;
+
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.valueItem span {
+    color: var(--ink-dim);
+    font: 12px/1.5 var(--sans);
+}
+
+.valueItem strong {
+    color: var(--ink);
+    font: 600 15px/1.5 var(--mono);
+    /* 该属性可以让支持该特性的字体中的数字拥有相同的字符宽度 */
+    font-variant-numeric: tabular-nums;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.toolbar > label {
+    width: 220px;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 480px) {
+    .marks {
+        gap: 0;
+    }
+
+    .mark {
+        padding: 6px 3px;
+        font-size: 11px;
+    }
+
+    .values {
+        gap: 5px;
+    }
+
+    .valueItem {
+        padding: 10px 2px;
+    }
+
+    .valueItem span {
+        font-size: 11px;
+    }
+
+    .valueItem strong {
+        font-size: 12px;
+    }
+
+    .toolbar > label {
+        width: 100%;
+    }
+}

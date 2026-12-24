@@ -1,0 +1,72 @@
+.stage {
+    display: grid;
+    place-items: center;
+    min-height: 140px;
+}
+
+.dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dots > span {
+    display: block;
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+    background: var(--demo-blue);
+}
+
+.dots[data-loading="true"] > span {
+    animation: bounce 800ms ease-in-out infinite;
+}
+
+.dots[data-loading="true"] > span:nth-child(2) {
+    animation-delay: var(--gap);
+}
+
+.dots[data-loading="true"] > span:nth-child(3) {
+    animation-delay: calc(var(--gap) * 2);
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.controls > label {
+    width: 230px;
+}
+
+@media (max-width: 480px) {
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .controls > label {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dots[data-loading="true"] > span {
+        animation: none;
+        background: var(--accent);
+    }
+}
