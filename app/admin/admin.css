@@ -147,7 +147,7 @@ body {
 .article-detail-header h2 { color: var(--ink); font: 400 clamp(30px, 4vw, 46px)/1.25 var(--serif); margin: 18px 0 12px; }
 .article-detail-meta { color: var(--ink-faint); font: 11px/1.7 var(--mono); letter-spacing: .06em; }
 .article-detail-tag { color: var(--accent-2); font-size: 13px; margin-top: 18px; }
-.article-detail-excerpt { color: var(--ink-dim); line-height: 1.75; margin-top: 14px; max-width: 720px; }
+.article-detail-excerpt { color: var(--ink-dim); line-height: 1.75; margin-top: 14px; }
 .article-detail-cover { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 6px; height: auto; margin: 0 auto 38px; max-height: 520px; object-fit: contain; width: auto; }
 .article-detail-body { color: var(--ink-dim); }
 .article-editor { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(360px, .8fr); gap: 24px; align-items: start; }

@@ -280,7 +280,7 @@ export default function AnimationTimelineDemo() {
             number={5}
             demoId={DEMO_IDS.animationTimeline}
             title="逐帧观察收藏动画"
-            description="拖动滑块，或点击时间点。比较 175ms 与 300ms 时的颜色和大小。"
+            description="拖动滑块，或点击时间点，观察星星在不同动画阶段的缩放比例。"
             controls={
                 <DemoActions>
                     <DemoActionButton onClick={() => startPlayback(0)}>慢放 4 倍</DemoActionButton>
