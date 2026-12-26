@@ -85,6 +85,23 @@ export function DemoRangeControl({
     );
 }
 
+export function DemoCheckbox({
+    label,
+    checked,
+    onCheckedChange,
+}: {
+    label: string;
+    checked: boolean;
+    onCheckedChange: (checked: boolean) => void;
+}) {
+    return (
+        <label className={controlStyles.checkbox}>
+            <input type="checkbox" checked={checked} onChange={(event) => onCheckedChange(event.currentTarget.checked)} />
+            <span>{label}</span>
+        </label>
+    )
+}
+
 // T extends string 这里的 extends 表示约束，要求传入的类型必须属于字符串类型
 export function DemoSelect<T extends string>({
     title,

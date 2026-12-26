@@ -207,6 +207,38 @@
     }
 }
 
+.checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    min-height: 32px;
+
+    color: var(--ink);
+    font-size: 14px;
+
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.checkbox input:focus-visible {
+    outline: 2px solid color-mix(
+        in srgb,
+        var(--accent) 65%,
+        transparent
+    );
+    outline-offset: 4px;
+}
+
 /* 
 启用可自定义的原生选择器
 @supports 的作用是检测浏览器是否支持这些 CSS 能力

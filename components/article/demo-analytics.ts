@@ -11,6 +11,12 @@ export const DEMO_IDS = {
     formShake: "form_shake",
     loadingDots: "loading_dots",
     cartFeedback: "cart_feedback",
+
+    // CSS 动画 04：从关键帧到空间变换
+    transformComparison: "transform_comparison",
+    keyframeState: "keyframe_state",
+    combinedTransform: "combined_transform",
+    translateLab: "translate_lab",
 } as const;
 
 export type DemoId = (typeof DEMO_IDS)[keyof typeof DEMO_IDS];

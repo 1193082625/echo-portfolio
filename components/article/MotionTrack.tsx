@@ -17,6 +17,7 @@ interface MotionTrackProps {
 
     distancePx?: number;
     moverClassName?: string;
+    elementClassName?: string;
     moverRef?: Ref<HTMLDivElement>;
 }
 
@@ -30,6 +31,7 @@ export default function MotionTrack({
     progressRange,
     distancePx,
     moverClassName,
+    elementClassName,
     moverRef,
 }: MotionTrackProps) {
     const rangePadding = 0.1;
@@ -81,7 +83,7 @@ export default function MotionTrack({
             ) : null}
 
             <div ref={moverRef} className={[styles.mover, moverClassName].filter(Boolean).join(" ")}>
-                <div className={styles.element}></div>
+                <div className={[styles.element, elementClassName].filter(Boolean).join(" ")}></div>
             </div>
         </div>
     )

@@ -1,0 +1,69 @@
+.stage {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    min-height: 160px;
+
+    container-type: inline-size;
+}
+
+.stage::before {
+    content: "";
+    position: absolute;
+
+    left: 8%;
+    right: 8%;
+    top: 50%;
+
+    border-top: 1px dashed var(--line);
+    pointer-events: none;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.box {
+    --motion-duration: 3s;
+    --travel-distance: clamp(0px, 60cqi, 160px);
+
+    position: relative;
+    left: var(--start-offset);
+
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+
+    background: var(--accent);
+    color: var(--bg);
+
+    font-size: 24px;
+    line-height: 1;
+
+    animation: combinedMove var(--motion-duration) linear infinite;
+}
+
+@keyframes combinedMove {
+    0%, 100% {
+        transform: none;
+    }
+
+    50% {
+        transform: var(--target-transform);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .box {
+        animation-play-state: paused;
+        animation-delay: calc(var(--motion-duration) * -0.25);
+    }
+}

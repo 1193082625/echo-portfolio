@@ -1,0 +1,81 @@
+.controls {
+    display: grid;
+    gap: 16px;
+}
+
+.graph {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.guides {
+    stroke: var(--line);
+    stroke-width: 1;
+    /* 用于控制虚线的排列方式： 表示绘制 4 个单位的线段，再留出 4 个单位的间隔，循环重复。 */
+    stroke-dasharray: 4 4;
+}
+
+.guides line {
+    /* 当 SVG 跟随容器发生缩放时，保持描边的视觉宽度。 */
+    vector-effect: non-scaling-stroke;
+}
+
+.frameBox {
+    fill: var(--accent);
+}
+
+.frameLabel {
+    fill: var(--ink);
+    font: 13px var(--mono);
+}
+
+.distanceLabel {
+    fill: var(--ink-dim);
+    font: 12px var(--mono);
+}
+
+.originBox {
+    fill: none;
+    stroke: var(--ink-dim);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+    opacity: 0.5;
+    vector-effect: non-scaling-stroke;
+}
+
+.currentGraph {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.timelineTrack,
+.timelineProgress {
+    stroke-width: 4;
+    /* 用于控制线段两端的形状 */
+    stroke-linecap: round;
+}
+
+.timelineTrack {
+    stroke: var(--line);
+}
+
+.timelineProgress {
+    stroke: var(--accent);
+}
+
+.timelineNode {
+    fill: var(--accent);
+}
+
+.timelineLabel {
+    fill: var(--ink);
+    font: 12px var(--mono);
+}
+
+.progressIndicator {
+    fill: var(--accent);
+    stroke: var(--bg-soft);
+    stroke-width: 3;
+}

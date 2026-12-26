@@ -24,6 +24,12 @@ import FormShakeDemo from "./FormShakeDemo";
 import LoadingDotsDemo from "./LoadingDotsDemo";
 import CartFeedbackDemo from "./CartFeedbackDemo";
 
+// 文章：从关键帧到空间变换
+import TransformComparisonDemo from "./TransformComparisonDemo";
+import KeyframeStateDemo from "./KeyframeStateDemo";
+import CombinedTransformDemo from "./CombinedTransformDemo";
+import TranslateLabDemo from "./TranslateLabDemo";
+
 /**
  * Article demos are registered here once and then shared by the public article
  * renderer and the admin preview.
@@ -52,6 +58,11 @@ export const ARTICLE_DEMOS = {
   FormShakeDemo,
   LoadingDotsDemo,
   CartFeedbackDemo,
+
+  TransformComparisonDemo,
+  KeyframeStateDemo,
+  CombinedTransformDemo,
+  TranslateLabDemo,
 } as const;
 
 export type ArticleDemoName = keyof typeof ARTICLE_DEMOS;

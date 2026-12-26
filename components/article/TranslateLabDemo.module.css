@@ -1,0 +1,59 @@
+.controls {
+    display: grid;
+    gap: 16px;
+}
+
+.graph {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.gridLine {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.axis {
+    stroke: var(--ink-faint);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 5;
+}
+
+.axis line {
+    vector-effect: non-scaling-stroke;
+}
+
+.axisLabel {
+    fill: var(--ink-dim);
+    font: 12px var(--mono);
+}
+
+.originBox {
+    fill: none;
+    stroke: var(--ink-dim);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+    opacity: 0.5;
+    vector-effect: non-scaling-stroke;
+}
+
+.box {
+    fill: var(--accent);
+    fill-opacity: 0.7;
+}
+
+.centerPoint {
+    fill: var(--bg);
+}
+
+.translateGuide {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-dasharray: 5 3;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
