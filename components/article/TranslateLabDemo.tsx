@@ -8,6 +8,8 @@ import ArticleDemo from "./ArticleDemo";
 import { DemoRangeControl } from "./DemoControls";
 
 import styles from "./TranslateLabDemo.module.css";
+import TransformBox from "./TransformBox";
+import TransformAxes from "./TransformAxes";
 
 const DEMO_ID = DEMO_IDS.translateLab;
 
@@ -26,7 +28,6 @@ const HALF_HEIGHT = GRAPH_HEIGHT / 2;
 const GRID_SIZE = 20;
 
 const BOX_SIZE = 50;
-const HALF_BOX_SIZE = BOX_SIZE / 2;
 const BOX_RADIUS = 5;
 
 export default function TranslateLabDemo() {
@@ -123,32 +124,16 @@ export default function TranslateLabDemo() {
                 />
 
                 {/* 坐标轴 */}
-                <g className={styles.axis}>
-                    {/* X 轴 */}
-                    <line
-                        x1={-HALF_WIDTH}
-                        y1={0}
-                        x2={HALF_WIDTH}
-                        y2={0}
-                    />
-
-                    {/* Y 轴 */}
-                    <line
-                        x1={0}
-                        y1={-HALF_HEIGHT}
-                        x2={0}
-                        y2={HALF_HEIGHT}
-                    />
-                </g>
+                <TransformAxes
+                    halfWidth={HALF_WIDTH}
+                    halfHeight={HALF_HEIGHT}
+                />
 
                 {/* 元素初始位置 */}
-                <rect
-                    className={styles.originBox}
-                    x={-HALF_BOX_SIZE}
-                    y={-HALF_BOX_SIZE}
-                    width={BOX_SIZE}
-                    height={BOX_SIZE}
-                    rx={BOX_RADIUS}
+                <TransformBox
+                    size={BOX_SIZE}
+                    radius={BOX_RADIUS}
+                    variant="origin"
                 />
 
                 {/* 位移辅助线 */}
@@ -159,13 +144,9 @@ export default function TranslateLabDemo() {
 
                 {/* 实时位移元素 */}
                 <g transform={`translate(${x} ${y})`}>
-                    <rect
-                        className={styles.box}
-                        x={-HALF_BOX_SIZE}
-                        y={-HALF_BOX_SIZE}
-                        width={BOX_SIZE}
-                        height={BOX_SIZE}
-                        rx={BOX_RADIUS}
+                    <TransformBox
+                        size={BOX_SIZE}
+                        radius={BOX_RADIUS}
                     />
 
                     <circle

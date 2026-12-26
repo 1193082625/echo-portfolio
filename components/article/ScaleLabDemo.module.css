@@ -1,0 +1,27 @@
+.controls {
+    display: grid;
+    gap: 16px;
+}
+
+.graph {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.innerCircle,
+.cross {
+    fill: none;
+    stroke: var(--bg);
+    stroke-width: 2;
+}
+
+.scaleCenter {
+    fill: var(--bg);
+    stroke: var(--accent);
+    stroke-width: 1;
+}
+
+.directionMarker {
+    fill: var(--bg);
+}

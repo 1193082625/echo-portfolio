@@ -17,6 +17,9 @@ export const DEMO_IDS = {
     keyframeState: "keyframe_state",
     combinedTransform: "combined_transform",
     translateLab: "translate_lab",
+    rotateLab: "rotate_lab",
+    scaleLab: "scale_lab",
+    skewLab: "skew_lab",
 } as const;
 
 export type DemoId = (typeof DEMO_IDS)[keyof typeof DEMO_IDS];

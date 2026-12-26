@@ -31,20 +31,6 @@
     font: 12px var(--mono);
 }
 
-.originBox {
-    fill: none;
-    stroke: var(--ink-dim);
-    stroke-width: 1;
-    stroke-dasharray: 4 4;
-    opacity: 0.5;
-    vector-effect: non-scaling-stroke;
-}
-
-.box {
-    fill: var(--accent);
-    fill-opacity: 0.7;
-}
-
 .centerPoint {
     fill: var(--bg);
 }

@@ -1,0 +1,16 @@
+.controls {
+    display: grid;
+    gap: 16px;
+}
+
+.preview {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+
+    min-height: 200px;
+
+    color: var(--ink-dim);
+    font: 14px var(--mono);
+}

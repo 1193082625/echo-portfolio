@@ -1,0 +1,47 @@
+.graph {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.dial {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.tick {
+    stroke: var(--ink-faint);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.axis {
+    stroke: var(--line);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+}
+
+.axis line {
+    vector-effect: non-scaling-stroke;
+}
+
+.angleLabel {
+    fill: var(--ink-dim);
+    font: 11px var(--mono);
+}
+
+.directionArrow {
+    fill: none;
+    stroke: var(--bg);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rotationCenter {
+    fill: var(--bg);
+    stroke: var(--accent);
+    stroke-width: 1;
+}
