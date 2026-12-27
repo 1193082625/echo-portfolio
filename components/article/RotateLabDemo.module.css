@@ -17,19 +17,9 @@
     vector-effect: non-scaling-stroke;
 }
 
-.axis {
-    stroke: var(--line);
-    stroke-width: 1;
-    stroke-dasharray: 4 4;
-}
-
-.axis line {
-    vector-effect: non-scaling-stroke;
-}
-
 .angleLabel {
     fill: var(--ink-dim);
-    font: 11px var(--mono);
+    font: 14px var(--mono);
 }
 
 .directionArrow {

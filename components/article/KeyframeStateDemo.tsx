@@ -19,8 +19,8 @@ const BOX_SIZE = 32;
 const CURRENT_Y = 44;
 const CURRENT_BOX_SIZE = 36;
 
-const TIMELINE_START_X = 24;
-const TIMELINE_END_X = 376;
+const TIMELINE_START_X = 28;
+const TIMELINE_END_X = 372;
 const TIMELINE_Y = 20;
 
 const DEMO_ID = DEMO_IDS.keyframeState;
@@ -166,7 +166,7 @@ export default function KeyframeStateDemo() {
                     <g key={frame.y}>
                         <text
                             className={styles.frameLabel}
-                            x={8}
+                            x={2}
                             y={frame.y}
                             dominantBaseline="middle"
                         >
@@ -236,7 +236,7 @@ export default function KeyframeStateDemo() {
             </svg>
             <svg
                 className={styles.graph}
-                viewBox="0 -12 400 72"
+                viewBox="0 -14 400 76"
                 role="img"
                 aria-label={`当前动画进度为 ${progress}%，中间关键帧位于 ${middleFrame}%`}
             >
@@ -263,7 +263,7 @@ export default function KeyframeStateDemo() {
 
                     const isMiddleFrame = frame.progress === middleFrame;
                 
-                    const isNearEdge = frame.progress < 12 || frame.progress > 88;
+                    const isNearEdge = frame.progress < 16 || frame.progress > 84;
                 
                     const labelY = isMiddleFrame && isNearEdge ? 0 : 46;
 

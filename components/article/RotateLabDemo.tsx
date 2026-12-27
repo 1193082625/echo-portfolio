@@ -22,7 +22,7 @@ const HALF_WIDTH = GRAPH_WIDTH / 2;
 const HALF_HEIGHT = GRAPH_HEIGHT / 2;
 
 // 圆形半径
-const RADIUS = 90;
+const RADIUS = 86;
 // 刻度线长度
 const TICK_LENGTH = 6;
 // 相邻刻度之间的角度

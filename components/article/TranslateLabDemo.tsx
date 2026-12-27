@@ -25,6 +25,8 @@ const GRAPH_HEIGHT = 220;
 const HALF_WIDTH = GRAPH_WIDTH / 2;
 const HALF_HEIGHT = GRAPH_HEIGHT / 2;
 
+// 为轴名预留网格外的空间，避免方块移动到边缘时盖住文字。
+const LABEL_GUTTER = 16;
 const GRID_SIZE = 20;
 
 const BOX_SIZE = 50;
@@ -91,7 +93,12 @@ export default function TranslateLabDemo() {
         >
             <svg
                 className={styles.graph}
-                viewBox={`${-HALF_WIDTH} ${-HALF_HEIGHT} ${GRAPH_WIDTH} ${GRAPH_HEIGHT}`}
+                viewBox={[
+                    -HALF_WIDTH - LABEL_GUTTER,
+                    -HALF_HEIGHT - LABEL_GUTTER,
+                    GRAPH_WIDTH + 2 * LABEL_GUTTER,
+                    GRAPH_HEIGHT + 2 * LABEL_GUTTER,
+                ].join(" ")}
                 role="img"
                 aria-label={`二维坐标系，X 轴正方向向右，Y 轴正方向向下。当前元素 X 轴位移 ${x} 像素，Y 轴位移 ${y} 像素。`}
             >
@@ -160,16 +167,19 @@ export default function TranslateLabDemo() {
                 {/* 坐标轴名称 */}
                 <g className={styles.axisLabel}>
                     <text
-                        x={HALF_WIDTH - 10}
-                        y={-8}
-                        textAnchor="end"
+                        x={HALF_WIDTH + LABEL_GUTTER / 2}
+                        y={0}
+                        textAnchor="middle"
+                        dominantBaseline="middle"
                     >
                         X
                     </text>
 
                     <text
-                        x={8}
-                        y={HALF_HEIGHT - 8}
+                        x={0}
+                        y={HALF_HEIGHT + LABEL_GUTTER / 2}
+                        textAnchor="middle"
+                        dominantBaseline="middle"
                     >
                         Y
                     </text>

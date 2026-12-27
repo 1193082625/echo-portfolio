@@ -16,16 +16,6 @@
     vector-effect: non-scaling-stroke;
 }
 
-.axis {
-    stroke: var(--ink-faint);
-    stroke-width: 1.5;
-    stroke-dasharray: 5 5;
-}
-
-.axis line {
-    vector-effect: non-scaling-stroke;
-}
-
 .axisLabel {
     fill: var(--ink-dim);
     font: 12px var(--mono);

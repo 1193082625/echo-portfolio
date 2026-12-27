@@ -1,0 +1,31 @@
+.originGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.graph {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.originCross {
+    fill: none;
+    stroke: var(--demo-red);
+    stroke-width: 1.5;
+}
+
+.originPoint {
+    fill: var(--demo-red);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+}
+
+.originHint {
+    margin-top: 12px;
+    text-align: center;
+    color: var(--ink-dim);
+    font-size: 13px;
+    line-height: 1.6;
+}

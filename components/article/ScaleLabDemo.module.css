@@ -9,11 +9,11 @@
     height: auto;
 }
 
-.innerCircle,
-.cross {
+.innerCircle {
     fill: none;
     stroke: var(--bg);
-    stroke-width: 2;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
 }
 
 .scaleCenter {

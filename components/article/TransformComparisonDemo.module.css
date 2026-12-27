@@ -114,9 +114,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .single,
+    .single {
+        transform: translateX(var(--motion-distance));
+    }
+
     .combined {
-        animation-play-state: paused;
-        animation-delay: calc(var(--motion-duration) * -0.25);
+        transform:
+            translateX(var(--motion-distance))
+            rotate(180deg)
+            scale(1.3);
     }
 }

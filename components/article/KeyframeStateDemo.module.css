@@ -7,6 +7,7 @@
     display: block;
     width: 100%;
     height: auto;
+    container-type: inline-size;
 }
 
 .guides {
@@ -78,4 +79,13 @@
     fill: var(--accent);
     stroke: var(--bg-soft);
     stroke-width: 3;
+}
+
+/* 400 单位的画布在窄屏下会连同文字一起缩小。 */
+@container (max-width: 355px) {
+    .frameLabel,
+    .distanceLabel,
+    .timelineLabel {
+        font-size: 18px;
+    }
 }

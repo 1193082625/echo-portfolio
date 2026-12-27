@@ -32,6 +32,10 @@ import TranslateLabDemo from "./TranslateLabDemo";
 import RotateLabDemo from "./RotateLabDemo";
 import ScaleLabDemo from "./ScaleLabDemo";
 import SkewLabDemo from "./SkewLabDemo";
+import TransformOriginLabDemo from "./TransformOriginLabDemo";
+import TransformOrderDemo from "./TransformOrderDemo";
+import CardEnterDemo from "./CardEnterDemo";
+import RotationComparisonDemo from "./RotationComparisonDemo";
 
 /**
  * Article demos are registered here once and then shared by the public article
@@ -69,6 +73,10 @@ export const ARTICLE_DEMOS = {
   RotateLabDemo,
   ScaleLabDemo,
   SkewLabDemo,
+  TransformOriginLabDemo,
+  TransformOrderDemo,
+  CardEnterDemo,
+  RotationComparisonDemo,
 } as const;
 
 export type ArticleDemoName = keyof typeof ARTICLE_DEMOS;

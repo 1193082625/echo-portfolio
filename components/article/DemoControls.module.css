@@ -119,6 +119,12 @@
     outline-offset: 3px;
 }
 
+.action[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+}
+
 .selectControl {
     position: relative;
     display: flex;

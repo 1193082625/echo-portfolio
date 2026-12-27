@@ -141,6 +141,7 @@ export default function ScaleLabDemo() {
                     <TransformBox
                         size={BOX_SIZE}
                         radius={BOX_RADIUS}
+                        crossHalfSize={CROSS_SIZE}
                     />
 
                     <circle
@@ -148,14 +149,6 @@ export default function ScaleLabDemo() {
                         cx={0}
                         cy={0}
                         r={CIRCLE_RADIUS}
-                    />
-
-                    <path
-                        className={styles.cross}
-                        d={`
-                            M ${-CROSS_SIZE} 0 H ${CROSS_SIZE}
-                            M 0 ${-CROSS_SIZE} V ${CROSS_SIZE}
-                        `}
                     />
 
                     {/* 镜像方向标记 */}

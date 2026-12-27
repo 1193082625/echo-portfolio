@@ -3,14 +3,15 @@
     gap: 16px;
 }
 
-.preview {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 24px;
+.graph {
+    display: block;
+    width: 100%;
+    height: auto;
+}
 
-    min-height: 200px;
 
+.hint {
     color: var(--ink-dim);
-    font: 14px var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
 }

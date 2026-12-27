@@ -1,0 +1,82 @@
+.scene {
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    height: 160px;
+}
+
+.card {
+    --motion-duration: 3s;
+
+    display: grid;
+    place-items: center;
+
+    width: min(100px, 64%);
+    aspect-ratio: 5 / 6;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        var(--demo-blue),
+        var(--accent)
+    );
+
+    color: var(--bg);
+    font: 700 24px/1 var(--sans);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+    animation-duration: var(--motion-duration);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+.title {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@keyframes rotate2D {
+    0%, 100% {
+        transform: rotate(-30deg);
+    }
+
+    50% {
+        transform: rotate(30deg);
+    }
+}
+
+.scene[data-dimension="2D"] .card {
+    animation-name: rotate2D;
+}
+
+.scene[data-dimension="3D"] {
+    perspective: 600px;
+}
+
+.scene[data-dimension="3D"] .card {
+    animation-name: rotate3D;
+}
+
+@keyframes rotate3D {
+    0%, 100% {
+        transform: rotateY(-30deg);
+    }
+
+    50% {
+        transform: rotateY(30deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scene[data-dimension="2D"] .card {
+        transform: rotate(30deg);
+    }
+
+    .scene[data-dimension="3D"] .card {
+        transform: rotateY(30deg);
+    }
+}

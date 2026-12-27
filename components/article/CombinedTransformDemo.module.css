@@ -63,7 +63,6 @@
 
 @media (prefers-reduced-motion: reduce) {
     .box {
-        animation-play-state: paused;
-        animation-delay: calc(var(--motion-duration) * -0.25);
+        transform: var(--target-transform);
     }
 }
