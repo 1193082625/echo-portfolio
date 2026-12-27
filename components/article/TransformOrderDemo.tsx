@@ -210,7 +210,7 @@ export default function TransformOrderDemo() {
 
     return (
         <ArticleDemo
-            number={9}
+            number={10}
             demoId={DEMO_ID}
             title="变换顺序对比实验"
             description="两个元素使用相同的参数，仅交换变换函数的书写顺序。"

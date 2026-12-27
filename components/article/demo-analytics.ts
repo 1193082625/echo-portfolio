@@ -20,6 +20,7 @@ export const DEMO_IDS = {
     rotateLab: "rotate_lab",
     scaleLab: "scale_lab",
     skewLab: "skew_lab",
+    transformOriginComparison: "transform_origin_comparison",
     transformOriginLab: "transform_origin_lab",
     transformOrder: "transform_order",
     cardEnter: "card_enter",

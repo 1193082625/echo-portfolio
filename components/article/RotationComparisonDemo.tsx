@@ -24,7 +24,7 @@ function RotationCard({ dimension }: RotationCardProps) {
 export default function RotationComparisonDemo() {
     return (
         <ArticleDemo
-            number={11}
+            number={12}
             demoId={DEMO_IDS.rotationComparison}
             title="二维旋转与三维旋转对比"
             description="二维旋转与三维旋转具有不同的视觉表现。"

@@ -1,0 +1,68 @@
+.scene {
+    --pin-y: 12px;
+
+    position: relative;
+    width: 100%;
+    height: 160px;
+    container-type: inline-size;
+}
+
+.rod,
+.pin {
+    position: absolute;
+    top: var(--pin-y);
+    left: 50%;
+    translate: -50% 0;
+}
+
+.rod {
+    /* 给顶部旋转时的摆球留出横向空间。 */
+    height: min(120px, 75cqi);
+    width: 5px;
+    background: var(--ink-faint);
+    transform-origin: center center;
+    animation: swing 1.5s ease-in-out infinite alternate;
+}
+
+.rod[data-origin="top"] {
+    transform-origin: center top;
+}
+
+/* 摆球跟随摆杆，固定圆点独立于旋转元素。 */
+.rod::after,
+.pin {
+    border-radius: 50%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+}
+
+.rod::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: min(34px, 24cqi);
+    background: var(--accent);
+}
+
+.pin {
+    width: 14px;
+    background: var(--ink-dim);
+}
+
+@keyframes swing {
+    from {
+        transform: rotate(-18deg);
+    }
+
+    to {
+        transform: rotate(18deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rod {
+        animation: none;
+        transform: rotate(18deg);
+    }
+}

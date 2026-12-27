@@ -32,6 +32,7 @@ import TranslateLabDemo from "./TranslateLabDemo";
 import RotateLabDemo from "./RotateLabDemo";
 import ScaleLabDemo from "./ScaleLabDemo";
 import SkewLabDemo from "./SkewLabDemo";
+import TransformOriginComparisonDemo from "./TransformOriginComparisonDemo";
 import TransformOriginLabDemo from "./TransformOriginLabDemo";
 import TransformOrderDemo from "./TransformOrderDemo";
 import CardEnterDemo from "./CardEnterDemo";
@@ -73,6 +74,7 @@ export const ARTICLE_DEMOS = {
   RotateLabDemo,
   ScaleLabDemo,
   SkewLabDemo,
+  TransformOriginComparisonDemo,
   TransformOriginLabDemo,
   TransformOrderDemo,
   CardEnterDemo,

@@ -148,7 +148,7 @@ export default function CardEnterDemo() {
 
     return (
         <ArticleDemo
-            number={10}
+            number={11}
             demoId={DEMO_ID}
             title="卡片入场动画实验室"
             description="尝试开启或关闭不同的变换方式，观察它们对卡片入场效果的影响。"
