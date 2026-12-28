@@ -10,7 +10,7 @@ import { DemoResetButton } from "./DemoControls";
 import styles from './ArticleDemo.module.css';
 
 interface ArticleDemoProps {
-    number: number;
+    number?: number;
     demoId?: DemoId;
     title: string;
     description?: string;
@@ -19,6 +19,7 @@ interface ArticleDemoProps {
     code?: ReactNode;
     codeLanguage?: string;
     codeTitle?: string;
+    codeCollapsible?: boolean;
     footer?: ReactNode;
     onReset?: () => void;
     resetLabel?: string;
@@ -34,6 +35,7 @@ export default function ArticleDemo({
     code,
     codeLanguage = "css",
     codeTitle,
+    codeCollapsible,
     footer,
     onReset,
     resetLabel,
@@ -74,7 +76,9 @@ export default function ArticleDemo({
     return (
         <section ref={demoRef} className={styles.root} data-demo-id={demoId}>
             <header className={styles.header}>
-                <p className={styles.kicker}>DEMO {String(number).padStart(2, "0")}</p>
+                {number !== undefined && (
+                    <p className={styles.kicker}>DEMO {String(number).padStart(2, "0")}</p>
+                )}
                 <h3 className={styles.title}>{title}</h3>
                 {description ? <p className={styles.description}>{description}</p> : null}
             </header>
@@ -112,6 +116,7 @@ export default function ArticleDemo({
                             code={code}
                             language={codeLanguage}
                             title={codeTitle}
+                            collapsible={codeCollapsible}
                             onCopied={handleCodeCopied}
                         />
                     ) : (

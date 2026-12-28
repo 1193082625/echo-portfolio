@@ -19,3 +19,17 @@
 .item + .item {
     border-left: 1px solid var(--line);
 }
+
+.compare[data-label-position="top"] .item {
+    justify-content: flex-start;
+    gap: 8px;
+    padding-block: 0;
+}
+
+.compare[data-label-position="top"] .item + .item {
+    border-left: 0;
+}
+
+.compare[data-hide-divider="true"] .item + .item {
+    border-left: 0;
+}

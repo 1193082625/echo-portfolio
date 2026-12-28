@@ -6,6 +6,8 @@ interface DemoComparisonProps {
     right: ReactNode,
     leftLabel: string;
     rightLabel: string;
+    labelPosition?: "top" | "bottom";
+    hideDivider?: boolean;
 }
 
 export default function DemoComparison({
@@ -13,17 +15,21 @@ export default function DemoComparison({
     right,
     leftLabel,
     rightLabel,
+    labelPosition = "bottom",
+    hideDivider = false,
 }: DemoComparisonProps) {
     return (
-        <div className={styles.compare}>
+        <div className={styles.compare} data-label-position={labelPosition} data-hide-divider={hideDivider}>
             <div className={styles.item}>
+                {labelPosition === "top" && <span>{leftLabel}</span>}
                 {left}
-                <span>{leftLabel}</span>
+                {labelPosition === "bottom" && <span>{leftLabel}</span>}
             </div>
 
             <div className={styles.item}>
+                {labelPosition === "top" && <span>{rightLabel}</span>}
                 {right}
-                <span>{rightLabel}</span>
+                {labelPosition === "bottom" && <span>{rightLabel}</span>}
             </div>
         </div>
     )

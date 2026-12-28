@@ -18,7 +18,7 @@ function Pendulum({ origin }: { origin: "center" | "top" }) {
 export default function TransformOriginComparisonDemo() {
     return (
         <ArticleDemo
-            number={8}
+            number={9}
             demoId={DEMO_IDS.transformOriginComparison}
             title="变换原点对比"
             description="两个钟摆使用相同的旋转动画。左侧摆杆围绕中心转动，右侧摆杆的顶端始终固定在圆点上。"

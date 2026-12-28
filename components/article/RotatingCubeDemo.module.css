@@ -1,0 +1,31 @@
+.scene {
+    display: grid;
+    place-items: center;
+    min-height: 280px;
+    perspective: 600px;
+    background-image:
+        linear-gradient(to right, var(--line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 26px 26px;
+    background-position: center;
+}
+
+.cube {
+    --edge: 104px;
+    --face-distance: calc(var(--edge) / 2);
+    --cube-face-opacity: 100%;
+    --cube-backface: hidden;
+    --spin-tilt: -25deg;
+    --spin-start: 15deg;
+
+    position: relative;
+    width: var(--edge);
+    height: var(--edge);
+    transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .playbackControls {
+        display: none;
+    }
+}

@@ -181,6 +181,18 @@ export function DemoActionButton({
     )
 }
 
+export function DemoThemeButton({
+    isLight,
+    onToggle,
+}: {
+    isLight: boolean;
+    onToggle: () => void;
+}) {
+    return (
+        <DemoActionButton aria-pressed={isLight} onClick={onToggle}>主题切换</DemoActionButton>
+    )
+}
+
 export function DemoActions({
     children
 }: {
@@ -192,6 +204,7 @@ export function DemoActions({
         </div>
     )
 }
+
 
 export default function DemoControls({
     durationMs,

@@ -1,0 +1,27 @@
+.root {
+    --axis-x: var(--demo-red, #f87171);
+    --axis-y: #4ade80;
+    --axis-z: var(--demo-blue, #60a5fa);
+}
+
+.root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #fff;
+    --bg-soft: #fff;
+    --ink: #16181d;
+    --ink-dim: #50545c;
+    --ink-faint: #62666e;
+    --accent: #2356d7;
+    --line: #e3e5e9;
+    --demo-code-bg: #f7f8fa;
+    --demo-code-ink: var(--ink);
+    --axis-x: #e24b4b;
+    --axis-y: #278545;
+    --axis-z: #2563eb;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+}

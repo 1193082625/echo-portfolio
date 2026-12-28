@@ -1,0 +1,22 @@
+.spin {
+    transform: rotateX(var(--spin-tilt)) rotateY(var(--spin-start));
+    animation: cube-spin 8s linear infinite;
+}
+
+@keyframes cube-spin {
+    from {
+        transform: rotateX(var(--spin-tilt)) rotateY(var(--spin-start));
+    }
+
+    to {
+        transform:
+            rotateX(var(--spin-tilt))
+            rotateY(calc(var(--spin-start) + 1turn));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spin {
+        animation: none;
+    }
+}

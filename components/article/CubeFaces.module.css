@@ -1,0 +1,24 @@
+
+.face {
+    --face-color: var(--demo-blue);
+
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 75%);
+    background: color-mix(
+        in srgb,
+        var(--face-color) var(--cube-face-opacity, 78%),
+        transparent
+    );
+    backface-visibility: var(--cube-backface, visible);
+    color: #fff;
+    font: 700 14px/1 var(--sans);
+}
+
+.face[data-face="BACK"] { --face-color: #8b5cf6; }
+.face[data-face="LEFT"] { --face-color: #14b8a6; }
+.face[data-face="RIGHT"] { --face-color: #2563eb; }
+.face[data-face="TOP"] { --face-color: #0ea5e9; }
+.face[data-face="BOTTOM"] { --face-color: #64748b; }

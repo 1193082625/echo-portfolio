@@ -1,0 +1,40 @@
+.scene{
+    display: grid;
+    place-items: center;
+    min-height: 198px;
+    border-radius: 8px;
+    background: color-mix(in srgb, car(--bg-soft) 94%, var(--ink));
+    perspective: 600px;
+}
+
+.card {
+    display: grid;
+    place-items: center;
+    width: 100px;
+    height: 132px;
+    border: 1px solid var(--demo-blue);
+    border-radius: 8px;
+    background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--demo-blue) 35%, var(--bg)),
+        color-mix(in srgb, var(--demo-blue) 65%, var(--bg))
+    );
+    color: var(--ink);
+    font: 700 28px/1 var(--sans);
+}
+
+.note {
+    margin-top: 12px;
+    color: var(--ink-dim);
+    font: 14px/1.5 var(--sans);
+}
+
+[data-theme="light"] .scene {
+    background: #f3f4f6;
+}
+
+[data-theme="light"] .card {
+    border-color: #5083fa;
+    background: linear-gradient(to bottom, #94c4f7, #d6e8fc);
+    color: #1e40af;
+}

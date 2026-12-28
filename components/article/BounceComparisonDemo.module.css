@@ -1,0 +1,89 @@
+.stage {
+    --floor-offset: 20px;
+    --stage-bg: color-mix(in srgb, var(--bg-soft) 94%, var(--ink));
+
+    position: relative;
+    width: calc(100% - 14px);
+    height: 170px;
+    border-radius: 8px;
+    background: var(--stage-bg);
+}
+
+[data-theme="light"] .stage {
+    --stage-bg: #f3f3f5;
+}
+
+.stage::after {
+    content: "";
+    position: absolute;
+    inset: auto 12% var(--floor-offset);
+    height: 1px;
+    background: var(--ink-faint);
+}
+
+.ball {
+    position: absolute;
+    left: calc(50% - 16px);
+    bottom: var(--floor-offset);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #8bbcff, #3479ed 78%);
+    transform-origin: center bottom;
+}
+
+.mechanical .ball {
+    animation: mechanical-bounce 1.2s linear infinite;
+}
+
+.natural .ball {
+    animation: natural-bounce 3.6s infinite;
+}
+
+@keyframes mechanical-bounce {
+    0%, 100% {
+        transform: translateY(-96px);
+    }
+
+    50% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes natural-bounce {
+    0% {
+        transform: translateY(-96px);
+        animation-timing-function: ease-in;
+    }
+
+    22% {
+        transform: translateY(0) scale(1.22, 0.76);
+        animation-timing-function: ease-out;
+    }
+
+    38% {
+        transform: translateY(-48px);
+        animation-timing-function: ease-in;
+    }
+
+    53% {
+        transform: translateY(0) scale(1.13, 0.86);
+        animation-timing-function: ease-out;
+    }
+
+    64% {
+        transform: translateY(-18px);
+        animation-timing-function: ease-in;
+    }
+
+    76%, 100% {
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mechanical .ball,
+    .natural .ball {
+        animation: none;
+    }
+}

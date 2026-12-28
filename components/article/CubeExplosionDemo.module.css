@@ -1,0 +1,50 @@
+.scene {
+    --grid-line: var(--line);
+
+    display: grid;
+    place-items: center;
+    min-height: 300px;
+    perspective: 600px;
+    background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 26px 26px;
+    background-position: center;
+}
+
+.cube {
+    --edge: 80px;
+    --face-distance: calc(var(--edge) / 2 + var(--separation));
+
+    position: relative;
+    width: var(--edge);
+    height: var(--edge);
+    transform-style: preserve-3d;
+}
+
+.actions {
+    margin-top: 14px;
+}
+
+.actions button {
+    flex: 1 1 120px;
+    min-height: 40px;
+}
+
+.note {
+    margin-top: 12px;
+    color: var(--ink-dim);
+    font: 14px/1.5 var(--sans);
+}
+
+[data-theme="light"] .scene {
+    --grid-line: #e7ebf0;
+    background-color: #fafafa;
+}
+
+[data-theme="light"] .actions button[aria-pressed="true"] {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: 600;
+}

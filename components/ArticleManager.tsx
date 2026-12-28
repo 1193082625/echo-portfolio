@@ -19,6 +19,7 @@ import { ARTICLE_DEMOS, type ArticleDemoName } from "@/components/article/articl
 import ArticleCodeBlock from "./article/ArticleCodeBlock";
 
 import { AnimationQuizProvider } from "./article/AnimationQuizContext";
+import ArticleThemeShell from "./article/ArticleThemeShell";
 
 type Status = "draft" | "published" | "offline" | "deleted";
 interface ArticleListItem {
@@ -437,7 +438,7 @@ export default function ArticleManager({ token, toast, onUnauthorized }: Article
         </div>
       </div>
 
-      <article className="article-detail">
+      <ArticleThemeShell className="article-detail">
         <header className="article-detail-header">
           <span className={`article-status ${currentArticle.status}`}>{STATUS_TEXT[currentArticle.status]}</span>
           <h2>{draft.title}</h2>
@@ -453,7 +454,7 @@ export default function ArticleManager({ token, toast, onUnauthorized }: Article
         <div className="article-body article-detail-body">
             <ArticlePreviewContent key={currentArticle.id} content={draft.content} />
         </div>
-      </article>
+      </ArticleThemeShell>
     </section>
   );
 
@@ -473,7 +474,7 @@ export default function ArticleManager({ token, toast, onUnauthorized }: Article
           <label>摘要<textarea value={draft.excerpt} onChange={(e) => change("excerpt", e.target.value)} placeholder="用于列表与 SEO 的简短摘要" /></label>
           <label>正文（Markdown）<textarea ref={contentInputRef} className="article-content-input" value={draft.content} onChange={(e) => change("content", e.target.value)} placeholder="从这里开始写…" /><span className="upload-actions"><button type="button" onClick={() => inlineImageInputRef.current?.click()} disabled={uploading}>{uploading ? "上传中…" : "上传并插入图片"}</button><input ref={inlineImageInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={(e) => { insertImage(e.target.files?.[0]); e.currentTarget.value = ""; }} hidden /></span></label>
         </div>
-        <aside className="article-preview">
+        <ArticleThemeShell as="aside" className="article-preview">
           <p className="preview-label">实时内容预览</p>
           <span>{draft.tag || "未分类"}</span><h2>{draft.title || "文章标题"}</h2><p>{draft.date} / {draft.read || "阅读时长"}</p>
           {draft.cover && <img className="preview-cover" src={draft.cover} alt="封面预览" />}
@@ -484,7 +485,7 @@ export default function ArticleManager({ token, toast, onUnauthorized }: Article
                   content={draft.content || "正文预览会显示在这里。"}
               />
           </div>
-        </aside>
+        </ArticleThemeShell>
       </div>
     </section>
   );

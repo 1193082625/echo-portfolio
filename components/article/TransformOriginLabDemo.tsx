@@ -160,7 +160,7 @@ transform: rotate(${angle}deg) scale(${scale.toFixed(1)});`;
 
     return (
         <ArticleDemo
-            number={9}
+            number={8}
             demoId={DEMO_ID}
             title="变换原点实验室"
             description="选择不同的变换原点，观察元素旋转和缩放时的位置变化。"

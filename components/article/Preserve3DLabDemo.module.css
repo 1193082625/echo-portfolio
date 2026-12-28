@@ -1,0 +1,84 @@
+.scene {
+    --grid-line: var(--line);
+
+    display: grid;
+    place-items: center;
+    min-height: 240px;
+    perspective: 600px;
+    background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 26px 26px;
+    background-position: center;
+}
+
+.group {
+    position: relative;
+    width: 100px;
+    height: 120px;
+}
+
+.plane {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--plane-color);
+    background: color-mix(in srgb, var(--plane-color) 24%, transparent);
+    color: var(--ink);
+    font: 600 13px/1 var(--sans);
+}
+
+.plane[data-tone="back"] {
+    --plane-color: var(--demo-blue);
+}
+
+.plane[data-tone="center"] {
+    --plane-color: var(--ink-faint);
+    border-style: dashed;
+    background: transparent;
+}
+
+.plane[data-tone="front"] {
+    --plane-color: var(--demo-orange);
+}
+
+.modeControls {
+    margin-bottom: 16px;
+}
+
+.modeControls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+}
+
+.note {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--demo-code-bg, var(--bg));
+    color: var(--ink);
+    font: 14px/1.5 var(--sans);
+}
+
+[data-theme="light"] .scene {
+    --grid-line: #e7ebf0;
+    background-color: #fafafa;
+}
+
+[data-theme="light"] .plane[data-tone="back"] {
+    --plane-color: #528bfa;
+    color: #2456c3;
+}
+
+[data-theme="light"] .plane[data-tone="front"] {
+    --plane-color: #fb8744;
+    color: #a43c14;
+}
+
+[data-theme="light"] .plane[data-tone="center"] {
+    --plane-color: #8793a4;
+}

@@ -1,0 +1,131 @@
+.scene {
+    display: grid;
+    min-height: 240px;
+    place-items: center;
+    perspective: 600px;
+
+    --plane-size: 110px;
+    --grid-size: 26px;
+    --grid-line: var(--line);
+
+    position: relative;
+    background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+    background-position: center;
+}
+
+.plane {
+    display: grid;
+    width: 110px;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid var(--demo-blue);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--demo-blue) 35%, transparent);
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.details {
+    display: grid;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.note {
+    color: var(--ink-dim);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.axisX,
+.axisY,
+.origin {
+    position: absolute;
+    pointer-events: none;
+}
+
+.axisX,
+.axisY {
+    font: 11px/1 var(--mono);
+}
+
+.axisX {
+    inset-inline: 8%;
+    top: 50%;
+    border-top: 1px solid currentColor;
+    color: var(--axis-x);
+    text-align: right;
+    padding-bottom: 3px;
+    transform: translateY(-100%);
+    border-top: 0;
+    border-bottom: 1px solid currentColor;
+}
+
+.axisY {
+    inset-block: 8%;
+    left: 50%;
+    display: flex;
+    align-items: flex-end;
+    padding-left: 5px;
+    border-left: 1px solid currentColor;
+    color: var(--axis-y);
+}
+
+.origin {
+    top: 50%;
+    left: 50%;
+    width: var(--plane-size);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 1px dashed var(--ink-faint);
+    border-radius: 6px;
+}
+.axisX {
+    padding-right: 10px;
+}
+
+.axisY {
+    padding-bottom: 8px;
+}
+
+.axisX::after,
+.axisY::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+}
+
+.axisX::after {
+    right: 0;
+    bottom: -5px;
+    transform: rotate(45deg);
+}
+
+.axisY::after {
+    bottom: 0;
+    left: -4px;
+    transform: rotate(135deg);
+}
+
+
+[data-theme="light"] .scene {
+    --grid-line: #e5eaf0;
+    --axis-x: #e24b4b;
+    --axis-y: #278545;
+}
+
+[data-theme="light"] .plane {
+    border-color: #5083fa;
+    background: linear-gradient(
+        145deg,
+        rgb(219 234 254 / 82%),
+        rgb(96 165 250 / 72%)
+    );
+    color: #1e40af;
+}

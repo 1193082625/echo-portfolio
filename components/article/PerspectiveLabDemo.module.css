@@ -1,0 +1,74 @@
+.scene {
+    position: relative
+    ;
+    display: grid;
+    place-items: center;
+    width: calc(100% - 16px);
+    min-height: 180px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--bg-soft) 88%, var(--ink));
+}
+
+.plane {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+    width: 84px;
+    aspect-ratio: 1;
+    border: 1px solid var(--demo-blue);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--demo-blue) 40%, var(--bg));
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.scales {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.scales dt {
+    color: var(--ink-dim);
+    font-size: 13px;
+}
+
+.scales dd {
+    margin: 6px 0 0;
+    color: var(--ink);
+    font: 600 18px/1.3 var(--mono);
+}
+
+.scales .projectedScale {
+    color: var(--accent);
+}
+
+.reference {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 84px;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border: 1px dashed var(--ink-faint);
+    border-radius: 4px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+[data-theme="light"] .scene {
+    min-height: 198px;
+    background: #f3f4f6;
+}
+
+[data-theme="light"] .plane {
+    border-color: #5083fa;
+    background: color-mix(in srgb, var(--demo-blue) 40%, white);
+    color: #1e40af;
+}
+
+[data-theme="light"] .reference {
+    border-color: #6d91ca;
+}

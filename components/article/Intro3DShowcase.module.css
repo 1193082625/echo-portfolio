@@ -1,0 +1,132 @@
+.showcase {
+    --showcase-stage: color-mix(in srgb, var(--bg-soft) 94%, var(--ink));
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-block: 24px;
+}
+
+[data-theme="light"] .showcase {
+    --showcase-stage: #f3f4f6;
+}
+
+.item {
+    min-width: 0;
+    margin: 0;
+    color: var(--ink);
+    text-align: center;
+    font: 13px/1.5 var(--sans);
+}
+
+.stage {
+    display: grid;
+    min-height: 160px;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--showcase-stage);
+    perspective: 500px;
+}
+
+.item figcaption {
+    margin-top: 10px;
+}
+
+.flipCard {
+    position: relative;
+    width: min(72px, 78%);
+    height: 98px;
+    transform-style: preserve-3d;
+    animation: intro-card-flip 4s ease-in-out infinite;
+}
+
+.flipFace {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #fff;
+    font: 700 24px/1 var(--sans);
+    backface-visibility: hidden;
+}
+
+.flipBack {
+    background: #bfdbfe;
+    color: #1e3a8a;
+    transform: rotateY(180deg);
+}
+
+@keyframes intro-card-flip {
+    0%, 20%, 100% {
+        transform: rotateY(0deg);
+    }
+
+    45%, 70% {
+        transform: rotateY(180deg);
+    }
+}
+
+.cube {
+    --edge: 54px;
+    --face-distance: calc(var(--edge) / 2);
+    --cube-face-opacity: 100%;
+    --cube-backface: hidden;
+    --spin-tilt: -22deg;
+    --spin-start: 12deg;
+
+    position: relative;
+    width: var(--edge);
+    aspect-ratio: 1;
+    transform-style: preserve-3d;
+}
+
+.cube [data-face] {
+    font-size: 0;
+}
+
+.carousel {
+    position: relative;
+    width: min(46px, 78%);
+    height: 64px;
+    transform-style: preserve-3d;
+    transform: rotateY(-72deg);
+    animation: intro-carousel-spin 8s linear infinite;
+}
+
+.carousel span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 4px;
+    background: linear-gradient(145deg, #bfdbfe, #3b82f6);
+    color: #1e3a8a;
+    font: 700 13px/1 var(--sans);
+    backface-visibility: hidden;
+}
+
+@keyframes intro-carousel-spin {
+    from {
+        transform: rotateY(-72deg);
+    }
+
+    to {
+        transform: rotateY(288deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flipCard {
+        animation: none;
+    }
+
+    .carousel span {
+        animation: none;
+    }
+    
+    .carousel {
+        animation: none;
+    }
+}

@@ -85,8 +85,8 @@
     padding: 16px;
     border: 1px solid var(--line);
     border-radius: 8px;
-    background: rgba(0, 0,0, 0.2);
-    color: var(--paper-cream);
+    background: var(--demo-code-bg, rgba(0, 0, 0, 0.2));
+    color: var(--demo-code-ink, var(--paper-cream));
     font: 12px/1.7 var(--mono);
     white-space: pre-wrap;
 }
@@ -98,8 +98,8 @@
     border: 0;
     border-radius: 0;
 
-    background: rgba(0, 0, 0, 0.16);
-    color: var(--paper-cream);
+    background: var(--demo-code-bg, rgba(0, 0, 0, 0.16));
+    color: var(--demo-code-ink, var(--paper-cream));
 
     font: 13px/1.8 var(--mono);
     white-space: pre;

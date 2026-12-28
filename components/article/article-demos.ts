@@ -38,6 +38,20 @@ import TransformOrderDemo from "./TransformOrderDemo";
 import CardEnterDemo from "./CardEnterDemo";
 import RotationComparisonDemo from "./RotationComparisonDemo";
 
+// 文章：如何用 CSS 打造立体空间感？
+import Transform3DLabDemo from "./Transform3DLabDemo";
+import PerspectiveLabDemo from "./PerspectiveLabDemo";
+import PerspectiveOriginDemo from "./PerspectiveOriginDemo";
+import Preserve3DLabDemo from "./Preserve3DLabDemo";
+import BackfaceVisibilityDemo from "./BackfaceVisibilityDemo";
+import FlipCardDemo from "./FlipCardDemo";
+import CubeExplosionDemo from "./CubeExplosionDemo";
+import RotatingCubeDemo from "./RotatingCubeDemo";
+import Intro3DShowcase from "./Intro3DShowcase";
+import BounceComparisonDemo from "./BounceComparisonDemo";
+import { STANDALONE_3D_DEMOS } from "./standalone-3d-demos";
+import withStandaloneDemoCode from "./withStandaloneDemoCode";
+
 /**
  * Article demos are registered here once and then shared by the public article
  * renderer and the admin preview.
@@ -79,6 +93,17 @@ export const ARTICLE_DEMOS = {
   TransformOrderDemo,
   CardEnterDemo,
   RotationComparisonDemo,
+
+  Transform3DLabDemo: withStandaloneDemoCode(Transform3DLabDemo, STANDALONE_3D_DEMOS.Transform3DLabDemo),
+  PerspectiveLabDemo: withStandaloneDemoCode(PerspectiveLabDemo, STANDALONE_3D_DEMOS.PerspectiveLabDemo),
+  PerspectiveOriginDemo: withStandaloneDemoCode(PerspectiveOriginDemo, STANDALONE_3D_DEMOS.PerspectiveOriginDemo),
+  Preserve3DLabDemo: withStandaloneDemoCode(Preserve3DLabDemo, STANDALONE_3D_DEMOS.Preserve3DLabDemo),
+  BackfaceVisibilityDemo: withStandaloneDemoCode(BackfaceVisibilityDemo, STANDALONE_3D_DEMOS.BackfaceVisibilityDemo),
+  FlipCardDemo: withStandaloneDemoCode(FlipCardDemo, STANDALONE_3D_DEMOS.FlipCardDemo),
+  CubeExplosionDemo: withStandaloneDemoCode(CubeExplosionDemo, STANDALONE_3D_DEMOS.CubeExplosionDemo),
+  RotatingCubeDemo: withStandaloneDemoCode(RotatingCubeDemo, STANDALONE_3D_DEMOS.RotatingCubeDemo),
+  Intro3DShowcase: withStandaloneDemoCode(Intro3DShowcase, STANDALONE_3D_DEMOS.Intro3DShowcase),
+  BounceComparisonDemo: withStandaloneDemoCode(BounceComparisonDemo, STANDALONE_3D_DEMOS.BounceComparisonDemo),
 } as const;
 
 export type ArticleDemoName = keyof typeof ARTICLE_DEMOS;

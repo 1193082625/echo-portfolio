@@ -1,0 +1,106 @@
+.scene {
+    display: grid;
+    place-items: center;
+    min-height: 280px;
+    perspective: 800px;
+}
+
+.card {
+    position: relative;
+    width: 168px;
+    height: 232px;
+    transform-style: preserve-3d;
+
+    transition: transform 600ms ease;
+}
+
+.face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    border: 1px solid var(--demo-blue);
+    border-radius: 16px;
+    font-family: var(--sans);
+    backface-visibility: hidden;
+}
+
+.front {
+    background: linear-gradient(145deg, #e6f2ff, #93c5fd);
+    color: #1e3a8a;
+}
+
+.back {
+    justify-content: center;
+    gap: 18px;
+    background: #1e3a8a;
+    color: #fff;
+    transform: rotateY(180deg);
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+}
+
+.caption {
+    font-size: 11px;
+}
+
+.front .cardTitle {
+    color: inherit;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.back .properties {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: inherit;
+    font: 11px/1.8 var(--mono);
+}
+
+.back .properties > li {
+    margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        transition: none;
+    }
+}
+
+.controls {
+    display: grid;
+    gap: 10px;
+}
+
+.flipControl > button {
+    width: 100%;
+    min-height: 40px;
+}
+
+.themeControl {
+    justify-self: end;
+}
+
+[data-theme="light"] .scene {
+    min-height: 284px;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+[data-theme="light"] .flipControl > button {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--ink-dim);
+}
+
+[data-theme="light"] .flipControl > button:hover,
+[data-theme="light"] .flipControl > button:focus-visible {
+    border-color: var(--accent);
+    color: var(--ink);
+}

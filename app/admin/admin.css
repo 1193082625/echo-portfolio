@@ -150,7 +150,7 @@ body {
 .article-detail-excerpt { color: var(--ink-dim); line-height: 1.75; margin-top: 14px; }
 .article-detail-cover { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 6px; height: auto; margin: 0 auto 38px; max-height: 520px; object-fit: contain; width: auto; }
 .article-detail-body { color: var(--ink-dim); }
-.article-editor { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(360px, .8fr); gap: 24px; align-items: start; }
+.article-editor { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .editor-fields, .article-preview { padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: rgba(23,22,19,.88); }
 .editor-fields { display: grid; gap: 14px; }
 .editor-error { border-left: 3px solid var(--accent); border-radius: 4px; background: rgba(232,160,180,.12); color: var(--ink); font-size: 13px; line-height: 1.5; margin: 0; padding: 10px 12px; }
@@ -178,4 +178,66 @@ body {
 @media (max-width: 560px) {
   .note-time { width: 100%; margin: 0 0 4px; }
   .article-row { align-items: flex-start; flex-direction: column; }
+}
+
+@media (min-width: 801px) {
+  .app.on:has(.article-editor) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    padding-bottom: 24px;
+  }
+
+  .article-manager:has(.article-editor) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .article-manager:has(.article-editor) > .article-toolbar {
+    flex: 0 0 auto;
+  }
+
+  .article-editor {
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+  }
+
+  .article-editor > .editor-fields,
+  .article-editor > .article-preview {
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
+  }
+
+  .article-editor > .editor-fields {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .editor-fields > * {
+    flex: 0 0 auto;
+  }
+
+  .editor-fields > label:has(.article-content-input) {
+    flex: 1 0 auto;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .editor-fields .article-content-input {
+    min-height: 160px;
+    resize: none;
+  }
+
+  .article-editor > .article-preview {
+    position: static;
+  }
+
+  .article-editor .preview-body {
+    max-height: none;
+    overflow: visible;
+    scrollbar-gutter: auto;
+  }
 }
