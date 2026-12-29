@@ -12,12 +12,17 @@
     --ink-dim: #50545c;
     --ink-faint: #62666e;
     --accent: #2356d7;
+    --accent-2: #475569;
     --line: #e3e5e9;
+    --demo-stage-bg: #f7f8fa;
     --demo-code-bg: #f7f8fa;
     --demo-code-ink: var(--ink);
     --axis-x: #e24b4b;
     --axis-y: #278545;
     --axis-z: #2563eb;
+
+    background-color: var(--bg);
+    color: var(--ink);
 }
 
 .toolbar {
