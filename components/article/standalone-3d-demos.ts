@@ -8,7 +8,7 @@ h1 { font-size: 20px; }
 .grid { background-color: #fafafa; background-image: linear-gradient(to right, #e7ebf0 1px, transparent 1px), linear-gradient(to bottom, #e7ebf0 1px, transparent 1px); background-size: 26px 26px; background-position: center; }
 .columns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; text-align: center; }
 figure { margin: 0; } figcaption { margin: 8px 0; }
-label { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 12px 0; }
+.range { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 12px 0; }
 input[type=range] { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: #397cf1; }
 button { border: 1px solid #d8dde5; border-radius: 999px; background: white; padding: 8px 14px; color: inherit; cursor: pointer; }
 button[aria-pressed=true] { background: #eaf1ff; border-color: #6195fa; }
@@ -39,7 +39,7 @@ ${script.trim()}
 }
 
 function range(id: string, label: string, min: number, max: number, value: number, unit: string, step = 1) {
-    return `<label>${label}<output for="${id}">${value}${unit}</output><input id="${id}" type="range" min="${min}" max="${max}" value="${value}" step="${step}" data-unit="${unit}"></label>`;
+    return `<div class="range"><label for="${id}">${label}</label><output id="${id}-reading" for="${id}">${value}${unit}</output><input id="${id}" type="range" min="${min}" max="${max}" value="${value}" step="${step}" data-unit="${unit}"></div>`;
 }
 
 const listen = `
@@ -50,7 +50,7 @@ function resetRanges() {
 document.querySelectorAll("input[type=range]").forEach((input) => input.addEventListener("input", update));
 function readings() {
     for (const input of document.querySelectorAll("input[type=range]")) {
-        input.labels[0].querySelector("output").value = input.value + input.dataset.unit;
+        get(input.id + "-reading").value = input.value + input.dataset.unit;
     }
 }
 update();`;

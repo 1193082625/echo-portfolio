@@ -3,6 +3,7 @@
 import {
   Children,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -181,6 +182,28 @@ export default function ArticleManager({ token, toast, onUnauthorized }: Article
   const coverInputRef = useRef<HTMLInputElement>(null);
   const inlineImageInputRef = useRef<HTMLInputElement>(null);
   const contentInputRef = useRef<HTMLTextAreaElement>(null);
+  const uploadInProgress = useRef(false);
+  const pendingImageInsertion = useRef<{
+    input: HTMLTextAreaElement;
+    value: string;
+    caret: number;
+    scrollTop: number;
+    scrollLeft: number;
+  } | null>(null);
+
+  useLayoutEffect(() => {
+    const insertion = pendingImageInsertion.current;
+    if (!insertion) return;
+
+    pendingImageInsertion.current = null;
+    const { input, value, caret, scrollTop, scrollLeft } = insertion;
+    if (input !== contentInputRef.current || input.value !== value) return;
+
+    input.focus({ preventScroll: true });
+    input.setSelectionRange(caret, caret);
+    input.scrollTop = scrollTop;
+    input.scrollLeft = scrollLeft;
+  }, [draft]);
   const loadedArticleIdRef = useRef<number | null>(null);
 
   async function api(path: string, init: RequestInit = {}) {
@@ -324,7 +347,8 @@ export default function ArticleManager({ token, toast, onUnauthorized }: Article
   }
 
   async function upload(file: File): Promise<string | null> {
-    if (uploading) return null;
+    if (uploadInProgress.current) return null;
+    uploadInProgress.current = true;
     setUploading(true);
     try {
       const form = new FormData();
@@ -335,7 +359,10 @@ export default function ArticleManager({ token, toast, onUnauthorized }: Article
       toast("图片已上传到 OSS");
       return data.url as string;
     } catch (error) { toast((error as Error).message); return null; }
-    finally { setUploading(false); }
+    finally {
+      uploadInProgress.current = false;
+      setUploading(false);
+    }
   }
 
   async function uploadCover(file: File | undefined) {
@@ -345,16 +372,31 @@ export default function ArticleManager({ token, toast, onUnauthorized }: Article
   }
 
   async function insertImage(file: File | undefined) {
-    if (!file || !draft) return;
-    const url = await upload(file);
-    if (!url) return;
     const input = contentInputRef.current;
-    const start = input?.selectionStart ?? draft.content.length;
-    const end = input?.selectionEnd ?? start;
+    if (!file || !input) return;
+
+    const originalContent = input.value;
+    const originalStart = input.selectionStart;
+    const originalEnd = input.selectionEnd;
+    const url = await upload(file);
+    if (!url || input !== contentInputRef.current) return;
+
+    // If the author kept typing during upload, insert at the latest caret using the current text.
+    const content = input.value;
+    const start = content === originalContent ? originalStart : input.selectionStart;
+    const end = content === originalContent ? originalEnd : input.selectionEnd;
     const alt = file.name.replace(/\.[^/.]+$/, "").replace(/[\[\]]/g, "") || "图片";
     const markdown = `\n![${alt}](${url})\n`;
-    change("content", `${draft.content.slice(0, start)}${markdown}${draft.content.slice(end)}`);
-    requestAnimationFrame(() => { input?.focus(); input?.setSelectionRange(start + markdown.length, start + markdown.length); });
+    const value = `${content.slice(0, start)}${markdown}${content.slice(end)}`;
+
+    pendingImageInsertion.current = {
+      input,
+      value,
+      caret: start + markdown.length,
+      scrollTop: input.scrollTop,
+      scrollLeft: input.scrollLeft,
+    };
+    change("content", value);
   }
 
   async function save() {

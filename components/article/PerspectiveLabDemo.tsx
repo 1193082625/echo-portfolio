@@ -76,6 +76,7 @@ export default function PerspectiveLabDemo() {
             <DemoComparison
                 leftLabel="无透视"
                 rightLabel="有透视"
+                hideDivider={true}
                 left={
                     <div className={styles.scene}>
                         <div className={styles.plane} style={{transform}}>CSS</div>

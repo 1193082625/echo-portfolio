@@ -103,7 +103,7 @@ export const ARTICLE_DEMOS = {
   CubeExplosionDemo: withStandaloneDemoCode(CubeExplosionDemo, STANDALONE_3D_DEMOS.CubeExplosionDemo),
   RotatingCubeDemo: withStandaloneDemoCode(RotatingCubeDemo, STANDALONE_3D_DEMOS.RotatingCubeDemo),
   Intro3DShowcase: withStandaloneDemoCode(Intro3DShowcase, STANDALONE_3D_DEMOS.Intro3DShowcase),
-  BounceComparisonDemo: withStandaloneDemoCode(BounceComparisonDemo, STANDALONE_3D_DEMOS.BounceComparisonDemo),
+  BounceComparisonDemo,
 } as const;
 
 export type ArticleDemoName = keyof typeof ARTICLE_DEMOS;
