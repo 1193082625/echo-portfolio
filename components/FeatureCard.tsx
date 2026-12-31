@@ -8,6 +8,7 @@ interface FeatureCardProps {
   tags: string[];
   image: string;
   imageAlt: string;
+  imageFit?: "cover" | "contain";
   href?: string;
   animate?: boolean;
 }
@@ -21,6 +22,7 @@ export default function FeatureCard({
   tags,
   image,
   imageAlt,
+  imageFit = "cover",
   href,
   animate = true,
 }: FeatureCardProps) {
@@ -39,7 +41,7 @@ export default function FeatureCard({
           {tags.map((tag) => <span key={tag}>{tag}</span>)}
         </div>
       </div>
-      <figure className="svc-photo">
+      <figure className="svc-photo" data-image-fit={imageFit}>
         <img src={image} alt={imageAlt} loading="lazy" />
       </figure>
     </>

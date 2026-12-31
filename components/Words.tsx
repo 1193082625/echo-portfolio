@@ -33,6 +33,7 @@ export default function Words({ limit, showMore = false, animate = true }: Words
           tags={[article.date, article.read]}
           image={article.cover}
           imageAlt={article.title}
+          imageFit="contain"
           href={`/articles/${article.slug}`}
           animate={animate}
         />
