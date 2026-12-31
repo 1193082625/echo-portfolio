@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import remarkGfm from "remark-gfm";
+import { articleRehypePlugins, articleRemarkPlugins, prepareArticleMath } from "@/lib/article-math";
 import JsonLd from "@/components/JsonLd";
 import ArticleReadTracker from "@/components/ArticleReadTracker";
 import { getPublishedArticle, publicArticleNeighbors } from "@/lib/articles";
@@ -76,9 +76,9 @@ export default async function ArticlePage({ params }: PageProps) {
           {/* React 会通过 Key 判断组件的身份 */}
           <AnimationQuizProvider key={article.slug}>
             <MDXRemote
-              source={article.content}
+              source={prepareArticleMath(article.content)}
               components={{ PressButton, ...ARTICLE_DEMOS, pre: ArticleCodeBlock }}
-              options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+              options={{ mdxOptions: { remarkPlugins: articleRemarkPlugins, rehypePlugins: articleRehypePlugins } }}
             />
           </AnimationQuizProvider>
         </div>

@@ -257,7 +257,6 @@ export default function LiquidPullRefreshDemo() {
 
     return (
         <ArticleDemo
-            number={4}
             demoId={DEMO_IDS.liquidPullRefresh}
             title="液态下拉刷新"
             onReset={resetDemo}

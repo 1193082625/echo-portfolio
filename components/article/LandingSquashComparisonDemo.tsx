@@ -92,7 +92,6 @@ export default function LandingSquashComparisonDemo() {
 
     return (
         <ArticleDemo
-            number={3}
             demoId={DEMO_IDS.landingSquashComparison}
             title="触地与形变"
             code={cssCode}

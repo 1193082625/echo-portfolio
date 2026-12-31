@@ -38,7 +38,6 @@ export default function PullRefreshTimelineDemo() {
 
     return (
         <ArticleDemo
-            number={5}
             demoId={DEMO_IDS.pullRefreshTimeline}
             title="松手后的动画时间轴"
             controls={

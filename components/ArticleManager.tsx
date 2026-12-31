@@ -13,7 +13,7 @@ import { getMarkdownCodeLines, normalizeArticleMarkdown } from "@/lib/article-ma
 import { hasNonBreakingSpace } from "@/lib/code-normalization";
 import { useRouter, useSearchParams } from "next/navigation";
 import ReactMarkdown, {type Components} from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { articleRehypePlugins, articleRemarkPlugins, prepareArticleMath } from "@/lib/article-math";
 
 import PressButton from "@/components/article/PressButton";
 import { ARTICLE_DEMOS, type ArticleDemoName } from "@/components/article/article-demos";
@@ -150,10 +150,11 @@ function ArticlePreviewContent({
   return (
     <AnimationQuizProvider>
       <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
+          remarkPlugins={articleRemarkPlugins}
+          rehypePlugins={articleRehypePlugins}
           components={PREVIEW_COMPONENTS}
       >
-          {toPreviewMarkdown(content)}
+          {prepareArticleMath(toPreviewMarkdown(content))}
       </ReactMarkdown>
     </AnimationQuizProvider>
   );

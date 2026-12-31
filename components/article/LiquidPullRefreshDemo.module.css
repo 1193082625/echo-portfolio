@@ -1,6 +1,12 @@
 .demo {
+    --pull-liquid-color: var(--accent);
+
     min-width: 0;
     color: var(--ink);
+}
+
+[data-theme="light"] .demo {
+    --pull-liquid-color: #5098f0;
 }
 
 .preview {
@@ -48,7 +54,7 @@
     inset-block-start: -1px;
     width: 160px;
     height: 150px;
-    fill: var(--accent);
+    fill: var(--pull-liquid-color);
     transform-origin: center top;
     transform: translateX(-50%) scaleY(1);
     transition: transform var(--bridge-retract-ms) ease-out;
@@ -65,7 +71,7 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--pull-liquid-color);
     color: var(--bg-soft);
     transform: translate(-50%, var(--pull));
 }

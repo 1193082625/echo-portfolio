@@ -86,7 +86,6 @@ export default function DropHeightComparisonDemo() {
 
     return (
         <ArticleDemo
-            number={2}
             demoId={DEMO_IDS.dropHeightComparison}
             title="从不同高度落下"
             onReset={() => selectHeight(BASE_HEIGHT)}

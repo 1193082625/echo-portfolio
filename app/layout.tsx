@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BaiduAnalytics from "@/components/BaiduAnalytics";
 import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import "katex/dist/katex.min.css";
 import "./globals.css";
 
 const baiduTongjiId = process.env.ECHO_SITE_BAIDU_TONGJI_ID;
