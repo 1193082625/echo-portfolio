@@ -1,0 +1,30 @@
+.axis,
+.phaseLabel {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.phases {
+    display: grid;
+    gap: 12px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.track {
+    position: relative;
+    height: 12px;
+    margin-top: 6px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--bg-soft);
+}
+
+.bar {
+    position: absolute;
+    inset-block: 0;
+    border-radius: inherit;
+    background: var(--accent);
+}

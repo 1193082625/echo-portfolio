@@ -25,6 +25,13 @@ export const DEMO_IDS = {
     transformOrder: "transform_order",
     cardEnter: "card_enter",
     rotationComparison: "rotation_comparison",
+
+    // CSS 动画 06：从小球回弹到液态下拉刷新
+    bounceTimeline: "bounce_timeline",
+    dropHeightComparison: "drop_height_comparison",
+    landingSquashComparison: "landing_squash_comparison",
+    liquidPullRefresh: "liquid_pull_refresh",
+    pullRefreshTimeline: "pull_refresh_timeline",
 } as const;
 
 export type DemoId = (typeof DEMO_IDS)[keyof typeof DEMO_IDS];

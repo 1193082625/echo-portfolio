@@ -1,0 +1,45 @@
+.stage {
+    --floor-offset: 28px;
+    --ball-size: 32px;
+
+    position: relative;
+    width: calc(100% - 14px);
+    height: 190px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--bg-soft) 94%, var(--ink));
+}
+
+
+/* 地面线 */
+.stage::after {
+    content: "";
+    position: absolute;
+    inset: auto 12% var(--floor-offset);
+    height: 1px;
+    background: var(--ink-faint);
+}
+
+/* 外层负责球的位置，静止时球底与地面线对齐 */
+.position {
+    position: absolute;
+    left: calc(50% - var(--ball-size) / 2);
+    bottom: var(--floor-offset);
+    width: var(--ball-size);
+    height: var(--ball-size);
+}
+
+/* 内层负责球的形状，压扁时固定底边 */
+.ball {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #8bbcff, #3479ed 78%);
+    transform-origin: center bottom;
+}
+
+/* 读数放在地面线下方 */
+.readout {
+    position: absolute;
+    inset: auto 0 4px;
+    text-align: center;
+}

@@ -50,7 +50,15 @@ import RotatingCubeDemo from "./RotatingCubeDemo";
 import Intro3DShowcase from "./Intro3DShowcase";
 import BounceComparisonDemo from "./BounceComparisonDemo";
 import { STANDALONE_3D_DEMOS } from "./standalone-3d-demos";
+import { STANDALONE_PULL_REFRESH } from "./standalone-pull-refresh";
 import withStandaloneDemoCode from "./withStandaloneDemoCode";
+
+
+import BounceTimelineDemo from "./BounceTimelineDemo";
+import DropHeightComparisonDemo from "./DropHeightComparisonDemo";
+import LandingSquashComparisonDemo from "./LandingSquashComparisonDemo";
+import LiquidPullRefreshDemo from "./LiquidPullRefreshDemo";
+import PullRefreshTimelineDemo from "./PullRefreshTimelineDemo";
 
 /**
  * Article demos are registered here once and then shared by the public article
@@ -104,6 +112,13 @@ export const ARTICLE_DEMOS = {
   RotatingCubeDemo: withStandaloneDemoCode(RotatingCubeDemo, STANDALONE_3D_DEMOS.RotatingCubeDemo),
   Intro3DShowcase: withStandaloneDemoCode(Intro3DShowcase, STANDALONE_3D_DEMOS.Intro3DShowcase),
   BounceComparisonDemo,
+  BounceComparisonWithCodeDemo: withStandaloneDemoCode(BounceComparisonDemo, STANDALONE_3D_DEMOS.BounceComparisonDemo),
+
+  BounceTimelineDemo,
+  DropHeightComparisonDemo,
+  LandingSquashComparisonDemo,
+  LiquidPullRefreshDemo: withStandaloneDemoCode(LiquidPullRefreshDemo, STANDALONE_PULL_REFRESH),
+  PullRefreshTimelineDemo,
 } as const;
 
 export type ArticleDemoName = keyof typeof ARTICLE_DEMOS;
