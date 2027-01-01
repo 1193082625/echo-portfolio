@@ -9,13 +9,23 @@ import { DEMO_IDS } from "./demo-analytics";
 
 import styles from "./ShadowTransitionDemo.module.css";
 
-const SHADOW_OFFSET = 14;
+const DEFAULTS = { lift: 4, duration: 250, blur: 32 };
+const START = { y: 2, blur: 8, alpha: 8 };
+const END = { y: 16, alpha: 18 };
+
+function shadowAt(progress: number, blur: number) {
+    const interpolate = (from: number, to: number) => from + (to - from) * progress;
+    const y = interpolate(START.y, END.y);
+    const radius = interpolate(START.blur, blur);
+    const alpha = interpolate(START.alpha, END.alpha);
+    return { y, radius, alpha, css: `0 ${y}px ${radius}px rgb(0 0 0 / ${alpha}%)` };
+}
 
 export default function ShadowTransitionDemo() {
     const [layer, setLayer] = useState(false);
-    const [lift, setLift] = useState(8);
-    const [duration, setDuration] = useState(550);
-    const [blur, setBlur] = useState(26);
+    const [lift, setLift] = useState(DEFAULTS.lift);
+    const [duration, setDuration] = useState(DEFAULTS.duration);
+    const [blur, setBlur] = useState(DEFAULTS.blur);
     const [mode, setMode] = useState<"manual" | "loop" | "half">("manual");
     const [lifted, setLifted] = useState(false);
     const reducedMotion = useReducedMotion();
@@ -28,25 +38,35 @@ export default function ShadowTransitionDemo() {
         return () => window.clearInterval(timer);
     }, [automatic, duration]);
 
-    // 线性过渡到一半时，只有直接插值的阴影会同时缩小偏移和模糊半径。
-    const scale = halfway && !layer ? 0.5 : 1;
+    // 直接过渡插值阴影参数，图层模式交叉淡化两张固定阴影。
+    const progress = halfway ? 0.5 : 1;
+    const shadow = shadowAt(layer ? 1 : progress, blur);
     const style = {
-        "--hover-lift": `-${halfway ? lift / 2 : lift}px`,
+        "--hover-lift": `-${lift * progress}px`,
         "--hover-duration": `${halfway ? 0 : duration}ms`,
         "--hover-easing": "linear",
-        "--hover-shadow": `0 ${SHADOW_OFFSET * scale}px ${blur * scale}px rgb(0 0 0 / calc(var(--shadow-strength) * ${scale}))`,
-        "--hover-opacity": halfway ? 0.5 : 1,
+        "--hover-rest": shadowAt(0, blur).css,
+        "--hover-shadow": shadow.css,
+        "--hover-opacity": progress,
     } as CSSProperties;
 
     return (
         <ArticleDemo
             number={3}
+            resetLabel="恢复实验参数"
+            onReset={() => {
+                setLift(DEFAULTS.lift);
+                setDuration(DEFAULTS.duration);
+                setBlur(DEFAULTS.blur);
+                setMode("manual");
+                setLifted(false);
+            }}
             stageClassName={styles.surface}
             demoId={DEMO_IDS.shadowTransition}
             title="卡片阴影过渡对比"
             description={reducedMotion
                 ? "悬停或轻点卡片查看阴影。系统已开启减少动态效果。"
-                : "悬停或轻点卡片。点击「定格 50%」后切换两种实现，比较阴影边缘。"}
+                : "悬停或轻点卡片。点击「定格 50% 插值进度」后切换两种实现，比较阴影边缘。"}
             controls={
                 <>
                     <DemoActions>
@@ -60,7 +80,7 @@ export default function ShadowTransitionDemo() {
                             <>
                                 <DemoActionButton aria-pressed={halfway}
                                     onClick={() => setMode(halfway ? "manual" : "half")}>
-                                    定格 50%
+                                    定格 50% 插值进度
                                 </DemoActionButton>
                                 <DemoCheckbox label="自动循环" checked={automatic} onCheckedChange={checked => {
                                     setMode(checked ? "loop" : "manual");
@@ -79,9 +99,9 @@ export default function ShadowTransitionDemo() {
             }
             footer={<span>
                 {halfway ? (layer
-                    ? `阴影层 · 下移 ${SHADOW_OFFSET}px，模糊 ${blur}px，图层不透明度 50%`
-                    : `直接改变阴影 · 下移 ${SHADOW_OFFSET / 2}px，模糊 ${blur / 2}px，阴影颜色的不透明度减半`)
-                    : layer ? "opacity · 阴影范围固定，只有浓淡变化" : "box-shadow · 阴影逐渐向下扩散并加深"}
+                    ? `起始与结束阴影层的不透明度各为 50%，结束阴影模糊半径为 ${blur}px`
+                    : `垂直偏移 ${shadow.y}px，模糊半径 ${shadow.radius}px，不透明度 ${shadow.alpha}%`)
+                    : layer ? "opacity · 两层固定阴影交叉淡化" : "box-shadow · 偏移、模糊半径和不透明度一起过渡"}
             </span>}
         >
             <InteractiveArticleCard

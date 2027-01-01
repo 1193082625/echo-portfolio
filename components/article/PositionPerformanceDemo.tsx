@@ -9,6 +9,8 @@ import { DEMO_IDS } from "./demo-analytics";
 
 const DEMO_ID = DEMO_IDS.positionPerformance;
 const MOVE_METHODS = ["left", "transform"] as const;
+const DEFAULT_DISTANCE = 240;
+const DEFAULT_DURATION = 1200;
 const MAX_DISTANCE = 650;
 const DISTANCE_STEP = 10;
 
@@ -17,11 +19,11 @@ type MoveMethod = (typeof MOVE_METHODS)[number];
 export default function PositionPerformanceDemo() {
     const [moveMethod, setMoveMethod] = useState<MoveMethod>("transform");
 
-    const [requestedDistance, setRequestedDistance] = useState(370);
+    const [requestedDistance, setRequestedDistance] = useState(DEFAULT_DISTANCE);
     const [maxDistance, setMaxDistance] = useState(MAX_DISTANCE);
     const distance = Math.min(requestedDistance, maxDistance);
 
-    const [duration, setDuration] = useState(2000);
+    const [duration, setDuration] = useState(DEFAULT_DURATION);
 
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -133,9 +135,17 @@ export default function PositionPerformanceDemo() {
     return (
         <ArticleDemo
             number={2}
+            resetLabel="恢复实验参数"
+            onReset={() => {
+                setRequestedDistance(DEFAULT_DISTANCE);
+                setDuration(DEFAULT_DURATION);
+            }}
+            footer={maxDistance < DEFAULT_DISTANCE && (
+                <span>当前宽度最多可移动 {maxDistance}px，恢复参数后将按可用空间限制位移。</span>
+            )}
             demoId={DEMO_ID}
             title="left 与 transform 位移对比"
-            description="切换位移实现方式，观察相同运动效果下的性能差异。"
+            description="切换两种实现方式，观察方块的运动效果。它们看起来几乎相同，浏览器完成的工作也一样吗？"
             code={cssCode}
             codeLanguage="css"
             codeTitle="终点 CSS 属性"

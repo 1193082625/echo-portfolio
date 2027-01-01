@@ -18,6 +18,10 @@
         box-shadow var(--hover-duration, 300ms) var(--hover-easing, ease);
 }
 
+.animated:where([data-shadow="direct"]) {
+    box-shadow: var(--hover-rest, none);
+}
+
 .animated[data-lifted="true"] {
     transform: translateY(var(--hover-lift, -6px));
     box-shadow: var(--hover-shadow);
@@ -46,30 +50,40 @@
     box-shadow: none;
 }
 
-.animated[data-shadow="layer"]::before {
+.animated[data-shadow="layer"]::before,
+.animated[data-shadow="layer"]::after {
     content: "";
     position: absolute;
     inset: -1px;
     border-radius: inherit;
     pointer-events: none;
-    box-shadow: var(--hover-shadow);
-    opacity: 0;
     transition: opacity var(--hover-duration, 300ms) var(--hover-easing, ease);
 }
 
-.animated[data-shadow="layer"][data-lifted="true"]::before {
-    opacity: var(--hover-opacity, 1);
+.animated[data-shadow="layer"]::before {
+    box-shadow: var(--hover-shadow);
+    opacity: var(--layer-progress, 0);
+}
+
+.animated[data-shadow="layer"]::after {
+    box-shadow: var(--hover-rest, none);
+    opacity: calc(1 - var(--layer-progress, 0));
+}
+
+.animated[data-shadow="layer"][data-lifted="true"] {
+    --layer-progress: var(--hover-opacity, 1);
 }
 
 @media (hover: hover) {
-    .animated[data-shadow="layer"]:not([data-auto="true"]):hover::before {
-        opacity: 1;
+    .animated[data-shadow="layer"]:not([data-auto="true"]):hover {
+        --layer-progress: 1;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .animated,
-    .animated[data-shadow="layer"]::before {
+    .animated[data-shadow="layer"]::before,
+    .animated[data-shadow="layer"]::after {
         transition: none;
     }
 
