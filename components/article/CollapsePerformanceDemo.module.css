@@ -1,0 +1,19 @@
+.panel {
+    width: 100%;
+    padding-inline: 4px;
+}
+
+.content {
+    display: grid;
+    gap: 8px;
+    padding: 16px 12px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--demo-blue) 14%, transparent);
+}
+
+.following {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-dim);
+}

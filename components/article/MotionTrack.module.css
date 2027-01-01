@@ -25,6 +25,19 @@
     transition-timing-function: var(--easing);
 }
 
+.track[data-move-method="left"] .mover {
+    /* 关闭原有的 transform */
+    transform: none;
+
+    left: calc(
+        var(--progress) *
+        var(--distance, calc(100% - var(--size)))
+    );
+
+    /* 将需要执行过渡的属性切换为 left */
+    transition-property: left;
+}
+
 .element {
     width: var(--size);
     height: var(--size);

@@ -7,6 +7,7 @@ interface DemoComparisonProps {
     leftLabel: string;
     rightLabel: string;
     labelPosition?: "top" | "bottom";
+    alignLabels?: boolean;
     hideDivider?: boolean;
 }
 
@@ -16,10 +17,12 @@ export default function DemoComparison({
     leftLabel,
     rightLabel,
     labelPosition = "bottom",
+    alignLabels = false,
     hideDivider = false,
 }: DemoComparisonProps) {
     return (
-        <div className={styles.compare} data-label-position={labelPosition} data-hide-divider={hideDivider}>
+        <div className={styles.compare} data-label-position={labelPosition} data-hide-divider={hideDivider}
+            data-align-labels={alignLabels && labelPosition === "top"}>
             <div className={styles.item}>
                 {labelPosition === "top" && <span>{leftLabel}</span>}
                 {left}

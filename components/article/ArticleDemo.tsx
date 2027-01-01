@@ -15,6 +15,7 @@ interface ArticleDemoProps {
     title: string;
     description?: string;
     children: ReactNode;
+    stageClassName?: string;
     controls?: ReactNode;
     code?: ReactNode;
     codeLanguage?: string;
@@ -31,6 +32,7 @@ export default function ArticleDemo({
     title,
     description,
     children,
+    stageClassName,
     controls,
     code,
     codeLanguage = "css",
@@ -85,7 +87,7 @@ export default function ArticleDemo({
 
             {/* 公共统计适合使用捕获阶段,防止有些子组件阻止事件冒泡 */}
             <div
-                className={styles.stage}
+                className={[styles.stage, stageClassName].filter(Boolean).join(" ")}
                 onClickCapture={handleInteraction}
                 onChangeCapture={handleInteraction}
                 onPointerOverCapture={handlePointerOver}

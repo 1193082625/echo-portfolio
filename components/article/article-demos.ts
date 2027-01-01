@@ -53,12 +53,18 @@ import { STANDALONE_3D_DEMOS } from "./standalone-3d-demos";
 import { STANDALONE_PULL_REFRESH } from "./standalone-pull-refresh";
 import withStandaloneDemoCode from "./withStandaloneDemoCode";
 
-
+// 【CSS动画-06｜运动真实感与多动画编排】从小球弹跳到液态下拉刷新
 import BounceTimelineDemo from "./BounceTimelineDemo";
 import DropHeightComparisonDemo from "./DropHeightComparisonDemo";
 import LandingSquashComparisonDemo from "./LandingSquashComparisonDemo";
 import LiquidPullRefreshDemo from "./LiquidPullRefreshDemo";
 import PullRefreshTimelineDemo from "./PullRefreshTimelineDemo";
+
+// 【CSS动画-07｜性能优化】为什么你的 CSS 动画会卡顿？
+import FrameDropDemo from "./FrameDropDemo";
+import PositionPerformanceDemo from "./PositionPerformanceDemo";
+import ShadowTransitionDemo from "./ShadowTransitionDemo";
+import CollapsePerformanceDemo from "./CollapsePerformanceDemo";
 
 /**
  * Article demos are registered here once and then shared by the public article
@@ -119,6 +125,11 @@ export const ARTICLE_DEMOS = {
   LandingSquashComparisonDemo,
   LiquidPullRefreshDemo: withStandaloneDemoCode(LiquidPullRefreshDemo, STANDALONE_PULL_REFRESH),
   PullRefreshTimelineDemo,
+
+  FrameDropDemo,
+  PositionPerformanceDemo,
+  ShadowTransitionDemo,
+  CollapsePerformanceDemo,
 } as const;
 
 export type ArticleDemoName = keyof typeof ARTICLE_DEMOS;

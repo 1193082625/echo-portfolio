@@ -16,6 +16,7 @@ interface MotionTrackProps {
     },
 
     distancePx?: number;
+    moveMethod?: "transform" | "left";
     moverClassName?: string;
     elementClassName?: string;
     moverRef?: Ref<HTMLDivElement>;
@@ -30,6 +31,7 @@ export default function MotionTrack({
     showTicks = false,
     progressRange,
     distancePx,
+    moveMethod = "transform",
     moverClassName,
     elementClassName,
     moverRef,
@@ -66,6 +68,7 @@ export default function MotionTrack({
             style={motionStyle}
             data-shape={shape}
             data-tone={tone}
+            data-move-method={moveMethod}
             data-fixed-distance={distancePx !== undefined ? "true" : undefined}
             aria-hidden="true"
         >

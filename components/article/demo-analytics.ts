@@ -32,6 +32,12 @@ export const DEMO_IDS = {
     landingSquashComparison: "landing_squash_comparison",
     liquidPullRefresh: "liquid_pull_refresh",
     pullRefreshTimeline: "pull_refresh_timeline",
+
+    // CSS 动画 07：动画性能优化
+    frameDrop: "frame_drop",
+    positionPerformance: "position_performance",
+    shadowTransition: "shadow_transition",
+    collapsePerformance: "collapse_performance",
 } as const;
 
 export type DemoId = (typeof DEMO_IDS)[keyof typeof DEMO_IDS];

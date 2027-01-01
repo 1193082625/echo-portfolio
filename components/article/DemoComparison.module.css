@@ -33,3 +33,19 @@
 .compare[data-hide-divider="true"] .item + .item {
     border-left: 0;
 }
+
+/* 让较长的标题换行时，两列内容仍从同一高度开始。 */
+.compare[data-align-labels="true"] .item {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+}
+
+.compare[data-align-labels="true"] .item > span:first-child {
+    align-self: end;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
+}

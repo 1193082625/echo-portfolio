@@ -20,6 +20,18 @@
     overflow: hidden;
 }
 
+/* 保留真实布局高度，仅缩放绘制结果。 */
+.root[data-method="scaleY"] {
+    grid-template-rows: 1fr;
+    transform-origin: top;
+    transform: scaleY(0);
+    transition-property: transform;
+}
+
+.root[data-method="scaleY"][data-expanded="true"] {
+    transform: scaleY(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .root[data-animated="true"] {
         transition: none;

@@ -1,0 +1,14 @@
+.surface {
+    /* 让中性色投影在两种主题下都有足够的明暗对比。 */
+    --shadow-strength: 0.64;
+    --demo-stage-bg:
+        radial-gradient(circle, var(--line) 0.8px, transparent 1px) center / 18px 18px,
+        color-mix(in srgb, var(--bg-soft) 82%, var(--ink));
+}
+
+:global([data-theme="light"]) .surface {
+    --shadow-strength: 0.24;
+    --demo-stage-bg:
+        radial-gradient(circle, var(--line) 0.8px, transparent 1px) center / 18px 18px,
+        color-mix(in srgb, var(--bg-soft) 96%, var(--ink));
+}

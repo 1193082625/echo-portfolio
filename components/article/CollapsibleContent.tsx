@@ -5,6 +5,7 @@ interface CollapsibleContentProps {
     id?: string;
     expanded: boolean;
     animated?: boolean;
+    method?: "grid" | "scaleY";
     durationMs?: number;
     easing?: string;
     children: ReactNode;
@@ -18,6 +19,7 @@ type CollapsibleStyle = CSSProperties & {
 export default function CollapsibleContent({
     id, // 与操作按钮的 aria-controls 建立关联
     expanded,
+    method = "grid",
     animated = true, // 是否启用动画
     durationMs = 300,
     easing = "ease-in-out",
@@ -34,6 +36,7 @@ export default function CollapsibleContent({
         <div
             id={id}
             className={styles.root}
+            data-method={method}
             data-expanded={expanded}
             data-animated={animated}
             style={animationStyle}

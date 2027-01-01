@@ -6,10 +6,12 @@ import MotionTrack from "./MotionTrack";
 import PressButton from "./PressButton";
 import CopyableCode from "./CopyableCode";
 import { DemoRangeControl } from "./DemoControls";
-import styles from "./DurationComparisonDemo.module.css";
 import { trackEvent } from "@/lib/analytics";
 import { useDebouncedTrackEvent } from "@/hooks/useDebouncedTrackEvent";
 import { useReplayAnimation } from "@/hooks/useReplayAnimation";
+
+import styles from "./DurationComparisonDemo.module.css";
+import trackStyles from "./MotionTrackComparison.module.css";
 
 const CONTROL_DURATION = 300;
 const DEFAULT_DURATION = 1000;
@@ -67,17 +69,17 @@ export default function DurationComparisonDemo() {
                 <CopyableCode code={cssCode} onCopied={() => trackEvent("codeCopy", DEMO_ID)} />
             }
         >
-            <div className={styles.comparison}>
-                <div className={styles.group}>
-                    <span className={styles.label}>
+            <div className={trackStyles.comparison}>
+                <div className={trackStyles.group}>
+                    <span className={trackStyles.label}>
                         对照组 · {CONTROL_DURATION}ms
                     </span>
 
                     <MotionTrack progress={active ? 1 : 0} durationMs={active ? CONTROL_DURATION : 0} easing={EASING} tone="muted" />
                 </div>
 
-                <div className={styles.group}>
-                    <span className={styles.label}>
+                <div className={trackStyles.group}>
+                    <span className={trackStyles.label}>
                     实验组 · {durationMs}ms
                     </span>
 
